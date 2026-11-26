@@ -30,11 +30,11 @@ describe('matrixHelpers', () => {
     expect(validateMatrixDimensions('inv', 4, 3)).not.toBeNull();
     expect(validateMatrixDimensions('det', 3, 4)).not.toBeNull();
 
-    expect(validateMatrixDimensions('T', 7071, 7071)).toBeNull();
-    expect(validateMatrixDimensions('T', 5000, 10000)).toBeNull();
-    expect(validateMatrixDimensions('T', 5001, 10000)).not.toBeNull();
-    expect(validateMatrixDimensions('x', 8000, 500, 500, 7000)).not.toBeNull();
-    expect(50_000_000).toBe(MAX_MATRIX_CELLS);
+    expect(validateMatrixDimensions('T', 5000, 5000)).toBeNull();
+    expect(validateMatrixDimensions('x', 5000, 5000, 5000, 5000)).toBeNull();
+    expect(validateMatrixDimensions('T', 5001, 5000)).not.toBeNull();
+    expect(validateMatrixDimensions('x', 5001, 500, 500, 5000)).not.toBeNull();
+    expect(25_000_000).toBe(MAX_MATRIX_CELLS);
   });
 
   it('parses CSV/Excel text and exports CSV cleanly', () => {

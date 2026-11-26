@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Calculator, ClipboardPaste, Play, RefreshCw, Sparkles, UploadCloud } from 'lucide-react';
+import { ArrowRight, Calculator, ClipboardPaste, Play, RefreshCw, UploadCloud } from 'lucide-react';
 import {
   MATRIX_OPERATIONS,
   createFilledMatrix,
@@ -186,15 +186,7 @@ function MatrixResultFrame({
   );
 }
 
-const STARTER_PRESETS = [
-  { label: '(12 + 8) * (5 - 2)', expr1: '12+8', topOp: '*', expr2: '5-2' },
-  { label: '(100 / 4) + (7 * 3)', expr1: '100/4', topOp: '+', expr2: '7*3' },
-  { label: '(50 - 14) / (3 + 3)', expr1: '50-14', topOp: '/', expr2: '3+3' },
-];
-
 export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
-  const [mode, setMode] = useState('matrix'); // 'matrix' | 'starter'
-
   // Matrix Mode State
   const [scaleMode, setScaleMode] = useState('sync'); // 'sync' | 'async'
   const [operation, setOperation] = useState('x');
@@ -245,14 +237,6 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
   const [syncResult, setSyncResult] = useState(null);
   const [asyncJobId, setAsyncJobId] = useState(null);
   const [asyncProgress, setAsyncProgress] = useState(null);
-
-  // Starter Mode State
-  const [expr1, setExpr1] = useState('12+8');
-  const [topOp, setTopOp] = useState('*');
-  const [expr2, setExpr2] = useState('5-2');
-  const [starterLoading, setStarterLoading] = useState(false);
-  const [starterError, setStarterError] = useState(null);
-  const [starterResult, setStarterResult] = useState(null);
 
   const unary = isUnaryOperation(operation);
 
@@ -337,7 +321,7 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
       return;
     }
     if (matrix.length > 30 || matrix[0].length > 30) {
-      setPasteError('Chế độ nhập lưới đồng bộ hỗ trợ tối đa 30×30. Với ma trận lớn hơn, hãy chọn Quy mô lớn Bất đồng bộ.');
+      setPasteError('Chế độ nhập lưới hỗ trợ tối đa 30×30. Với ma trận lớn hơn, hãy chọn Tính toán trên ma trận cỡ lớn.');
       return;
     }
     if (pasteTarget === 'A') {
@@ -404,6 +388,7 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
           totalTasks: res.totalTasks,
           completedTasks: 0,
           progressPercent: 0,
+          partitionPlan: res.partitionPlan || null,
         });
         setIdempotencyKey(generateUuid());
         onNotify?.(res.message || `Đã tiếp nhận job ${res.jobId}`, 'info');
@@ -415,49 +400,15 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
     }
   };
 
-  const handleRunStarter = async (e) => {
-    e.preventDefault();
-    setStarterLoading(true);
-    setStarterError(null);
-    try {
-      const res = await api.runStarter({ expr1, expr2, topOp });
-      setStarterResult(res);
-      onNotify?.('Đã giải biểu thức song song thành công.', 'success');
-    } catch (err) {
-      setStarterError(err.message);
-    } finally {
-      setStarterLoading(false);
-    }
-  };
-
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      {/* Top Mode Switcher */}
+      {/* Top Header */}
       <div className="card" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
         <div>
-          <div className="segmented" role="group" aria-label="Chọn loại bài toán">
-            <button
-              type="button"
-              className={`segmented-btn ${mode === 'matrix' ? 'active' : ''}`}
-              onClick={() => setMode('matrix')}
-            >
-              <Calculator size={15} />
-              <span>Tính Toán Ma Trận</span>
-            </button>
-            <button
-              type="button"
-              className={`segmented-btn ${mode === 'starter' ? 'active' : ''}`}
-              onClick={() => setMode('starter')}
-            >
-              <Sparkles size={15} />
-              <span>Biểu Thức Số Học Song Song</span>
-            </button>
-          </div>
-          <p className="card-subtitle" style={{ marginTop: 8 }}>
-            {mode === 'matrix'
-              ? 'Gửi phép tính ma trận nhỏ trực tiếp hoặc chia nhỏ ma trận tới 1000×1000 chạy phân tán trên cụm Worker.'
-              : 'Minh họa luồng tách 2 biểu thức con sang các Worker tính song song rồi Master gộp kết quả cuối.'}
-          </p>
+          <h2 className="card-title">
+            <Calculator size={16} />
+            <span>Tính Toán Ma Trận</span>
+          </h2>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }} aria-label="Worker sẵn sàng">
@@ -479,14 +430,12 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
         </div>
       </div>
 
-      {mode === 'matrix' ? (
-        <div className="solver-stack">
+      <div className="solver-stack">
           {/* Top Section: Config & Input (Full Width) */}
           <div className="card">
             <div className="card-header">
               <div>
                 <h2 className="card-title">1. Cấu hình & Dữ liệu đầu vào</h2>
-                <p className="card-subtitle">Chọn quy mô, phép toán và nhập ma trận (hiển thị đầy đủ tới 30×30)</p>
               </div>
             </div>
 
@@ -503,10 +452,9 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
                   }}
                 >
                   <div className="policy-option-title">
-                    <span>Nhanh / Trực quan (≤ 30×30, Đồng bộ)</span>
-                    <span className="mono muted" style={{ fontSize: 11 }}>POST /api/compute</span>
+                    <span>Tính toán trên ma trận cỡ nhỏ &amp; vừa</span>
                   </div>
-                  <div className="policy-option-desc">Nhập/dán từng ô trực tiếp tối đa 30×30, trả kết quả và Speedup ngay lập tức.</div>
+                  <div className="policy-option-desc">Nhập/dán để giải bài toán giữa các ma trận cỡ nhỏ và trung bình (tối đa 30×30).</div>
                 </button>
                 <button
                   type="button"
@@ -517,10 +465,9 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
                   }}
                 >
                   <div className="policy-option-title">
-                    <span>Quy mô lớn (tới 50.000.000 phần tử, Bất đồng bộ)</span>
-                    <span className="mono muted" style={{ fontSize: 11 }}>POST /api/compute/async</span>
+                    <span>Tính toán trên ma trận cỡ lớn</span>
                   </div>
-                  <div className="policy-option-desc">Sinh dữ liệu tự động tới 50M phần tử, tự chia việc theo Worker và tóm lược kết quả lớn.</div>
+                  <div className="policy-option-desc">Giải bài toán giữa các ma trận ngẫu nhiên cỡ lớn tối đa 5000×5000 và đưa ra kết quả đo.</div>
                 </button>
               </div>
             </div>
@@ -743,9 +690,9 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
             ) : (
               <>
                 <div className="form-group">
-                  <span className="form-label">Preset kích thước lớn (tối đa 50.000.000 phần tử ≈ 7071×7071)</span>
+                  <span className="form-label">Preset kích thước lớn (tối đa 2 ma trận 5000×5000)</span>
                   <div className="chip-row">
-                    {[100, 500, 1000, 3000, 7071].map((sz) => (
+                    {[100, 500, 1000, 3000, 5000].map((sz) => (
                       <button key={sz} type="button" className="chip" onClick={() => applyAsyncPreset(sz)}>
                         {sz}×{sz}
                       </button>
@@ -760,7 +707,7 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
                       id="async-rows-a"
                       type="number"
                       min={1}
-                      max={1000000}
+                      max={5000}
                       className="input"
                       value={asyncRowsA}
                       onChange={(e) => setAsyncRowsA(Number(e.target.value))}
@@ -772,7 +719,7 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
                       id="async-cols-a"
                       type="number"
                       min={1}
-                      max={1000000}
+                      max={5000}
                       className="input"
                       value={asyncColsA}
                       onChange={(e) => setAsyncColsA(Number(e.target.value))}
@@ -786,7 +733,7 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
                           id="async-rows-b"
                           type="number"
                           min={1}
-                          max={1000000}
+                          max={5000}
                           className="input"
                           value={asyncRowsB}
                           onChange={(e) => setAsyncRowsB(Number(e.target.value))}
@@ -798,7 +745,7 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
                           id="async-cols-b"
                           type="number"
                           min={1}
-                          max={1000000}
+                          max={5000}
                           className="input"
                           value={asyncColsB}
                           onChange={(e) => setAsyncColsB(Number(e.target.value))}
@@ -885,17 +832,20 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
                 )}
 
                 <div className="form-row" style={{ marginBottom: 12 }}>
-                  <div className="form-group" style={{ flex: 1, minWidth: 140, marginBottom: 0 }}>
-                    <label className="form-label" htmlFor="task-count-input">Số tác vụ (0 = Tự động)</label>
+                  <div className="form-group" style={{ flex: 1, minWidth: 160, marginBottom: 0 }}>
+                    <label className="form-label" htmlFor="task-count-input">Số tác vụ (0 = Tự động tối ưu)</label>
                     <input
                       id="task-count-input"
                       type="number"
                       min={0}
-                      max={1024}
+                      max={128}
                       className="input"
                       value={taskCount}
                       onChange={(e) => setTaskCount(Number(e.target.value))}
                     />
+                    <div className="muted" style={{ fontSize: 11, marginTop: 4 }}>
+                      Mặc định 0: Master tự chia số tác vụ vừa phải (tối đa 12–24 tùy phép toán, không chia dàn trải theo mọi Worker) để tránh nghẽn tách &amp; gom kết quả.
+                    </div>
                   </div>
                   <div className="form-group" style={{ flex: 2, minWidth: 180, marginBottom: 0 }}>
                     <label className="form-label">
@@ -955,7 +905,7 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
                 {submitting
                   ? 'Đang gửi tới Master...'
                   : scaleMode === 'sync'
-                    ? 'Thực thi Đồng bộ ngay'
+                    ? 'Giải Ma trận'
                     : 'Gửi Job Bất đồng bộ (Chạy nền)'}
               </span>
             </button>
@@ -1026,7 +976,7 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
                 </div>
               ) : (
                 <div className="empty-state">
-                  Chọn phép toán và nhấn <strong>Thực thi Đồng bộ ngay</strong> để xem ma trận kết quả và Speedup.
+                  Chọn phép toán và nhấn <strong>Giải ma trận</strong> để xem kết quả giải.
                 </div>
               )
             ) : asyncProgress ? (
@@ -1062,6 +1012,30 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
                     <div className="kpi-value">{formatDurationMs(asyncProgress.etaMs)}</div>
                   </div>
                 </div>
+
+                {(asyncProgress.partitionPlan || asyncProgress.resultSummary?.partitionPlan) && (() => {
+                  const planInfo = asyncProgress.resultSummary?.partitionPlan || asyncProgress.partitionPlan;
+                  const transportMode = asyncProgress.resultSummary?.transportMode;
+                  if (!planInfo || (!planInfo.reason && !planInfo.strategy)) return null;
+                  return (
+                    <div className="hint-box" style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
+                        <strong>Chiến lược chia tác vụ tối ưu</strong>
+                        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                          {planInfo.strategy && (
+                            <span className="badge badge-info mono">{planInfo.strategy}</span>
+                          )}
+                          {transportMode === 'EXACT_GENERATOR_ZERO_COPY' && (
+                            <span className="badge badge-success mono">Zero-copy descriptor</span>
+                          )}
+                        </div>
+                      </div>
+                      {planInfo.reason && (
+                        <div style={{ fontSize: 12 }}>{planInfo.reason}</div>
+                      )}
+                    </div>
+                  );
+                })()}
 
                 {asyncProgress.waitingReason && (
                   <div className="banner banner-warning">
@@ -1193,125 +1167,6 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
             )}
           </div>
         </div>
-      ) : (
-        /* Mode B: Arithmetic Starter */
-        <div className="grid-2-equal">
-          <form className="card" onSubmit={handleRunStarter}>
-            <div className="card-header">
-              <div>
-                <h2 className="card-title">Biểu thức Số học Song song</h2>
-                <p className="card-subtitle">Kiểm tra nhanh luồng chia tác vụ sang 2 Worker (POST /api/starter)</p>
-              </div>
-            </div>
-
-            <div className="form-group">
-              <span className="form-label">Ví dụ mẫu nhanh</span>
-              <div className="chip-row">
-                {STARTER_PRESETS.map((p) => (
-                  <button
-                    key={p.label}
-                    type="button"
-                    className="chip"
-                    onClick={() => {
-                      setExpr1(p.expr1);
-                      setTopOp(p.topOp);
-                      setExpr2(p.expr2);
-                    }}
-                  >
-                    {p.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="form-row">
-              <div className="form-group" style={{ flex: 2, minWidth: 140 }}>
-                <label className="form-label" htmlFor="starter-expr1">Biểu thức nhánh 1 (expr1)</label>
-                <input
-                  id="starter-expr1"
-                  type="text"
-                  className="input mono"
-                  value={expr1}
-                  onChange={(e) => setExpr1(e.target.value)}
-                  required
-                />
-              </div>
-              <div className="form-group" style={{ flex: 1, minWidth: 90 }}>
-                <label className="form-label" htmlFor="starter-topop">Phép gộp</label>
-                <select
-                  id="starter-topop"
-                  className="select mono"
-                  value={topOp}
-                  onChange={(e) => setTopOp(e.target.value)}
-                >
-                  <option value="+">+</option>
-                  <option value="-">-</option>
-                  <option value="*">*</option>
-                  <option value="/">/</option>
-                </select>
-              </div>
-              <div className="form-group" style={{ flex: 2, minWidth: 140 }}>
-                <label className="form-label" htmlFor="starter-expr2">Biểu thức nhánh 2 (expr2)</label>
-                <input
-                  id="starter-expr2"
-                  type="text"
-                  className="input mono"
-                  value={expr2}
-                  onChange={(e) => setExpr2(e.target.value)}
-                  required
-                />
-              </div>
-            </div>
-
-            {starterError && (
-              <div className="banner banner-danger" style={{ marginBottom: 12 }}>
-                <span>{starterError}</span>
-              </div>
-            )}
-
-            <button type="submit" className="btn btn-primary" disabled={starterLoading}>
-              <Play size={16} />
-              <span>{starterLoading ? 'Đang tính song song...' : 'Tính biểu thức song song'}</span>
-            </button>
-          </form>
-
-          <div className="card">
-            <div className="card-header">
-              <h2 className="card-title">Sơ đồ thực thi & Kết quả</h2>
-            </div>
-
-            <div className="starter-flow" style={{ marginBottom: 16 }}>
-              <div className="starter-node">
-                <div className="muted">Worker 1</div>
-                <strong className="mono">{expr1 || '...'}</strong>
-              </div>
-              <span className="mono">{topOp}</span>
-              <div className="starter-node">
-                <div className="muted">Worker 2</div>
-                <strong className="mono">{expr2 || '...'}</strong>
-              </div>
-              <ArrowRight size={16} />
-              <div className="starter-node">
-                <div className="muted">Master gộp ({topOp})</div>
-                <strong className="mono">
-                  ({expr1}) {topOp} ({expr2})
-                </strong>
-              </div>
-            </div>
-
-            {starterResult ? (
-              <div className="kpi-card" style={{ textAlign: 'center' }}>
-                <div className="kpi-label">Kết quả tổng hợp</div>
-                <div className="kpi-value" style={{ fontSize: 32, color: 'var(--success)' }}>
-                  {formatNumber(starterResult.result)}
-                </div>
-              </div>
-            ) : (
-              <div className="empty-state">Nhấn <strong>Tính biểu thức song song</strong> để chạy trên cụm Worker.</div>
-            )}
-          </div>
-        </div>
-      )}
 
       {/* Paste CSV Modal */}
       {pasteTarget && (

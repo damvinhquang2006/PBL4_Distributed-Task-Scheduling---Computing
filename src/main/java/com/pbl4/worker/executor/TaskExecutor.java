@@ -3,6 +3,7 @@ package com.pbl4.worker.executor;
 import com.pbl4.computing.graph.Graph;
 import com.pbl4.computing.graph.ShortestPathAlgorithms;
 import com.pbl4.computing.matrix.Matrix;
+import com.pbl4.computing.matrix.MatrixGenerators;
 import com.pbl4.computing.matrix.MatrixOperations;
 import com.pbl4.core.model.Task;
 import com.pbl4.core.model.TaskResult;
@@ -65,7 +66,9 @@ public class TaskExecutor {
             checkCancelled();
             TaskResult result = TaskResult.success(task.getTaskId(), task.getJobId(), workerId);
 
-            if (task.hasPayload("genA")) {
+            if (Boolean.TRUE.equals(task.getPayloadValue("exactGenerator"))) {
+                executeExactGeneratorTask(workerId, task, result);
+            } else if (task.hasPayload("genA")) {
                 executeDescriptorTask(workerId, task, result);
             } else {
                 switch (task.getTaskType()) {
@@ -264,24 +267,7 @@ public class TaskExecutor {
         sleepPacing(25);
 
         System.out.printf("[%s]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):%n", workerId);
-        double[][] sliceC = new double[sliceRows][colsB];
-
-        for (int i = 0; i < sliceRows; i++) {
-            reportProgress(i + 1, sliceRows);
-            for (int k = 0; k < kDim; k++) {
-                double aVal = sliceA[i][k];
-                for (int j = 0; j < colsB; j++) {
-                    sliceC[i][j] += aVal * dataB[k][j];
-                }
-            }
-
-            int percent = (int) Math.round(((i + 1.0) / sliceRows) * 100);
-            if (sliceRows <= 8 || i % Math.max(1, sliceRows / 4) == 0 || i == sliceRows - 1) {
-                System.out.printf("[%s]  |    |-- Tien do: %s %3d%% (Dong %d/%d hoan tat)%n",
-                        workerId, getProgressBar(percent), percent, (i + 1), sliceRows);
-                sleepPacing(30);
-            }
-        }
+        double[][] sliceC = multiplySlices(sliceA, dataB, colsB, workerId, sliceRows <= 32);
 
         System.out.printf("[%s]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo %d dong!... OK%n", workerId, sliceRows);
         result.addResult("startRow", startRow);
@@ -290,6 +276,33 @@ public class TaskExecutor {
 
         System.out.printf("[%s]  |-- [Buoc 5/5] Dong goi lat cat C_slice [%d x %d] vao TaskResult... OK%n",
                 workerId, sliceRows, colsB);
+    }
+
+    private static double[][] multiplySlices(double[][] sliceA, double[][] dataB, int colsB, String workerId, boolean verbose) {
+        int sliceRows = sliceA.length;
+        int kDim = sliceA[0].length;
+        double[][] sliceC = new double[sliceRows][colsB];
+        int logStep = Math.max(1, sliceRows / 4);
+        for (int i = 0; i < sliceRows; i++) {
+            reportProgress(i + 1, sliceRows);
+            double[] aRow = sliceA[i];
+            double[] cRow = sliceC[i];
+            for (int k = 0; k < kDim; k++) {
+                double aVal = aRow[k];
+                if (aVal == 0.0) continue;
+                double[] bRow = dataB[k];
+                for (int j = 0; j < colsB; j++) {
+                    cRow[j] += aVal * bRow[j];
+                }
+            }
+            if (verbose && (sliceRows <= 8 || i % logStep == 0 || i == sliceRows - 1)) {
+                int percent = (int) Math.round(((i + 1.0) / sliceRows) * 100);
+                System.out.printf("[%s]  |    |-- Tien do: %s %3d%% (Dong %d/%d hoan tat)%n",
+                        workerId, getProgressBar(percent), percent, (i + 1), sliceRows);
+                sleepPacing(30);
+            }
+        }
+        return sliceC;
     }
 
     /**
@@ -524,10 +537,149 @@ public class TaskExecutor {
 
     @SuppressWarnings("unchecked")
     private static double[][] parse2DArray(Object obj) {
-        if (obj instanceof double[][]) {
-            return (double[][]) obj;
+        if (obj instanceof double[][] arr) {
+            return arr;
+        }
+        if (obj instanceof List<?> outer) {
+            int rows = outer.size();
+            double[][] out = new double[rows][];
+            for (int r = 0; r < rows; r++) {
+                Object rowObj = outer.get(r);
+                if (rowObj instanceof double[] rowArr) {
+                    out[r] = rowArr;
+                } else if (rowObj instanceof List<?> inner) {
+                    int cols = inner.size();
+                    double[] row = new double[cols];
+                    for (int c = 0; c < cols; c++) {
+                        Object cell = inner.get(c);
+                        row[c] = (cell instanceof Number n) ? n.doubleValue() : toDouble(cell);
+                    }
+                    out[r] = row;
+                } else {
+                    out[r] = JsonUtils.getMapper().convertValue(rowObj, double[].class);
+                }
+            }
+            return out;
         }
         return JsonUtils.getMapper().convertValue(obj, double[][].class);
+    }
+
+    /**
+     * Exact zero-copy generator execution: generates assigned slices locally on the Worker (caching shared matrix B/A
+     * across chunks of the same job) and computes 100% exact results with zero Master serialization bottleneck.
+     */
+    @SuppressWarnings("unchecked")
+    private static void executeExactGeneratorTask(String workerId, Task task, TaskResult result) {
+        String op = String.valueOf(task.getPayloadOrDefault("operation", "x")).trim().toLowerCase();
+        int rowsA = toInt(task.getPayloadValue("rowsA"));
+        int colsA = toInt(task.getPayloadValue("colsA"));
+        int rowsB = toInt(task.getPayloadValue("rowsB"));
+        int colsB = toInt(task.getPayloadValue("colsB"));
+        double scalar = task.hasPayload("scalar") ? toDouble(task.getPayloadValue("scalar")) : 2.0;
+        MatrixGenerators.Spec specA = MatrixGenerators.Spec.fromMap((Map<String, Object>) task.getPayloadValue("genA"));
+
+        if ("det".equals(op)) {
+            List<?> columnsRaw = (List<?>) task.getPayloadValue("assignedColumns");
+            if (columnsRaw == null || columnsRaw.isEmpty()) {
+                throw new IllegalArgumentException("Determinant task has no assigned columns");
+            }
+            double[][] matrixData = MatrixGenerators.getOrGenerateFullCached(rowsA, colsA, specA);
+            int n = matrixData.length;
+            double partialDet = 0.0;
+            int pivotsPerMinor = Math.max(1, n - 1);
+            for (int i = 0; i < columnsRaw.size(); i++) {
+                checkCancelled();
+                int cofactorIndex = i;
+                int col = toInt(columnsRaw.get(i));
+                double coefficient = matrixData[0][col];
+                double cofactorSign = (col % 2 == 0) ? 1.0 : -1.0;
+                double minorDet = (n == 1) ? 1.0 : MatrixOperations.determinant(new Matrix(minor(matrixData, 0, col)),
+                        (completed, total) -> reportProgress(cofactorIndex * pivotsPerMinor + completed, columnsRaw.size() * pivotsPerMinor));
+                reportProgress((i + 1) * pivotsPerMinor, columnsRaw.size() * pivotsPerMinor);
+                partialDet += cofactorSign * coefficient * minorDet;
+            }
+            result.addResult("partialDeterminant", partialDet);
+            result.addResult("columnCount", columnsRaw.size());
+            return;
+        }
+
+        int startRow = toInt(task.getPayloadValue("startRow"));
+        int endRow = toInt(task.getPayloadValue("endRow"));
+        int sliceRows = Math.max(1, endRow - startRow);
+
+        switch (op) {
+            case "+", "-", "%" -> {
+                MatrixGenerators.Spec specB = MatrixGenerators.Spec.fromMap((Map<String, Object>) task.getPayloadValue("genB"));
+                double[][] sliceA = MatrixGenerators.generateSlice(startRow, endRow, colsA, specA);
+                double[][] sliceB = MatrixGenerators.generateSlice(startRow, endRow, colsA, specB);
+                double[][] sliceC = new double[sliceRows][colsA];
+                for (int i = 0; i < sliceRows; i++) {
+                    reportProgress(i + 1, sliceRows);
+                    double[] aRow = sliceA[i];
+                    double[] bRow = sliceB[i];
+                    double[] cRow = sliceC[i];
+                    if ("+".equals(op)) {
+                        for (int j = 0; j < colsA; j++) cRow[j] = aRow[j] + bRow[j];
+                    } else if ("-".equals(op)) {
+                        for (int j = 0; j < colsA; j++) cRow[j] = aRow[j] - bRow[j];
+                    } else {
+                        for (int j = 0; j < colsA; j++) {
+                            double bv = bRow[j];
+                            cRow[j] = Math.abs(bv) < 1e-9 ? 0.0 : (aRow[j] % bv);
+                        }
+                    }
+                }
+                result.addResult("startRow", startRow);
+                result.addResult("rowCount", sliceC.length);
+                result.addResult("sliceResult", sliceC);
+            }
+            case "x", "*" -> {
+                MatrixGenerators.Spec specB = MatrixGenerators.Spec.fromMap((Map<String, Object>) task.getPayloadValue("genB"));
+                double[][] sliceA = MatrixGenerators.generateSlice(startRow, endRow, colsA, specA);
+                double[][] dataB = MatrixGenerators.getOrGenerateFullCached(rowsB, colsB, specB);
+                double[][] sliceC = multiplySlices(sliceA, dataB, colsB, workerId, false);
+                result.addResult("startRow", startRow);
+                result.addResult("rowCount", sliceC.length);
+                result.addResult("sliceResult", sliceC);
+            }
+            case "scalar" -> {
+                double[][] sliceA = MatrixGenerators.generateSlice(startRow, endRow, colsA, specA);
+                double[][] sliceC = new double[sliceRows][colsA];
+                for (int i = 0; i < sliceRows; i++) {
+                    reportProgress(i + 1, sliceRows);
+                    double[] aRow = sliceA[i];
+                    double[] cRow = sliceC[i];
+                    for (int j = 0; j < colsA; j++) cRow[j] = aRow[j] * scalar;
+                }
+                result.addResult("startRow", startRow);
+                result.addResult("rowCount", sliceC.length);
+                result.addResult("sliceResult", sliceC);
+            }
+            case "t" -> {
+                double[][] sliceA = MatrixGenerators.generateSlice(startRow, endRow, colsA, specA);
+                double[][] transposed = MatrixOperations.transposeSlice(sliceA, TaskExecutor::reportProgress);
+                result.addResult("startRow", startRow);
+                result.addResult("rowCount", transposed.length);
+                result.addResult("sliceResult", transposed);
+            }
+            case "rank" -> {
+                double[][] sliceA = MatrixGenerators.generateSlice(startRow, endRow, colsA, specA);
+                double[][] localBasis = MatrixOperations.rowBasis(sliceA, colsA, TaskExecutor::reportProgress);
+                result.addResult("startRow", startRow);
+                result.addResult("basisRows", localBasis);
+                result.addResult("localRank", localBasis.length);
+            }
+            case "inv" -> {
+                double[][] matrixData = MatrixGenerators.getOrGenerateFullCached(rowsA, colsA, specA);
+                double[][] invSlice = MatrixOperations.invertRowSlice(matrixData, startRow, endRow, TaskExecutor::reportProgress);
+                result.addResult("startRow", startRow);
+                result.addResult("rowCount", invSlice.length);
+                result.addResult("sliceResult", invSlice);
+            }
+            default -> throw new IllegalArgumentException("Unsupported exact generator operation: " + op);
+        }
+        System.out.printf("[%s]  |-- [Zero-Copy] Hoan thanh %s [%d..%d)/%d dong%n",
+                workerId, op.toUpperCase(), startRow, endRow, rowsA);
     }
 
     private static double[][] minor(double[][] matrix, int excludedRow, int excludedCol) {

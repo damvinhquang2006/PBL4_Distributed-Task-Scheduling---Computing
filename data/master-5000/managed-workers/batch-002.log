@@ -1,0 +1,570 @@
+[WorkerCluster] laptop=demo-a (Laptop A) | opened=3/3 | ports=5204-5206 | compute limit=15 | Master=127.0.0.1:5000
+[WorkerCluster] Waiting for REGISTER_ACK; opened ports are not confirmed registrations.
+[WorkerCluster] laptop=demo-a | REGISTERED 0/3 | opened 3/3
+[Worker] REGISTERED demo-a-worker-09 | laptop=demo-a (Laptop A) | 127.0.0.1:5206 -> Master 127.0.0.1:5000
+[Worker] REGISTERED demo-a-worker-08 | laptop=demo-a (Laptop A) | 127.0.0.1:5205 -> Master 127.0.0.1:5000
+[Worker] REGISTERED demo-a-worker-07 | laptop=demo-a (Laptop A) | 127.0.0.1:5204 -> Master 127.0.0.1:5000
+[WorkerCluster] laptop=demo-a | REGISTERED 3/3 | opened 3/3
+[demo-a-worker-08]  |-- [Buoc 1/5] Nhan lat cat A [4 x 100] (startRow=44) va ma tran B [100 x 100]... OK
+[demo-a-worker-08]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [4 x 100]... OK
+[demo-a-worker-08]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
+[demo-a-worker-07]  |-- [Buoc 1/5] Nhan lat cat A [4 x 100] (startRow=40) va ma tran B [100 x 100]... OK
+[demo-a-worker-07]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [4 x 100]... OK
+[demo-a-worker-07]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
+[demo-a-worker-08]  |    |-- Tien do: [==--------]  25% (Dong 1/4 hoan tat)
+[demo-a-worker-09]  |-- [Buoc 1/5] Nhan lat cat A [4 x 100] (startRow=48) va ma tran B [100 x 100]... OK
+[demo-a-worker-09]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [4 x 100]... OK
+[demo-a-worker-09]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
+[demo-a-worker-07]  |    |-- Tien do: [==--------]  25% (Dong 1/4 hoan tat)
+[demo-a-worker-08]  |    |-- Tien do: [=====-----]  50% (Dong 2/4 hoan tat)
+[demo-a-worker-09]  |    |-- Tien do: [==--------]  25% (Dong 1/4 hoan tat)
+[demo-a-worker-07]  |    |-- Tien do: [=====-----]  50% (Dong 2/4 hoan tat)
+[demo-a-worker-08]  |    |-- Tien do: [=======---]  75% (Dong 3/4 hoan tat)
+[demo-a-worker-07]  |    |-- Tien do: [=======---]  75% (Dong 3/4 hoan tat)
+[demo-a-worker-09]  |    |-- Tien do: [=====-----]  50% (Dong 2/4 hoan tat)
+[demo-a-worker-08]  |    |-- Tien do: [==========] 100% (Dong 4/4 hoan tat)
+[demo-a-worker-08]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 4 dong!... OK
+[demo-a-worker-08]  |-- [Buoc 5/5] Dong goi lat cat C_slice [4 x 100] vao TaskResult... OK
+[demo-a-worker-07]  |    |-- Tien do: [==========] 100% (Dong 4/4 hoan tat)
+[demo-a-worker-07]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 4 dong!... OK
+[demo-a-worker-09]  |    |-- Tien do: [=======---]  75% (Dong 3/4 hoan tat)
+[demo-a-worker-07]  |-- [Buoc 5/5] Dong goi lat cat C_slice [4 x 100] vao TaskResult... OK
+[demo-a-worker-09]  |    |-- Tien do: [==========] 100% (Dong 4/4 hoan tat)
+[demo-a-worker-09]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 4 dong!... OK
+[demo-a-worker-09]  |-- [Buoc 5/5] Dong goi lat cat C_slice [4 x 100] vao TaskResult... OK
+[demo-a-worker-07]  |-- [Buoc 1/5] Nhan lat cat A [4 x 100] (startRow=64) va ma tran B [100 x 100]... OK
+[demo-a-worker-07]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [4 x 100]... OK
+[demo-a-worker-07]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
+[demo-a-worker-07]  |    |-- Tien do: [==--------]  25% (Dong 1/4 hoan tat)
+[demo-a-worker-07]  |    |-- Tien do: [=====-----]  50% (Dong 2/4 hoan tat)
+[demo-a-worker-07]  |    |-- Tien do: [=======---]  75% (Dong 3/4 hoan tat)
+[demo-a-worker-07]  |    |-- Tien do: [==========] 100% (Dong 4/4 hoan tat)
+[demo-a-worker-07]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 4 dong!... OK
+[demo-a-worker-07]  |-- [Buoc 5/5] Dong goi lat cat C_slice [4 x 100] vao TaskResult... OK
+[demo-a-worker-09]  |-- [Buoc 1/5] Nhan lat cat A [4 x 100] (startRow=72) va ma tran B [100 x 100]... OK
+[demo-a-worker-09]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [4 x 100]... OK
+[demo-a-worker-09]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
+[demo-a-worker-09]  |    |-- Tien do: [==--------]  25% (Dong 1/4 hoan tat)
+[demo-a-worker-09]  |    |-- Tien do: [=====-----]  50% (Dong 2/4 hoan tat)
+[demo-a-worker-09]  |    |-- Tien do: [=======---]  75% (Dong 3/4 hoan tat)
+[demo-a-worker-09]  |    |-- Tien do: [==========] 100% (Dong 4/4 hoan tat)
+[demo-a-worker-09]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 4 dong!... OK
+[demo-a-worker-08]  |-- [Buoc 1/5] Nhan lat cat A [4 x 100] (startRow=68) va ma tran B [100 x 100]... OK
+[demo-a-worker-08]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [4 x 100]... OK
+[demo-a-worker-08]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
+[demo-a-worker-08]  |    |-- Tien do: [==--------]  25% (Dong 1/4 hoan tat)
+[demo-a-worker-09]  |-- [Buoc 5/5] Dong goi lat cat C_slice [4 x 100] vao TaskResult... OK
+[demo-a-worker-08]  |    |-- Tien do: [=====-----]  50% (Dong 2/4 hoan tat)
+[demo-a-worker-08]  |    |-- Tien do: [=======---]  75% (Dong 3/4 hoan tat)
+[demo-a-worker-08]  |    |-- Tien do: [==========] 100% (Dong 4/4 hoan tat)
+[demo-a-worker-08]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 4 dong!... OK
+[demo-a-worker-08]  |-- [Buoc 5/5] Dong goi lat cat C_slice [4 x 100] vao TaskResult... OK
+[demo-a-worker-09]  |-- [Buoc 1/5] Nhan lat cat A [2 x 30] (startRow=6) va ma tran B [30 x 30]... OK
+[demo-a-worker-08]  |-- [Buoc 1/5] Nhan lat cat A [2 x 30] (startRow=4) va ma tran B [30 x 30]... OK
+[demo-a-worker-07]  |-- [Buoc 1/5] Nhan lat cat A [2 x 30] (startRow=2) va ma tran B [30 x 30]... OK
+[demo-a-worker-07]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [2 x 30]... OK
+[demo-a-worker-07]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
+[demo-a-worker-09]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [2 x 30]... OK
+[demo-a-worker-08]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [2 x 30]... OK
+[demo-a-worker-08]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
+[demo-a-worker-07]  |    |-- Tien do: [=====-----]  50% (Dong 1/2 hoan tat)
+[demo-a-worker-09]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
+[demo-a-worker-08]  |    |-- Tien do: [=====-----]  50% (Dong 1/2 hoan tat)
+[demo-a-worker-07]  |    |-- Tien do: [==========] 100% (Dong 2/2 hoan tat)
+[demo-a-worker-07]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 2 dong!... OK
+[demo-a-worker-07]  |-- [Buoc 5/5] Dong goi lat cat C_slice [2 x 30] vao TaskResult... OK
+[demo-a-worker-09]  |    |-- Tien do: [=====-----]  50% (Dong 1/2 hoan tat)
+[demo-a-worker-08]  |    |-- Tien do: [==========] 100% (Dong 2/2 hoan tat)
+[demo-a-worker-08]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 2 dong!... OK
+[demo-a-worker-08]  |-- [Buoc 5/5] Dong goi lat cat C_slice [2 x 30] vao TaskResult... OK
+[demo-a-worker-09]  |    |-- Tien do: [==========] 100% (Dong 2/2 hoan tat)
+[demo-a-worker-09]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 2 dong!... OK
+[demo-a-worker-09]  |-- [Buoc 5/5] Dong goi lat cat C_slice [2 x 30] vao TaskResult... OK
+[demo-a-worker-09]  |-- [Buoc 1/5] Nhan lat cat A [1 x 30] (startRow=20) va ma tran B [30 x 30]... OK
+[demo-a-worker-09]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [1 x 30]... OK
+[demo-a-worker-07]  |-- [Buoc 1/5] Nhan lat cat A [1 x 30] (startRow=18) va ma tran B [30 x 30]... OK
+[demo-a-worker-07]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [1 x 30]... OK
+[demo-a-worker-07]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
+[demo-a-worker-08]  |-- [Buoc 1/5] Nhan lat cat A [1 x 30] (startRow=19) va ma tran B [30 x 30]... OK
+[demo-a-worker-08]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [1 x 30]... OK
+[demo-a-worker-08]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
+[demo-a-worker-09]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
+[demo-a-worker-07]  |    |-- Tien do: [==========] 100% (Dong 1/1 hoan tat)
+[demo-a-worker-07]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 1 dong!... OK
+[demo-a-worker-07]  |-- [Buoc 5/5] Dong goi lat cat C_slice [1 x 30] vao TaskResult... OK
+[demo-a-worker-08]  |    |-- Tien do: [==========] 100% (Dong 1/1 hoan tat)
+[demo-a-worker-08]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 1 dong!... OK
+[demo-a-worker-08]  |-- [Buoc 5/5] Dong goi lat cat C_slice [1 x 30] vao TaskResult... OK
+[demo-a-worker-09]  |    |-- Tien do: [==========] 100% (Dong 1/1 hoan tat)
+[demo-a-worker-09]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 1 dong!... OK
+[demo-a-worker-09]  |-- [Buoc 5/5] Dong goi lat cat C_slice [1 x 30] vao TaskResult... OK
+[demo-a-worker-08]  |-- [Buoc 1/5] Nhan lat cat A [1 x 30] (startRow=28) va ma tran B [30 x 30]... OK
+[demo-a-worker-08]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [1 x 30]... OK
+[demo-a-worker-08]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
+[demo-a-worker-07]  |-- [Buoc 1/5] Nhan lat cat A [1 x 30] (startRow=27) va ma tran B [30 x 30]... OK
+[demo-a-worker-07]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [1 x 30]... OK
+[demo-a-worker-07]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
+[demo-a-worker-09]  |-- [Buoc 1/5] Nhan lat cat A [1 x 30] (startRow=29) va ma tran B [30 x 30]... OK
+[demo-a-worker-09]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [1 x 30]... OK
+[demo-a-worker-09]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
+[demo-a-worker-08]  |    |-- Tien do: [==========] 100% (Dong 1/1 hoan tat)
+[demo-a-worker-08]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 1 dong!... OK
+[demo-a-worker-08]  |-- [Buoc 5/5] Dong goi lat cat C_slice [1 x 30] vao TaskResult... OK
+[demo-a-worker-07]  |    |-- Tien do: [==========] 100% (Dong 1/1 hoan tat)
+[demo-a-worker-07]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 1 dong!... OK
+[demo-a-worker-07]  |-- [Buoc 5/5] Dong goi lat cat C_slice [1 x 30] vao TaskResult... OK
+[demo-a-worker-09]  |    |-- Tien do: [==========] 100% (Dong 1/1 hoan tat)
+[demo-a-worker-09]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 1 dong!... OK
+[demo-a-worker-09]  |-- [Buoc 5/5] Dong goi lat cat C_slice [1 x 30] vao TaskResult... OK
+[Worker connection] Read timed out
+[Worker connection] Read timed out
+[Worker connection] Read timed out
+[Worker connection] Read timed out
+[Worker connection] Read timed out
+[Worker reconnect] demo-a-worker-08 / demo-a: Read timed out
+[WorkerCluster] laptop=demo-a | REGISTERED 2/3 | opened 3/3
+[Worker reconnect] demo-a-worker-07 / demo-a: Read timed out
+[WorkerCluster] laptop=demo-a | REGISTERED 1/3 | opened 3/3
+[Worker reconnect] demo-a-worker-09 / demo-a: Read timed out
+[WorkerCluster] laptop=demo-a | REGISTERED 0/3 | opened 3/3
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-07 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-09 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-08 / demo-a: Connection refused: getsockopt
+[WorkerCluster] Supervisor lease lost; stopping orphaned process group.
+[WorkerCluster] laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | opened=3/3 | ports=5201-5203 | compute limit=15 | Master=127.0.0.1:5000
+[WorkerCluster] Waiting for REGISTER_ACK; opened ports are not confirmed registrations.
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 0/3 | opened 3/3
+[Worker] REGISTERED desktop-qbgbflp-worker-10 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5202 -> Master 127.0.0.1:5000
+[Worker] REGISTERED desktop-qbgbflp-worker-11 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5203 -> Master 127.0.0.1:5000
+[Worker] REGISTERED desktop-qbgbflp-worker-09 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5201 -> Master 127.0.0.1:5000
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 3/3 | opened 3/3

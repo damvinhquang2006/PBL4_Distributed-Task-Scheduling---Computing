@@ -1,0 +1,12 @@
+[WorkerCluster] laptop=demo-a (Laptop A) | opened=3/3 | ports=5207-5209 | compute limit=15 | Master=127.0.0.1:5000
+[WorkerCluster] Waiting for REGISTER_ACK; opened ports are not confirmed registrations.
+[WorkerCluster] laptop=demo-a | REGISTERED 0/3 | opened 3/3
+[Worker reconnect] demo-a-worker-12 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-10 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-11 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-11 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-10 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-12 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-10 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-11 / demo-a: Connection refused: getsockopt
+[Worker reconnect] demo-a-worker-12 / demo-a: Connection refused: getsockopt

@@ -1,0 +1,1 @@
+{"operation":"+","rowsA":2000,"colsA":2000,"rowsB":2000,"colsB":2000,"genA":{"val":0,"min":1,"seed":42,"generator":"random","max":10},"genB":{"val":0,"min":1,"seed":99,"generator":"random","max":10},"scalar":2.0,"taskCount":12,"requestedTaskCount":0,"compareSequential":true,"matrixA":null,"matrixB":null}

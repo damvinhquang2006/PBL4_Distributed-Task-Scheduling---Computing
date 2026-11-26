@@ -4,7 +4,6 @@ import {
   AlertTriangle,
   ChevronLeft,
   ChevronRight,
-  Download,
   RefreshCw,
   XCircle,
 } from 'lucide-react';
@@ -12,7 +11,6 @@ import { StatusBadge, getWorkerStatusKey } from '../components/StatusBadge';
 import { MetricBar } from '../components/MetricBar';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { formatDurationMs, formatNumber, formatTimestamp, resolveWorkerLabel, shortHash } from '../utils/formatters';
-import { downloadTextFile, matrixToCsv } from '../utils/matrixHelpers';
 
 const JOB_STATUSES = ['ALL', 'RUNNING', 'RECOVERING', 'COMPLETED', 'FAILED', 'CANCELLED'];
 
@@ -98,9 +96,9 @@ export function JobsTelemetryPage({
       const rowCount = windowSize;
       const colCount = 16;
       const page = await api.getJobResult(selectedJobId, {
-        startRow,
+        startRow: Math.max(0, Math.floor(startRow)),
         rowCount,
-        startCol,
+        startCol: Math.max(0, Math.floor(startCol)),
         colCount,
       });
       setResultPage(page);
@@ -151,8 +149,8 @@ export function JobsTelemetryPage({
 
   const handleJump = (e) => {
     e.preventDefault();
-    const r = Math.max(0, Math.min(Math.max(0, totalRows - 1), Number(jumpRow) || 0));
-    const c = Math.max(0, Math.min(Math.max(0, totalCols - 1), Number(jumpCol) || 0));
+    const r = Math.max(0, Math.min(Math.max(0, totalRows - 1), Math.floor(Number(jumpRow) || 0)));
+    const c = Math.max(0, Math.min(Math.max(0, totalCols - 1), Math.floor(Number(jumpCol) || 0)));
     setStartRow(r);
     setStartCol(c);
   };
@@ -451,20 +449,6 @@ export function JobsTelemetryPage({
                       </p>
                     )}
                   </div>
-                  {Array.isArray(resultPage?.result) && (
-                    <button
-                      type="button"
-                      className="btn btn-sm"
-                      onClick={() =>
-                        downloadTextFile(
-                          `${selectedJobId}-r${startRow}-c${startCol}.csv`,
-                          matrixToCsv(resultPage.result)
-                        )
-                      }
-                    >
-                      <Download size={13} /> Tải CSV trang hiện tại
-                    </button>
-                  )}
                 </div>
 
                 {resultError && (

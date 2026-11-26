@@ -2,10 +2,10 @@ import React from 'react';
 import { Activity, Calculator, Gauge, Server } from 'lucide-react';
 
 export const TABS = [
-  { id: 'solver', hash: '#/solver', label: '1. Giải bài toán', icon: Calculator },
-  { id: 'cluster', hash: '#/cluster', label: '2. Quản lý Master–Worker', icon: Server },
-  { id: 'benchmark', hash: '#/benchmark', label: '3. Benchmark (1 vs N)', icon: Gauge },
-  { id: 'jobs', hash: '#/jobs', label: '4. Job, Kết quả & Failover', icon: Activity },
+  { id: 'solver', hash: '#/solver', label: 'Giải bài toán ma trận', icon: Calculator },
+  { id: 'cluster', hash: '#/cluster', label: 'Quản lý Master/Worker', icon: Server },
+  { id: 'benchmark', hash: '#/benchmark', label: 'Bảng so sánh', icon: Gauge },
+  { id: 'jobs', hash: '#/jobs', label: 'Quá trình thực thi', icon: Activity },
 ];
 
 export function TabBar({ activeTab, onSelectTab, readyWorkers = 0, totalWorkers = 0, activeJobsCount = 0 }) {

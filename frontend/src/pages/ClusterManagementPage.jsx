@@ -22,17 +22,17 @@ const POLICIES = [
   {
     id: 'RESOURCE_AWARE',
     title: 'RESOURCE_AWARE',
-    desc: 'Thông minh theo CPU/RAM/Heap (Khuyên dùng)',
+    desc: 'Hoạt động hiệu quả theo dung lượng CPU/RAM',
   },
   {
     id: 'ROUND_ROBIN',
     title: 'ROUND_ROBIN',
-    desc: 'Chia đều xoay vòng từng Worker',
+    desc: 'Chia đều bài toán cho từng Worker',
   },
   {
     id: 'LEAST_LOADED',
     title: 'LEAST_LOADED',
-    desc: 'Ưu tiên Worker rảnh nhất',
+    desc: 'Ưu tiên giao việc cho Worker rảnh nhất',
   },
 ];
 
@@ -57,7 +57,6 @@ export function ClusterManagementPage({ cluster, api, onRefresh, onNotify }) {
   const [localMachineChoice, setLocalMachineChoice] = useState('local-ui');
   const [localMachineCustom, setLocalMachineCustom] = useState('');
   const [machineChoiceTouched, setMachineChoiceTouched] = useState(false);
-  const [localPrefix, setLocalPrefix] = useState('');
   const [localStartPaused, setLocalStartPaused] = useState(false);
   const [localBusy, setLocalBusy] = useState(false);
   const [localError, setLocalError] = useState(null);
@@ -192,7 +191,7 @@ export function ClusterManagementPage({ cluster, api, onRefresh, onNotify }) {
     try {
       await api.setPolicy(policyId);
       await onRefresh();
-      onNotify?.(`Đã chuyển chính sách sang ${policyId}`, 'success');
+      onNotify?.(`Đã chuyển Thuật toán sang ${policyId}`, 'success');
     } catch (err) {
       onNotify?.(err.message, 'danger');
     } finally {
@@ -217,9 +216,6 @@ export function ClusterManagementPage({ cluster, api, onRefresh, onNotify }) {
         machineId: effectiveLocalMachineId,
         startPaused: Boolean(localStartPaused),
       };
-      if (localPrefix.trim()) {
-        payload.displayNamePrefix = localPrefix.trim();
-      }
       const res = await api.startLocalWorkers(payload);
       await Promise.all([refreshLocalWorkers(), onRefresh()]);
       const startedCount = res?.count ?? countNum;
@@ -243,7 +239,7 @@ export function ClusterManagementPage({ cluster, api, onRefresh, onNotify }) {
     try {
       await api.stopLocalWorkers({ batchId });
       await Promise.all([refreshLocalWorkers(), onRefresh()]);
-      onNotify?.(`Đã dừng batch ${batchId} và chuyển Worker sang OFFLINE.`, 'info');
+      onNotify?.(`Đã dừng nhóm ${batchId} và chuyển Worker sang OFFLINE.`, 'info');
     } catch (err) {
       setLocalError(err.message);
       onNotify?.(err.message, 'danger');
@@ -475,7 +471,7 @@ export function ClusterManagementPage({ cluster, api, onRefresh, onNotify }) {
         <div className="card">
           <div className="card-header">
             <h2 className="card-title">
-              <Sliders size={16} /> Chính sách Cân bằng tải
+              <Sliders size={16} /> Thuật toán phân phối &amp; cân bằng tải
             </h2>
           </div>
           <div className="policy-list">
@@ -600,27 +596,6 @@ export function ClusterManagementPage({ cluster, api, onRefresh, onNotify }) {
                   />
                 </div>
               )}
-
-              <div className="form-group" style={{ flex: 1, minWidth: 160, marginBottom: 0 }}>
-                <label className="form-label" htmlFor="local-prefix-input">
-                  Tiền tố tên (displayNamePrefix)
-                </label>
-                <input
-                  id="local-prefix-input"
-                  type="text"
-                  className="input"
-                  placeholder="VD: DemoNode"
-                  value={localPrefix}
-                  onChange={(e) => setLocalPrefix(e.target.value)}
-                  disabled={localBusy}
-                />
-              </div>
-            </div>
-
-            <div className="hint-box" style={{ marginBottom: 12 }}>
-              <strong>Cảnh báo CPU dùng chung:</strong> Các Worker khởi động tại đây chạy trên cùng CPU vật lý với Master.
-              Nên dùng <code>{localWorkersData?.defaultMachineId || 'machineId của Master'}</code> để{' '}
-              <code>TaskScheduler</code> gom chung <code>HostParallelism</code>, tránh nhân đôi tải CPU thật.
             </div>
 
             <label className="inline-control" style={{ marginBottom: 12, cursor: 'pointer' }}>
@@ -651,7 +626,7 @@ export function ClusterManagementPage({ cluster, api, onRefresh, onNotify }) {
 
           <div>
             <div className="form-label" style={{ marginBottom: 8 }}>
-              <span>Danh sách Batch Worker cục bộ ({localBatches.length})</span>
+              <span>Danh sách nhóm Worker cục bộ ({localBatches.length})</span>
               <span className="mono muted">{aliveBatches.length} đang chạy</span>
             </div>
             {localBatches.length === 0 ? (
@@ -692,7 +667,7 @@ export function ClusterManagementPage({ cluster, api, onRefresh, onNotify }) {
                           onClick={() => handleStopBatch(batch.batchId)}
                         >
                           <Square size={12} />
-                          <span>Dừng batch</span>
+                          <span>Dừng hoạt động</span>
                         </button>
                       )}
                     </div>

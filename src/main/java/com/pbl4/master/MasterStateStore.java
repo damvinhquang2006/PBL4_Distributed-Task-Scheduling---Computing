@@ -4,6 +4,8 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.pbl4.core.model.TaskResult;
 import com.pbl4.core.network.JsonUtils;
+import com.pbl4.master.store.SolveHistoryEntry;
+import com.pbl4.master.store.WalEventRecord;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -19,26 +21,35 @@ import java.nio.file.AtomicMoveNotSupportedException;
 import java.security.MessageDigest;
 import java.util.*;
 
-/** Local append-only journal for accepted asynchronous matrix jobs and committed task results. */
-final class MasterStateStore implements AutoCloseable {
-    static final class StoredJob {
-        final String jobId;
-        final JsonNode request;
-        final long startedAt;
-        final long deadlineAt;
-        final int totalTasks;
-        String idempotencyKey;
-        String requestHash;
-        String state = "RUNNING";
-        String error;
-        JsonNode resultSummary;
-        final Map<String, TaskResult> results = new LinkedHashMap<>();
-        final Map<String, Map<String, Object>> attempts = new LinkedHashMap<>();
+/** Local append-only journal for accepted asynchronous matrix jobs, solve history, and committed task results. */
+public final class MasterStateStore implements AutoCloseable {
+    public static final class StoredJob {
+        public final String jobId;
+        public final JsonNode request;
+        public final long startedAt;
+        public final long deadlineAt;
+        public final int totalTasks;
+        public String idempotencyKey;
+        public String requestHash;
+        public String state = "RUNNING";
+        public String error;
+        public JsonNode resultSummary;
+        public final Map<String, TaskResult> results = new LinkedHashMap<>();
+        public final Set<String> completedTaskIds = new LinkedHashSet<>();
+        public final Map<String, Map<String, Object>> attempts = new LinkedHashMap<>();
 
         StoredJob(String jobId, JsonNode request, long startedAt, long deadlineAt, int totalTasks) {
             this.jobId = jobId; this.request = request; this.startedAt = startedAt; this.deadlineAt = deadlineAt; this.totalTasks = totalTasks;
         }
     }
+
+    public record ImportReport(
+            int importedCount,
+            int skippedDuplicates,
+            int conflictCount,
+            List<WalEventRecord> importedEvents,
+            List<String> notes
+    ) {}
 
     private final Path journal;
     private final Path directory;
@@ -50,9 +61,11 @@ final class MasterStateStore implements AutoCloseable {
     private final Map<String, String> idempotencyKeys = new HashMap<>();
     private final Map<String, String> requestHashes = new HashMap<>();
     private final Map<String, String> workerAliases = new LinkedHashMap<>();
+    private final Map<String, SolveHistoryEntry> solveHistory = new LinkedHashMap<>();
+    private long walLineCount = 0L;
     private boolean closed;
 
-    MasterStateStore(Path directory) throws IOException {
+    public MasterStateStore(Path directory) throws IOException {
         Files.createDirectories(directory);
         this.directory = directory.toAbsolutePath().normalize();
         this.artifacts = this.directory.resolve("artifacts");
@@ -83,11 +96,31 @@ final class MasterStateStore implements AutoCloseable {
         }
     }
 
-    synchronized Collection<StoredJob> jobs() { return List.copyOf(jobs.values()); }
-    synchronized boolean hasJob(String id) { return jobs.containsKey(id); }
-    synchronized Map<String, String> aliases() { return Map.copyOf(workerAliases); }
+    public synchronized Collection<StoredJob> jobs() { return List.copyOf(jobs.values()); }
+    public synchronized boolean hasJob(String id) { return jobs.containsKey(id); }
+    public synchronized Map<String, String> aliases() { return Map.copyOf(workerAliases); }
+    public synchronized long getWalLineCount() { return walLineCount; }
+    public Path getJournalPath() { return journal; }
+    public Path getDirectoryPath() { return directory; }
 
-    synchronized void recordWorkerAlias(String workerId, String displayName) throws IOException {
+    public synchronized List<SolveHistoryEntry> getSolveHistory(int limit, String modeFilter, String statusFilter) {
+        List<SolveHistoryEntry> list = new ArrayList<>(solveHistory.values());
+        list.sort(Comparator.comparingLong((SolveHistoryEntry e) -> e.recordedAt).reversed());
+        List<SolveHistoryEntry> out = new ArrayList<>();
+        for (SolveHistoryEntry entry : list) {
+            if (modeFilter != null && !modeFilter.isBlank() && !modeFilter.equalsIgnoreCase(entry.mode)) continue;
+            if (statusFilter != null && !statusFilter.isBlank() && !statusFilter.equalsIgnoreCase(entry.status)) continue;
+            out.add(entry);
+            if (limit > 0 && out.size() >= limit) break;
+        }
+        return out;
+    }
+
+    public synchronized void recordWorkerAlias(String workerId, String displayName) throws IOException {
+        recordWorkerAliasWithEvent(workerId, displayName);
+    }
+
+    public synchronized WalEventRecord recordWorkerAliasWithEvent(String workerId, String displayName) throws IOException {
         if (workerId == null || workerId.isBlank()) throw new IOException("workerId is required");
         String normalized = validateDisplayName(displayName);
         ObjectNode event = JsonUtils.getMapper().createObjectNode();
@@ -96,11 +129,29 @@ final class MasterStateStore implements AutoCloseable {
         event.put("workerId", workerId);
         event.put("displayName", normalized);
         event.put("updatedAt", System.currentTimeMillis());
-        append(event);
+        WalEventRecord rec = append(event);
         workerAliases.put(workerId, normalized);
+        return rec;
     }
 
-    static String validateDisplayName(String rawName) throws IOException {
+    public synchronized WalEventRecord recordSolveHistoryWithEvent(SolveHistoryEntry entry) throws IOException {
+        if (entry == null || entry.historyId == null || entry.historyId.isBlank()) {
+            throw new IOException("historyId is required");
+        }
+        if (entry.recordedAt <= 0) {
+            entry.recordedAt = System.currentTimeMillis();
+        }
+        ObjectNode event = JsonUtils.getMapper().createObjectNode();
+        event.put("schemaVersion", 1);
+        event.put("type", "SOLVE_HISTORY");
+        event.put("historyId", entry.historyId);
+        event.set("entry", JsonUtils.getMapper().valueToTree(entry));
+        WalEventRecord rec = append(event);
+        solveHistory.put(entry.historyId, entry);
+        return rec;
+    }
+
+    public static String validateDisplayName(String rawName) throws IOException {
         if (rawName == null) throw new IOException("displayName is required");
         String displayName = rawName.strip();
         if (displayName.isEmpty() || displayName.length() > 64 || displayName.chars().anyMatch(Character::isISOControl)) {
@@ -109,7 +160,7 @@ final class MasterStateStore implements AutoCloseable {
         return displayName;
     }
 
-    synchronized StoredJob findIdempotent(String key, String requestHash) throws IOException {
+    public synchronized StoredJob findIdempotent(String key, String requestHash) throws IOException {
         if (key == null || key.isBlank()) return null;
         String id = idempotencyKeys.get(key);
         if (id == null) return null;
@@ -117,94 +168,154 @@ final class MasterStateStore implements AutoCloseable {
         return jobs.get(id);
     }
 
-    synchronized void createJob(String id, Map<String, Object> request, long startedAt, long deadlineAt, int totalTasks,
+    public synchronized void createJob(String id, Map<String, Object> request, long startedAt, long deadlineAt, int totalTasks,
                                 String idempotencyKey, String requestHash) throws IOException {
+        createJobWithEvent(id, request, startedAt, deadlineAt, totalTasks, idempotencyKey, requestHash);
+    }
+
+    public synchronized WalEventRecord createJobWithEvent(String id, Map<String, Object> request, long startedAt, long deadlineAt, int totalTasks,
+                                                          String idempotencyKey, String requestHash) throws IOException {
         if (id == null || request == null || totalTasks < 1 || deadlineAt < startedAt)
             throw new IOException("Invalid durable Job record");
         if (jobs.containsKey(id)) throw new IOException("Duplicate persisted job ID " + id);
         if (idempotencyKey != null && !idempotencyKey.isBlank() && idempotencyKeys.containsKey(idempotencyKey))
             throw new IOException("Idempotency-Key is already registered");
-        String inputArtifact = writeArtifact("inputs/" + safeSegment(id) + ".json",
-            JsonUtils.getMapper().writeValueAsBytes(request));
+        byte[] inputBytes = JsonUtils.getMapper().writeValueAsBytes(request);
+        String inputArtifact = writeArtifact("inputs/" + safeSegment(id) + ".json", inputBytes);
         ObjectNode event = event("CREATE", id);
         event.put("startedAt", startedAt); event.put("deadlineAt", deadlineAt); event.put("totalTasks", totalTasks);
-        event.put("inputArtifact", inputArtifact); event.put("inputSha256", checksum(Files.readAllBytes(artifacts.resolve(inputArtifact))));
+        event.put("inputArtifact", inputArtifact); event.put("inputSha256", checksum(inputBytes));
         if (idempotencyKey != null && !idempotencyKey.isBlank()) { event.put("idempotencyKey", idempotencyKey); event.put("requestHash", requestHash); }
-        append(event);
+        WalEventRecord rec = append(event);
         StoredJob job = new StoredJob(id, JsonUtils.getMapper().valueToTree(request), startedAt, deadlineAt, totalTasks);
         job.idempotencyKey = idempotencyKey; job.requestHash = requestHash;
         jobs.put(id, job);
         if (idempotencyKey != null && !idempotencyKey.isBlank()) {
             idempotencyKeys.put(idempotencyKey, id); requestHashes.put(idempotencyKey, requestHash);
         }
+        return rec;
     }
 
-    synchronized void recordResult(String jobId, TaskResult result) throws IOException {
+    public void recordResult(String jobId, TaskResult result) throws IOException {
+        recordResultWithEvent(jobId, result);
+    }
+
+    public WalEventRecord recordResultWithEvent(String jobId, TaskResult result) throws IOException {
         if (result == null || !result.isSuccess() || !Objects.equals(jobId, result.getJobId())
             || result.getTaskId() == null || result.getTaskId().isBlank()) throw new IOException("Invalid successful TaskResult");
-        StoredJob job = required(jobId);
-        if (job.results.containsKey(result.getTaskId())) return;
-        String artifact = writeArtifact("results/" + safeSegment(jobId) + "/" + safeSegment(result.getTaskId()) + ".json",
-            JsonUtils.getMapper().writeValueAsBytes(result));
-        ObjectNode event = event("RESULT", jobId); event.put("taskId", result.getTaskId());
-        if (result.attemptId != null) event.put("attemptId", result.attemptId);
-        event.put("attemptState", "SUCCEEDED");
-        event.put("artifact", artifact); event.put("sha256", checksum(Files.readAllBytes(artifacts.resolve(artifact)))); append(event);
-        job.results.put(result.getTaskId(), result);
-        job.attempts.remove(result.getTaskId());
+        String taskId = result.getTaskId();
+        synchronized (this) {
+            StoredJob job = required(jobId);
+            if (job.completedTaskIds.contains(taskId) || job.results.containsKey(taskId)) return null;
+        }
+        // Serialize, hash, and write artifact file concurrently outside the journal lock so Master does not serialize disk I/O.
+        byte[] resultBytes = JsonUtils.getMapper().writeValueAsBytes(result);
+        String sha = checksum(resultBytes);
+        String artifact = writeArtifact("results/" + safeSegment(jobId) + "/" + safeSegment(taskId) + ".json", resultBytes);
+        synchronized (this) {
+            StoredJob job = required(jobId);
+            if (job.completedTaskIds.contains(taskId) || job.results.containsKey(taskId)) return null;
+            ObjectNode event = event("RESULT", jobId); event.put("taskId", taskId);
+            if (result.attemptId != null) event.put("attemptId", result.attemptId);
+            if (result.getWorkerId() != null) event.put("workerId", result.getWorkerId());
+            event.put("attemptState", "SUCCEEDED");
+            event.put("artifact", artifact); event.put("sha256", sha);
+            event.put("committedAt", System.currentTimeMillis());
+            WalEventRecord rec = append(event);
+            job.completedTaskIds.add(taskId);
+            job.results.put(taskId, result);
+            job.attempts.remove(taskId);
+            return rec;
+        }
     }
 
-    synchronized void recordAttempt(String jobId, String taskId, String attemptId, String workerId,
+    public synchronized void recordAttempt(String jobId, String taskId, String attemptId, String workerId,
                                     String workerSession, String masterEpoch, long assignedAt) throws IOException {
+        recordAttemptWithEvent(jobId, taskId, attemptId, workerId, workerSession, masterEpoch, assignedAt);
+    }
+
+    public synchronized WalEventRecord recordAttemptWithEvent(String jobId, String taskId, String attemptId, String workerId,
+                                                              String workerSession, String masterEpoch, long assignedAt) throws IOException {
         StoredJob job = required(jobId);
         if (taskId == null || taskId.isBlank() || attemptId == null || attemptId.isBlank()
             || workerId == null || workerId.isBlank() || workerSession == null || workerSession.isBlank()
             || masterEpoch == null || masterEpoch.isBlank()) throw new IOException("Invalid durable attempt record");
-        if (job.results.containsKey(taskId)) return;
+        if (job.completedTaskIds.contains(taskId) || job.results.containsKey(taskId)) return null;
         ObjectNode event = event("ATTEMPT", jobId); event.put("taskId", taskId); event.put("attemptId", attemptId);
         event.put("workerId", workerId); event.put("workerSession", workerSession); event.put("masterEpoch", masterEpoch);
-        event.put("assignedAt", assignedAt); append(event);
+        event.put("assignedAt", assignedAt);
+        WalEventRecord rec = append(event);
         Map<String, Object> attempt = new LinkedHashMap<>(); attempt.put("attemptId", attemptId);
         attempt.put("workerId", workerId); attempt.put("workerSession", workerSession); attempt.put("masterEpoch", masterEpoch);
         attempt.put("assignedAt", assignedAt); attempt.put("state", "ASSIGNED"); job.attempts.put(taskId, attempt);
+        return rec;
     }
 
-    synchronized void updateAttemptState(String jobId, String taskId, String attemptId, String state,
+    public synchronized void updateAttemptState(String jobId, String taskId, String attemptId, String state,
                                          long changedAt, String reason) throws IOException {
+        updateAttemptStateWithEvent(jobId, taskId, attemptId, state, changedAt, reason);
+    }
+
+    public synchronized WalEventRecord updateAttemptStateWithEvent(String jobId, String taskId, String attemptId, String state,
+                                                                   long changedAt, String reason) throws IOException {
         StoredJob job = required(jobId);
         Map<String, Object> current = job.attempts.get(taskId);
-        if (current == null || !Objects.equals(current.get("attemptId"), attemptId)) return;
-        if (Objects.equals(current.get("state"), state)) return;
+        if (current == null || !Objects.equals(current.get("attemptId"), attemptId)) return null;
+        if (Objects.equals(current.get("state"), state)) return null;
         ObjectNode event = event("ATTEMPT_STATE", jobId); event.put("taskId", taskId); event.put("attemptId", attemptId);
-        event.put("state", state); event.put("changedAt", changedAt); if (reason != null) event.put("reason", reason); append(event);
+        event.put("state", state); event.put("changedAt", changedAt); if (reason != null) event.put("reason", reason);
+        WalEventRecord rec = append(event);
         current.put("state", state); current.put("changedAt", changedAt); if (reason != null) current.put("reason", reason);
+        return rec;
     }
 
-    synchronized void updateState(String jobId, String state, String error) throws IOException {
+    public synchronized void updateState(String jobId, String state, String error) throws IOException {
+        updateStateWithEvent(jobId, state, error);
+    }
+
+    public synchronized WalEventRecord updateStateWithEvent(String jobId, String state, String error) throws IOException {
         StoredJob job = required(jobId);
         ObjectNode event = event("STATE", jobId); event.put("state", state);
-        if (error != null) event.put("error", error); append(event);
+        if (error != null) event.put("error", error);
+        event.put("updatedAt", System.currentTimeMillis());
+        WalEventRecord rec = append(event);
         job.state = state; job.error = error;
+        if ("FAILED".equals(state) || "CANCELLED".equals(state)) {
+            job.results.clear();
+        }
+        return rec;
     }
 
-    synchronized void complete(String jobId, Map<String, Object> summary) throws IOException {
+    public synchronized void complete(String jobId, Map<String, Object> summary) throws IOException {
+        completeWithEvent(jobId, summary);
+    }
+
+    public synchronized WalEventRecord completeWithEvent(String jobId, Map<String, Object> summary) throws IOException {
         StoredJob job = required(jobId);
-        if (job.results.size() != job.totalTasks) throw new IOException("Cannot complete Job before every task result is committed");
+        int committed = Math.max(job.completedTaskIds.size(), job.results.size());
+        if (committed != job.totalTasks) throw new IOException("Cannot complete Job before every task result is committed");
         ObjectNode event = event("COMPLETE", jobId);
-        event.set("summary", JsonUtils.getMapper().valueToTree(summary)); append(event);
+        event.set("summary", JsonUtils.getMapper().valueToTree(summary));
+        event.put("updatedAt", System.currentTimeMillis());
+        WalEventRecord rec = append(event);
         job.resultSummary = event.get("summary"); job.state = "COMPLETED"; job.error = null;
+        // All result artifacts are durably on disk; release boxed TaskResult payloads from Master RAM.
+        job.results.clear();
+        return rec;
     }
 
     private StoredJob required(String id) throws IOException {
         StoredJob job = jobs.get(id); if (job == null) throw new IOException("Unknown persisted job " + id); return job;
     }
 
-    private void append(ObjectNode event) throws IOException {
+    private WalEventRecord append(ObjectNode event) throws IOException {
         if (closed) throw new IOException("Master state store is closed");
         byte[] json = (JsonUtils.toJson(event) + "\n").getBytes(StandardCharsets.UTF_8);
         ByteBuffer buffer = ByteBuffer.wrap(json);
         while (buffer.hasRemaining()) channel.write(buffer);
         channel.force(true);
+        walLineCount++;
+        return new WalEventRecord(walLineCount, event.path("type").asText(), event);
     }
 
     private ObjectNode event(String type, String jobId) {
@@ -281,6 +392,20 @@ final class MasterStateStore implements AutoCloseable {
                         throw new IOException("Missing workerId in Master journal line " + lineNo);
                     }
                     workerAliases.put(workerId, validateDisplayName(displayName));
+                    walLineCount = lineNo;
+                    validOffset += line.getBytes(StandardCharsets.UTF_8).length + ((reader.ready() || hasTrailingNewline) ? 1L : 0L);
+                    continue;
+                }
+                if ("SOLVE_HISTORY".equals(type)) {
+                    JsonNode entryNode = e.get("entry");
+                    if (entryNode == null || entryNode.isNull()) {
+                        throw new IOException("Missing entry in SOLVE_HISTORY line " + lineNo);
+                    }
+                    SolveHistoryEntry entry = JsonUtils.getMapper().treeToValue(entryNode, SolveHistoryEntry.class);
+                    if (entry.historyId != null && !entry.historyId.isBlank()) {
+                        solveHistory.put(entry.historyId, entry);
+                    }
+                    walLineCount = lineNo;
                     validOffset += line.getBytes(StandardCharsets.UTF_8).length + ((reader.ready() || hasTrailingNewline) ? 1L : 0L);
                     continue;
                 }
@@ -291,7 +416,7 @@ final class MasterStateStore implements AutoCloseable {
                         if (jobs.containsKey(id)) throw new IOException("Duplicate CREATE for Job " + id + " at line " + lineNo);
                         JsonNode request = e.get("request");
                         long startedAt = e.path("startedAt").asLong();
-                        if (e.hasNonNull("inputArtifact")) {
+                        if (e.hasNonNull("inputArtifact") && !e.path("remoteArtifact").asBoolean(false)) {
                             String artifact = e.path("inputArtifact").asText(); referencedArtifacts.add(artifact);
                             byte[] bytes = readArtifact(artifact, e.path("inputSha256").asText());
                             request = JsonUtils.getMapper().readTree(bytes);
@@ -306,12 +431,22 @@ final class MasterStateStore implements AutoCloseable {
                         }
                     }
                     case "RESULT" -> {
-                        StoredJob j = requireReplay(id, lineNo); TaskResult result;
-                        if (e.hasNonNull("artifact")) result = JsonUtils.getMapper().readValue(
-                            readArtifact(e.path("artifact").asText(), e.path("sha256").asText()), TaskResult.class);
-                        else result = JsonUtils.getMapper().treeToValue(e.get("result"), TaskResult.class);
-                        if (e.hasNonNull("artifact")) referencedArtifacts.add(e.path("artifact").asText());
-                        j.results.put(result.getTaskId(), result); j.attempts.remove(result.getTaskId());
+                        StoredJob j = requireReplay(id, lineNo);
+                        if (e.path("remoteArtifact").asBoolean(false)) {
+                            String taskId = e.path("taskId").asText();
+                            if (!taskId.isBlank()) {
+                                j.completedTaskIds.add(taskId);
+                                j.attempts.remove(taskId);
+                            }
+                        } else {
+                            TaskResult result;
+                            if (e.hasNonNull("artifact")) result = JsonUtils.getMapper().readValue(
+                                readArtifact(e.path("artifact").asText(), e.path("sha256").asText()), TaskResult.class);
+                            else result = JsonUtils.getMapper().treeToValue(e.get("result"), TaskResult.class);
+                            if (e.hasNonNull("artifact")) referencedArtifacts.add(e.path("artifact").asText());
+                            j.completedTaskIds.add(result.getTaskId());
+                            j.results.put(result.getTaskId(), result); j.attempts.remove(result.getTaskId());
+                        }
                     }
                     case "ATTEMPT" -> {
                         StoredJob j = requireReplay(id, lineNo); Map<String, Object> attempt = new LinkedHashMap<>();
@@ -330,6 +465,7 @@ final class MasterStateStore implements AutoCloseable {
                     case "COMPLETE" -> { StoredJob j = requireReplay(id, lineNo); j.resultSummary = e.get("summary"); j.state = "COMPLETED"; j.error = null; }
                     default -> throw new IOException("Unknown Master journal event " + type + " at line " + lineNo);
                 }
+                walLineCount = lineNo;
                 validOffset += line.getBytes(StandardCharsets.UTF_8).length + ((reader.ready() || hasTrailingNewline) ? 1L : 0L);
             }
         }
@@ -375,6 +511,229 @@ final class MasterStateStore implements AutoCloseable {
 
     private StoredJob requireReplay(String id, long lineNo) throws IOException {
         StoredJob job = jobs.get(id); if (job == null) throw new IOException("Journal event precedes CREATE at line " + lineNo); return job;
+    }
+
+    /**
+     * Reads WAL events strictly after {@code afterLine} (1-based line number) for catch-up sync to SQLite or peer Masters.
+     */
+    public synchronized List<WalEventRecord> readWalEventsAfter(long afterLine, int maxEvents) throws IOException {
+        if (!Files.exists(journal)) return List.of();
+        List<WalEventRecord> events = new ArrayList<>();
+        try (BufferedReader reader = Files.newBufferedReader(journal, StandardCharsets.UTF_8)) {
+            String line;
+            long lineNo = 0;
+            while ((line = reader.readLine()) != null) {
+                lineNo++;
+                if (lineNo <= afterLine || line.isBlank()) continue;
+                JsonNode node = JsonUtils.getMapper().readTree(line);
+                if ("CREATE".equals(node.path("type").asText()) && node.hasNonNull("inputArtifact") && !node.hasNonNull("request")) {
+                    String artifact = node.path("inputArtifact").asText();
+                    Path artPath = artifactPathSafe(artifact);
+                    if (Files.exists(artPath) && node instanceof ObjectNode obj) {
+                        byte[] bytes = Files.readAllBytes(artPath);
+                        obj.set("request", JsonUtils.getMapper().readTree(bytes));
+                    }
+                }
+                events.add(new WalEventRecord(lineNo, node.path("type").asText(), node));
+                if (maxEvents > 0 && events.size() >= maxEvents) break;
+            }
+        }
+        return events;
+    }
+
+    /**
+     * Idempotently imports WAL events from another laptop/Master without duplicating or corrupting local history.
+     */
+    public synchronized ImportReport importExternalEvents(List<JsonNode> externalEvents) throws IOException {
+        if (externalEvents == null || externalEvents.isEmpty()) {
+            return new ImportReport(0, 0, 0, List.of(), List.of());
+        }
+        int imported = 0;
+        int skipped = 0;
+        int conflicts = 0;
+        List<WalEventRecord> appended = new ArrayList<>();
+        List<String> notes = new ArrayList<>();
+
+        for (JsonNode raw : externalEvents) {
+            if (raw == null || !raw.isObject()) continue;
+            ObjectNode node = raw.deepCopy();
+            String type = node.path("type").asText("");
+            if (type.isBlank()) continue;
+
+            switch (type) {
+                case "WORKER_ALIAS" -> {
+                    String workerId = node.path("workerId").asText("");
+                    String displayName = node.path("displayName").asText("");
+                    if (workerId.isBlank() || displayName.isBlank()) continue;
+                    String existing = workerAliases.get(workerId);
+                    if (Objects.equals(existing, displayName.strip())) {
+                        skipped++;
+                        continue;
+                    }
+                    String normalized = validateDisplayName(displayName);
+                    node.put("schemaVersion", 1);
+                    node.put("displayName", normalized);
+                    if (!node.hasNonNull("updatedAt")) node.put("updatedAt", System.currentTimeMillis());
+                    appended.add(append(node));
+                    workerAliases.put(workerId, normalized);
+                    imported++;
+                }
+                case "SOLVE_HISTORY" -> {
+                    JsonNode entryNode = node.get("entry");
+                    if (entryNode == null || entryNode.isNull()) continue;
+                    SolveHistoryEntry entry = JsonUtils.getMapper().treeToValue(entryNode, SolveHistoryEntry.class);
+                    if (entry.historyId == null || entry.historyId.isBlank()) continue;
+                    if (solveHistory.containsKey(entry.historyId)) {
+                        skipped++;
+                        continue;
+                    }
+                    node.put("schemaVersion", 1);
+                    appended.add(append(node));
+                    solveHistory.put(entry.historyId, entry);
+                    imported++;
+                }
+                case "CREATE" -> {
+                    String id = node.path("jobId").asText("");
+                    if (id.isBlank()) continue;
+                    long startedAt = node.path("startedAt").asLong();
+                    int totalTasks = Math.max(1, node.path("totalTasks").asInt(1));
+                    StoredJob existing = jobs.get(id);
+                    if (existing != null) {
+                        if (existing.startedAt == startedAt && existing.totalTasks == totalTasks) {
+                            skipped++;
+                        } else {
+                            conflicts++;
+                            notes.add("Job conflict skipped for jobId=" + id);
+                        }
+                        continue;
+                    }
+                    String idemKey = node.path("idempotencyKey").asText(null);
+                    if (idemKey != null && idempotencyKeys.containsKey(idemKey)) {
+                        skipped++;
+                        continue;
+                    }
+                    if (node.hasNonNull("inputArtifact") && !Files.exists(artifactPathSafe(node.path("inputArtifact").asText()))) {
+                        node.put("remoteArtifact", true);
+                    }
+                    node.put("schemaVersion", 1);
+                    appended.add(append(node));
+                    StoredJob job = new StoredJob(id, node.get("request"), startedAt,
+                            node.path("deadlineAt").asLong(startedAt), totalTasks);
+                    job.idempotencyKey = idemKey;
+                    job.requestHash = node.path("requestHash").asText(null);
+                    jobs.put(id, job);
+                    if (idemKey != null && !idemKey.isBlank()) {
+                        idempotencyKeys.put(idemKey, id);
+                        requestHashes.put(idemKey, job.requestHash);
+                    }
+                    imported++;
+                }
+                case "ATTEMPT" -> {
+                    String id = node.path("jobId").asText("");
+                    String taskId = node.path("taskId").asText("");
+                    String attemptId = node.path("attemptId").asText("");
+                    StoredJob job = jobs.get(id);
+                    if (job == null || taskId.isBlank() || attemptId.isBlank()) continue;
+                    Map<String, Object> existingAttempt = job.attempts.get(taskId);
+                    if (job.completedTaskIds.contains(taskId)
+                            || (existingAttempt != null && Objects.equals(existingAttempt.get("attemptId"), attemptId))) {
+                        skipped++;
+                        continue;
+                    }
+                    node.put("schemaVersion", 1);
+                    appended.add(append(node));
+                    Map<String, Object> attempt = new LinkedHashMap<>();
+                    attempt.put("attemptId", attemptId);
+                    attempt.put("workerId", node.path("workerId").asText());
+                    attempt.put("workerSession", node.path("workerSession").asText());
+                    attempt.put("masterEpoch", node.path("masterEpoch").asText());
+                    attempt.put("assignedAt", node.path("assignedAt").asLong());
+                    attempt.put("state", "ASSIGNED");
+                    job.attempts.put(taskId, attempt);
+                    imported++;
+                }
+                case "ATTEMPT_STATE" -> {
+                    String id = node.path("jobId").asText("");
+                    String taskId = node.path("taskId").asText("");
+                    String attemptId = node.path("attemptId").asText("");
+                    String state = node.path("state").asText("");
+                    StoredJob job = jobs.get(id);
+                    if (job == null) continue;
+                    Map<String, Object> attempt = job.attempts.get(taskId);
+                    if (attempt == null || !Objects.equals(attempt.get("attemptId"), attemptId)
+                            || Objects.equals(attempt.get("state"), state)) {
+                        skipped++;
+                        continue;
+                    }
+                    node.put("schemaVersion", 1);
+                    appended.add(append(node));
+                    attempt.put("state", state);
+                    attempt.put("changedAt", node.path("changedAt").asLong());
+                    if (node.hasNonNull("reason")) attempt.put("reason", node.path("reason").asText());
+                    imported++;
+                }
+                case "RESULT" -> {
+                    String id = node.path("jobId").asText("");
+                    String taskId = node.path("taskId").asText("");
+                    StoredJob job = jobs.get(id);
+                    if (job == null || taskId.isBlank()) continue;
+                    if (job.completedTaskIds.contains(taskId)) {
+                        skipped++;
+                        continue;
+                    }
+                    if (node.hasNonNull("artifact") && !Files.exists(artifactPathSafe(node.path("artifact").asText()))) {
+                        node.put("remoteArtifact", true);
+                    }
+                    node.put("schemaVersion", 1);
+                    appended.add(append(node));
+                    job.completedTaskIds.add(taskId);
+                    job.attempts.remove(taskId);
+                    imported++;
+                }
+                case "STATE" -> {
+                    String id = node.path("jobId").asText("");
+                    String state = node.path("state").asText("");
+                    StoredJob job = jobs.get(id);
+                    if (job == null || state.isBlank() || Objects.equals(job.state, state)) {
+                        skipped++;
+                        continue;
+                    }
+                    node.put("schemaVersion", 1);
+                    appended.add(append(node));
+                    job.state = state;
+                    job.error = node.hasNonNull("error") ? node.path("error").asText() : null;
+                    imported++;
+                }
+                case "COMPLETE" -> {
+                    String id = node.path("jobId").asText("");
+                    StoredJob job = jobs.get(id);
+                    if (job == null) continue;
+                    if ("COMPLETED".equals(job.state)) {
+                        skipped++;
+                        continue;
+                    }
+                    node.put("schemaVersion", 1);
+                    appended.add(append(node));
+                    job.resultSummary = node.get("summary");
+                    job.state = "COMPLETED";
+                    job.error = null;
+                    job.results.clear();
+                    imported++;
+                }
+                default -> {
+                    // Ignore unknown event types safely
+                }
+            }
+        }
+        return new ImportReport(imported, skipped, conflicts, appended, notes);
+    }
+
+    private Path artifactPathSafe(String relative) {
+        try {
+            return artifactPath(relative);
+        } catch (IOException e) {
+            return artifacts.resolve("__invalid__");
+        }
     }
 
     @Override public synchronized void close() throws IOException {

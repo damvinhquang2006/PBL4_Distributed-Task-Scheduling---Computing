@@ -32,6 +32,7 @@
             </goals>
             <configuration>
               <transformers>
+                <transformer />
                 <transformer>
                   <mainClass>com.pbl4.app.MasterApp</mainClass>
                 </transformer>
@@ -65,6 +66,7 @@
     </dependency>
   </dependencies>
   <properties>
+    <sqlite.jdbc.version>3.47.2.0</sqlite.jdbc.version>
     <maven.compiler.target>21</maven.compiler.target>
     <maven.compiler.source>21</maven.compiler.source>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

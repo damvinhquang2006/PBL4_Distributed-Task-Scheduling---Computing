@@ -10,6 +10,8 @@ import com.pbl4.core.model.WorkerStatus;
 import com.pbl4.core.network.JsonUtils;
 import com.pbl4.master.LocalWorkerManager;
 import com.pbl4.master.MasterServer;
+import com.pbl4.master.store.SolveHistoryEntry;
+import com.pbl4.master.store.WalEventRecord;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 
@@ -64,6 +66,16 @@ public class MasterHttpServer {
         server.createContext("/api/starter", this::handleStarter);
         server.createContext("/api/workers/limit", this::handleWorkersLimit);
         server.createContext("/api/benchmark/run", this::handleBenchmarkRun);
+        server.createContext("/api/network-info", this::handleNetworkInfo);
+        server.createContext("/api/workers/retarget", this::handleWorkersRetarget);
+        server.createContext("/api/peer/connect", this::handlePeerConnect);
+        server.createContext("/api/storage/status", this::handleStorageStatus);
+        server.createContext("/api/storage/history", this::handleStorageHistory);
+        server.createContext("/api/storage/sqlite/disconnect", this::handleStorageSqliteDisconnect);
+        server.createContext("/api/storage/sqlite/reconnect", this::handleStorageSqliteReconnect);
+        server.createContext("/api/storage/sync", this::handleStorageSync);
+        server.createContext("/api/storage/wal/events", this::handleStorageWalEvents);
+        server.createContext("/api/storage/wal/import", this::handleStorageWalImport);
 
         server.start();
         System.out.printf("[MasterHttpServer] REST API Server san sang tai: http://localhost:%d/api/%n", port);
@@ -92,8 +104,10 @@ public class MasterHttpServer {
             Map<String, Object> page = masterServer.getAsyncResultPage(jobId, startRow, rowCount, startCol, colCount);
             if (page == null) sendResponse(exchange, 404, Map.of("error", "Job not found"));
             else sendResponse(exchange, 200, page);
-        } catch (IllegalArgumentException e) {
+        } catch (NumberFormatException e) {
             sendResponse(exchange, 400, Map.of("error", "Invalid startRow or rowCount"));
+        } catch (IllegalArgumentException e) {
+            sendResponse(exchange, 400, Map.of("error", e.getMessage() != null ? e.getMessage() : "Invalid result page request"));
         }
     }
 
@@ -312,6 +326,85 @@ public class MasterHttpServer {
         return s;
     }
 
+    private static List<Integer> optionalPortList(Map<String, Object> body, String key) {
+        Object value = body.get(key);
+        if (value == null) return List.of();
+        if (!(value instanceof Collection<?> col)) {
+            throw new IllegalArgumentException(key + " must be an array of port numbers");
+        }
+        List<Integer> ports = new ArrayList<>();
+        for (Object item : col) {
+            if (!(item instanceof Number n)) {
+                throw new IllegalArgumentException(key + " must contain integers only");
+            }
+            int p = n.intValue();
+            if (p < 1 || p > 65535) {
+                throw new IllegalArgumentException("Port out of range: " + p);
+            }
+            ports.add(p);
+        }
+        return ports;
+    }
+
+    private void handleNetworkInfo(HttpExchange exchange) throws IOException {
+        if (handleCors(exchange)) return;
+        if (!"GET".equalsIgnoreCase(exchange.getRequestMethod())) {
+            sendResponse(exchange, 405, Map.of("error", "Method Not Allowed"));
+            return;
+        }
+        sendResponse(exchange, 200, masterServer.getClusterLinkService().getNetworkInfo(port));
+    }
+
+    private void handleWorkersRetarget(HttpExchange exchange) throws IOException {
+        if (handleCors(exchange)) return;
+        if (!"POST".equalsIgnoreCase(exchange.getRequestMethod())) {
+            sendResponse(exchange, 405, Map.of("error", "Method Not Allowed"));
+            return;
+        }
+        try {
+            Map<String, Object> body = parseBody(exchange);
+            String masterHost = optionalString(body, "masterHost");
+            Integer masterPort = optionalInt(body, "masterPort");
+            String workerHost = optionalString(body, "workerHost");
+            boolean toLocal = Boolean.TRUE.equals(body.get("toLocal"));
+            List<Integer> ports = optionalPortList(body, "ports");
+            sendResponse(exchange, 200, masterServer.getClusterLinkService()
+                    .retargetLocalWorkers(masterHost, masterPort, workerHost, ports, toLocal));
+        } catch (LocalWorkerManager.MasterNotRunningException e) {
+            sendResponse(exchange, 409, Map.of("error", e.getMessage()));
+        } catch (IllegalArgumentException e) {
+            sendResponse(exchange, 400, Map.of("error", e.getMessage() == null ? "Invalid retarget request" : e.getMessage()));
+        } catch (IllegalStateException e) {
+            sendResponse(exchange, 502, Map.of("error", e.getMessage() == null ? "Cannot reach target Master" : e.getMessage()));
+        } catch (Exception e) {
+            sendResponse(exchange, 500, Map.of("error", "Failed to retarget local workers: " + e.getMessage()));
+        }
+    }
+
+    private void handlePeerConnect(HttpExchange exchange) throws IOException {
+        if (handleCors(exchange)) return;
+        if (!"POST".equalsIgnoreCase(exchange.getRequestMethod())) {
+            sendResponse(exchange, 405, Map.of("error", "Method Not Allowed"));
+            return;
+        }
+        try {
+            Map<String, Object> body = parseBody(exchange);
+            String peerHost = optionalString(body, "peerHost");
+            Integer peerHttpPort = optionalInt(body, "peerHttpPort");
+            String masterHost = optionalString(body, "masterHost");
+            Integer waitTimeoutMs = optionalInt(body, "waitTimeoutMs");
+            List<Integer> peerWorkerPorts = optionalPortList(body, "peerWorkerPorts");
+            sendResponse(exchange, 200, masterServer.getClusterLinkService()
+                    .connectPeerWorkers(peerHost, peerHttpPort, masterHost, peerWorkerPorts, waitTimeoutMs));
+        } catch (LocalWorkerManager.MasterNotRunningException e) {
+            sendResponse(exchange, 409, Map.of("error", e.getMessage()));
+        } catch (IllegalArgumentException e) {
+            sendResponse(exchange, 400, Map.of("error", e.getMessage() == null ? "Invalid peer connect request" : e.getMessage()));
+        } catch (Exception e) {
+            sendResponse(exchange, 500, Map.of("error", "Failed to connect peer workers: " + e.getMessage()));
+        }
+    }
+
     private void handlePolicy(HttpExchange exchange) throws IOException {
         if (handleCors(exchange)) return;
         if (!"POST".equalsIgnoreCase(exchange.getRequestMethod())) {
@@ -389,8 +482,8 @@ public class MasterHttpServer {
                                 A.getCols(), B.getRows())));
                         return;
                     }
-                    if ((long) A.getRows() * B.getCols() > 50_000_000L) {
-                        sendResponse(exchange, 400, Map.of("error", "Ma trận kết quả hỗ trợ tối đa 50.000.000 phần tử.")); return;
+                    if (A.getRows() > 5000 || B.getCols() > 5000 || (long) A.getRows() * B.getCols() > 25_000_000L) {
+                        sendResponse(exchange, 400, Map.of("error", "Ma trận kết quả hỗ trợ tối đa 5000 × 5000 (25.000.000 phần tử).")); return;
                     }
                 } else {
                     sendResponse(exchange, 400, Map.of("error", "Unsupported operation: " + op));
@@ -496,6 +589,7 @@ public class MasterHttpServer {
             resp.put("sequentialTimeMs", seqTimeMs != null ? Math.round(seqTimeMs * 100.0) / 100.0 : null);
             resp.put("speedup", speedup != null ? Math.round(speedup * 1000.0) / 1000.0 : null);
             resp.put("workersOnline", masterServer.getRegistry().getAvailableWorkers().size());
+            recordSyncSolveHistory(op, A, B, isScalarResult ? distScalar : null, distTimeMs, seqTimeMs, speedup);
 
             sendResponse(exchange, 200, resp);
 
@@ -592,7 +686,10 @@ public class MasterHttpServer {
                     "operation", rec.operation,
                     "totalTasks", rec.totalTasks,
                     "status", rec.status.name(),
-                    "message", "Bài toán đã được tiếp nhận: " + rec.totalTasks + " tác vụ, phân phối cho các Worker đã kết nối."
+                    "partitionPlan", rec.partitionPlan != null ? rec.partitionPlan : Map.of(),
+                    "message", rec.partitionPlan != null
+                            ? ("Bài toán đã được tiếp nhận: " + rec.totalTasks + " tác vụ tối ưu (" + rec.partitionPlan.get("strategy") + ").")
+                            : ("Bài toán đã được tiếp nhận: " + rec.totalTasks + " tác vụ, phân phối cho các Worker đã kết nối.")
             ));
         } catch (IllegalArgumentException e) {
             sendResponse(exchange, 400, Map.of("error", e.getMessage() == null ? "Dữ liệu ma trận không hợp lệ." : e.getMessage()));
@@ -794,8 +891,8 @@ public class MasterHttpServer {
 
             } else {
                 // Bai toan ma tran
-                if ((long) size * size > 50_000_000L) {
-                    sendResponse(exchange, 400, Map.of("error", "Kích thước ma trận tối đa 50.000.000 phần tử (tối đa 7071 x 7071)."));
+                if (size > 5000 || (long) size * size > 25_000_000L) {
+                    sendResponse(exchange, 400, Map.of("error", "Kích thước ma trận tối đa 5000 × 5000 (25.000.000 phần tử mỗi ma trận)."));
                     return;
                 }
 
@@ -886,6 +983,7 @@ public class MasterHttpServer {
             resp.put("speedup", Math.round(speedup * 1000.0) / 1000.0);
             resp.put("efficiency", Math.round(efficiency * 10.0) / 10.0);
             resp.put("timestamp", System.currentTimeMillis());
+            recordBenchmarkSolveHistory(problemType, size, effectiveWorkers, activeWorkerIds, distTimeMs, seqTimeMs, speedup, efficiency);
 
             sendResponse(exchange, 200, resp);
 
@@ -901,7 +999,7 @@ public class MasterHttpServer {
         int r = raw.size();
         if (raw.get(0) == null || raw.get(0).isEmpty()) throw new IllegalArgumentException("Ma trận phải có ít nhất một cột.");
         int c = raw.get(0).size();
-        if ((long) r * c > 50_000_000L) throw new IllegalArgumentException("Mỗi ma trận hỗ trợ tối đa 50.000.000 phần tử.");
+        if (r > 5000 || c > 5000 || (long) r * c > 25_000_000L) throw new IllegalArgumentException("Mỗi ma trận hỗ trợ tối đa 5000 × 5000 (25.000.000 phần tử).");
         Matrix m = new Matrix(r, c);
         for (int i = 0; i < r; i++) {
             if (raw.get(i) == null || raw.get(i).size() != c) throw new IllegalArgumentException("Các dòng ma trận phải có cùng số cột.");
@@ -956,6 +1054,191 @@ public class MasterHttpServer {
         } catch (IllegalArgumentException e) {
             return false;
         }
+    }
+
+    private void handleStorageStatus(HttpExchange exchange) throws IOException {
+        if (handleCors(exchange)) return;
+        if (!"GET".equalsIgnoreCase(exchange.getRequestMethod())) {
+            sendResponse(exchange, 405, Map.of("error", "Method Not Allowed"));
+            return;
+        }
+        sendResponse(exchange, 200, masterServer.getStorageStatus());
+    }
+
+    private void handleStorageHistory(HttpExchange exchange) throws IOException {
+        if (handleCors(exchange)) return;
+        if (!"GET".equalsIgnoreCase(exchange.getRequestMethod())) {
+            sendResponse(exchange, 405, Map.of("error", "Method Not Allowed"));
+            return;
+        }
+        int limit = 100;
+        String limitRaw = queryValue(exchange, "limit");
+        if (limitRaw != null && !limitRaw.isBlank()) {
+            try {
+                limit = Math.max(1, Math.min(1000, Integer.parseInt(limitRaw)));
+            } catch (NumberFormatException e) {
+                sendResponse(exchange, 400, Map.of("error", "Invalid limit"));
+                return;
+            }
+        }
+        String modeFilter = queryValue(exchange, "mode");
+        String statusFilter = queryValue(exchange, "status");
+        List<Map<String, Object>> history = masterServer.getStateStore()
+                .getSolveHistory(limit, modeFilter, statusFilter)
+                .stream()
+                .map(SolveHistoryEntry::toMap)
+                .toList();
+        sendResponse(exchange, 200, Map.of(
+                "storage", masterServer.getStorageStatus(),
+                "count", history.size(),
+                "history", history
+        ));
+    }
+
+    private void handleStorageSqliteDisconnect(HttpExchange exchange) throws IOException {
+        if (handleCors(exchange)) return;
+        if (!"POST".equalsIgnoreCase(exchange.getRequestMethod())) {
+            sendResponse(exchange, 405, Map.of("error", "Method Not Allowed"));
+            return;
+        }
+        Map<String, Object> body = parseBody(exchange);
+        String reason = optionalString(body, "reason");
+        sendResponse(exchange, 200, masterServer.getStateStore().disconnectSqlite(reason));
+    }
+
+    private void handleStorageSqliteReconnect(HttpExchange exchange) throws IOException {
+        if (handleCors(exchange)) return;
+        if (!"POST".equalsIgnoreCase(exchange.getRequestMethod())) {
+            sendResponse(exchange, 405, Map.of("error", "Method Not Allowed"));
+            return;
+        }
+        try {
+            sendResponse(exchange, 200, masterServer.getStateStore().reconnectSqlite());
+        } catch (IllegalStateException e) {
+            sendResponse(exchange, 409, Map.of("error", e.getMessage()));
+        } catch (IOException e) {
+            sendResponse(exchange, 500, Map.of("error", e.getMessage()));
+        }
+    }
+
+    private void handleStorageSync(HttpExchange exchange) throws IOException {
+        if (handleCors(exchange)) return;
+        if (!"POST".equalsIgnoreCase(exchange.getRequestMethod())) {
+            sendResponse(exchange, 405, Map.of("error", "Method Not Allowed"));
+            return;
+        }
+        try {
+            Map<String, Object> body = parseBody(exchange);
+            String peerUrl = optionalString(body, "peerUrl");
+            if (peerUrl != null) {
+                long afterLine = body.get("afterLine") instanceof Number n ? n.longValue() : 0L;
+                Map<String, Object> result = masterServer.getStateStore().pullFromPeer(peerUrl, afterLine);
+                masterServer.refreshImportedJobsFromStore();
+                sendResponse(exchange, 200, result);
+                return;
+            }
+            sendResponse(exchange, 200, masterServer.getStateStore().syncNow());
+        } catch (IllegalArgumentException e) {
+            sendResponse(exchange, 400, Map.of("error", e.getMessage()));
+        } catch (IOException e) {
+            sendResponse(exchange, 500, Map.of("error", e.getMessage()));
+        }
+    }
+
+    private void handleStorageWalEvents(HttpExchange exchange) throws IOException {
+        if (handleCors(exchange)) return;
+        if (!"GET".equalsIgnoreCase(exchange.getRequestMethod())) {
+            sendResponse(exchange, 405, Map.of("error", "Method Not Allowed"));
+            return;
+        }
+        long afterLine = 0L;
+        int limit = 1000;
+        try {
+            String afterRaw = queryValue(exchange, "afterLine");
+            if (afterRaw != null && !afterRaw.isBlank()) afterLine = Math.max(0L, Long.parseLong(afterRaw));
+            String limitRaw = queryValue(exchange, "limit");
+            if (limitRaw != null && !limitRaw.isBlank()) limit = Math.max(1, Math.min(5000, Integer.parseInt(limitRaw)));
+        } catch (NumberFormatException e) {
+            sendResponse(exchange, 400, Map.of("error", "Invalid afterLine or limit"));
+            return;
+        }
+        List<WalEventRecord> records = masterServer.getStateStore().readWalEventsAfter(afterLine, limit);
+        List<Object> payloads = records.stream().map(r -> (Object) r.payload()).toList();
+        sendResponse(exchange, 200, Map.of(
+                "walLineCount", masterServer.getStateStore().getWalStore().getWalLineCount(),
+                "afterLine", afterLine,
+                "count", payloads.size(),
+                "events", payloads
+        ));
+    }
+
+    @SuppressWarnings("unchecked")
+    private void handleStorageWalImport(HttpExchange exchange) throws IOException {
+        if (handleCors(exchange)) return;
+        if (!"POST".equalsIgnoreCase(exchange.getRequestMethod())) {
+            sendResponse(exchange, 405, Map.of("error", "Method Not Allowed"));
+            return;
+        }
+        try {
+            Map<String, Object> body = parseBody(exchange);
+            Object rawEvents = body.get("events");
+            if (!(rawEvents instanceof List<?>)) {
+                sendResponse(exchange, 400, Map.of("error", "events array is required"));
+                return;
+            }
+            List<com.fasterxml.jackson.databind.JsonNode> nodes = JsonUtils.getMapper().convertValue(
+                    rawEvents,
+                    new com.fasterxml.jackson.core.type.TypeReference<>() {}
+            );
+            Map<String, Object> result = masterServer.getStateStore().importPeerEvents(nodes);
+            masterServer.refreshImportedJobsFromStore();
+            sendResponse(exchange, 200, result);
+        } catch (IllegalArgumentException e) {
+            sendResponse(exchange, 400, Map.of("error", e.getMessage()));
+        } catch (IOException e) {
+            sendResponse(exchange, 500, Map.of("error", e.getMessage()));
+        }
+    }
+
+    private void recordSyncSolveHistory(String op, Matrix a, Matrix b, Double scalarResult,
+                                        double distTimeMs, Double seqTimeMs, Double speedup) {
+        SolveHistoryEntry entry = new SolveHistoryEntry();
+        entry.historyId = "sync-" + UUID.randomUUID();
+        entry.mode = "SYNC_MATRIX";
+        entry.operation = op;
+        entry.title = String.format("Tinh toan ma tran [%s]: A [%d x %d]", op, a.getRows(), a.getCols());
+        entry.rowsA = a.getRows();
+        entry.colsA = a.getCols();
+        entry.rowsB = b != null ? b.getRows() : 0;
+        entry.colsB = b != null ? b.getCols() : 0;
+        entry.status = "COMPLETED";
+        entry.workersUsed = masterServer.getRegistry().getAvailableWorkers().size();
+        entry.distributedTimeMs = Math.round(distTimeMs * 100.0) / 100.0;
+        entry.sequentialTimeMs = seqTimeMs != null ? Math.round(seqTimeMs * 100.0) / 100.0 : null;
+        entry.speedup = speedup != null ? Math.round(speedup * 1000.0) / 1000.0 : null;
+        entry.scalarResult = scalarResult;
+        entry.recordedAt = System.currentTimeMillis();
+        masterServer.recordSolveHistory(entry);
+    }
+
+    private void recordBenchmarkSolveHistory(String problemType, int size, int workersUsed, List<String> activeWorkerIds,
+                                             double distTimeMs, Double seqTimeMs, double speedup, double efficiency) {
+        SolveHistoryEntry entry = new SolveHistoryEntry();
+        entry.historyId = "bench-" + UUID.randomUUID();
+        entry.mode = "BENCHMARK";
+        entry.operation = problemType;
+        entry.title = String.format("Benchmark [%s]: size=%d (%d workers)", problemType, size, workersUsed);
+        entry.rowsA = size;
+        entry.colsA = size;
+        entry.status = "COMPLETED";
+        entry.workersUsed = workersUsed;
+        entry.workerIds = activeWorkerIds == null ? List.of() : activeWorkerIds;
+        entry.distributedTimeMs = Math.round(distTimeMs * 100.0) / 100.0;
+        entry.sequentialTimeMs = seqTimeMs != null ? Math.round(seqTimeMs * 100.0) / 100.0 : null;
+        entry.speedup = Math.round(speedup * 1000.0) / 1000.0;
+        entry.efficiency = Math.round(efficiency * 10.0) / 10.0;
+        entry.recordedAt = System.currentTimeMillis();
+        masterServer.recordSolveHistory(entry);
     }
 
     private void sendResponse(HttpExchange exchange, int status, Object data) throws IOException {

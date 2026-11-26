@@ -28,7 +28,8 @@ if ($Groups -gt $Count -or $Groups -gt $HostParallelism) { throw 'Groups cannot 
 Write-Host ('Laptop: {0} ({1}) | Ports: {2}-{3} | Compute limit for entire laptop: {4}' -f $MachineId,$MachineName,$StartPort,($StartPort+$Count-1),$HostParallelism)
 Write-Host ('JAR SHA256: ' + (Get-FileHash -LiteralPath $JarPath -Algorithm SHA256).Hash)
 Write-Host 'Wait for REGISTERED X/Y; opened ports alone do not confirm connection to Master.'
-$javaArgs = @('-cp',$JarPath,'com.pbl4.app.WorkerProcessSupervisor',
+$ActiveWorkersDir = (Join-Path $PSScriptRoot '..\data\active-workers')
+$javaArgs = @("-Dpbl4.activeWorkersDir=$ActiveWorkersDir",'-cp',$JarPath,'com.pbl4.app.WorkerProcessSupervisor',
     '--count',$Count,'--groups',$Groups,'--startPort',$StartPort,'--host',$WorkerAddress,'--bindHost',$BindAddress,
     '--masterHost',$MasterAddress,'--masterPort',$MasterPort,'--machineId',$MachineId,'--machineName',$MachineName,
     '--hostParallelism',$HostParallelism,'--capacity',$Capacity,'--restartLimit',$RestartLimit,'--maxBackoffSeconds',$MaxBackoffSeconds)

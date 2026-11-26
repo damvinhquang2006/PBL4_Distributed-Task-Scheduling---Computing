@@ -1,3 +1,101 @@
+Bước 1: Khởi động trọn gói trong 1 PowerShell (không cần mở riêng từng cửa sổ Master / Worker / UI)
+
+Chạy cùng 1 lệnh trên cả máy A và máy B:
+
+===================================================
+.\scripts\run-all.ps1
+===================================================
+
+
+
+Bước 2: Kết nối 1 lượt toàn bộ Worker đang hoạt động giữa A và B (hai chiều)
+Chiều máy B → Master máy A (chạy 1 lệnh trên máy B):
+===================================================
+powershell
+.\scripts\connect-workers.ps1 -ToMaster 26.212.222.230
+===================================================
+(Thêm -OpenUI để tự mở luôn giao diện chung http://<IP_MAY_A>:5173 trên máy B.)
+
+
+
+Chiều ngược lại: Master A → các Worker ở máy B (chạy 1 lệnh trên máy A):
+===================================================
+powershell
+.\scripts\connect-workers.ps1 -FromPeer 26.154.107.197
+===================================================
+
+
+
+Master A chủ động kết nối tới máy B (qua REST API :8080, đồng thời có fallback quét TCP trực tiếp cổng Worker nếu máy B chỉ chạy Worker), kéo toàn bộ Worker đang chạy ở máy B (kể cả batch bật thêm từ Web UI) về Master A và xác thực TCP hai chiều (PING/PONG + REGISTER_ACK).
+
+Đưa toàn bộ Worker máy hiện tại quay lại Master cục bộ (localhost):
+===================================================
+powershell
+.\scripts\connect-workers.ps1 -Local
+===================================================
+
+Đảo vai trò (Master B ↔ Worker máy A): dùng cùng 2 lệnh trên theo chiều tương ứng.
+
+Tắt toàn bộ Master, Workers và Web UI:
+===================================================
+powershell
+.\scripts\stop-all.ps1
+===================================================
+
+Mở Firewall 2 chiều nhanh (chạy 1 lần bằng PowerShell Run as Administrator trên A và B nếu chưa mở cổng):
+===================================================
+powershell
+.\scripts\setup-lan-firewall.ps1 -PeerAddress '<IP_MAY_DOI_TAC>'
+===================================================
+
+Lưu ý khi đồng bộ sang máy B: Nhớ chép/pull cùng bản mã nguồn & file target/distributed-task-scheduling-1.0.0.jar vừa build sang máy B để hai máy dùng cùng giao thức RETARGET_MASTER.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # Chạy cụm nhiều laptop qua Radmin VPN
 
 Hướng dẫn này dùng mô hình **Master luôn ở máy A**, Worker chạy trên A và B, một giao diện web do A phục vụ cho người dùng của cả hai máy. Hệ thống gộp Worker theo ID duy nhất vào một cụm chung; người dùng có thể đổi tên hiển thị và tạm dừng/bật lại từng Worker online.
@@ -24,30 +122,28 @@ Trên Windows, dừng Master/Worker cũ chạy từ JAR trong `target` bằng `C
 
 Chép sang B cùng JAR và thư mục `scripts` (giữ cấu trúc thư mục như trên A). Đối chiếu SHA256 để chắc chắn hai máy dùng đúng cùng bản. B cần Java 21 trở lên; không cần Maven nếu chỉ chạy JAR đã chép.
 
-## 3. Mở các cổng cần thiết
+## 3. Mở các cổng cần thiết (1 lệnh hoặc thủ công)
 
-Các cổng mặc định:
+Các cổng mặc định (dùng chung cho cả hai máy A và B):
 
 | Máy | Cổng vào | Dùng cho |
 |---|---:|---|
-| A | TCP 5000 | Master nhận Worker, heartbeat và kết quả. |
-| A | TCP 8080 | REST API được hai giao diện trình duyệt dùng chung. |
-| A | TCP 5173 | Web UI được phục vụ tới trình duyệt A và B. |
-| A và B | TCP 5101–5103 | Ba Worker ví dụ trên mỗi máy; Master gọi ngược tới Worker. |
+| A và B | TCP 5000 | Master nhận Worker, heartbeat và kết quả. |
+| A và B | TCP 8080 | REST API (Web UI & lệnh kéo/chuyển Worker hai chiều). |
+| A và B | TCP 5173 | Web UI được phục vụ tới trình duyệt A và B. |
+| A và B | TCP 5101–5264 | Các Worker cục bộ và batch mở từ UI; Master gọi ngược tới Worker. |
 
-Cho phép các kết nối đến từ IP Radmin của máy đối tác trên Windows Firewall. Ví dụ, mở PowerShell với quyền phù hợp trên A (thay IP thật):
-
-```powershell
-New-NetFirewallRule -DisplayName 'PBL4 Master va Web UI qua Radmin' -Direction Inbound -Action Allow -Protocol TCP -LocalPort 5000,8080,5173 -RemoteAddress '<IP_B_RADMIN>' -Profile Any
-```
-
-Trên B, cho phép Master A gọi ngược đến các Worker:
+**Cách nhanh (1 lệnh trên PowerShell Run as Administrator ở cả A và B):**
 
 ```powershell
-New-NetFirewallRule -DisplayName 'PBL4 Workers qua Radmin' -Direction Inbound -Action Allow -Protocol TCP -LocalPort 5101-5103 -RemoteAddress '<IP_A_RADMIN>' -Profile Any
+# Trên máy A (thay <IP_B_RADMIN> bằng IP Radmin thật của B, hoặc bỏ -PeerAddress để mở cho dải Radmin 26.0.0.0/8)
+.\scripts\setup-lan-firewall.ps1 -PeerAddress '<IP_B_RADMIN>'
+
+# Trên máy B
+.\scripts\setup-lan-firewall.ps1 -PeerAddress '<IP_A_RADMIN>'
 ```
 
-Nếu chạy nhiều hơn ba Worker, mở đúng dải `StartPort` đến `StartPort + Count - 1`. Trên A, các cổng Worker A cũng phải nhận kết nối kiểm tra và giao việc từ Master trên cùng máy. Không tắt toàn bộ firewall; không mở các cổng này ra Internet công cộng.
+*(Hoặc mở thủ công bằng `New-NetFirewallRule` cho đúng IP Radmin của máy đối tác. Không tắt toàn bộ firewall; không mở các cổng này ra Internet công cộng.)*
 
 Kiểm tra đường TCP trước khi chạy demo:
 
@@ -57,17 +153,52 @@ Test-NetConnection '<IP_A_RADMIN>' -Port 5000
 Test-NetConnection '<IP_A_RADMIN>' -Port 8080
 Test-NetConnection '<IP_A_RADMIN>' -Port 5173
 
-# Từ A tới Worker đầu tiên trên B (sau khi Worker B đã chạy)
+# Từ A tới API và Worker đầu tiên trên B
+Test-NetConnection '<IP_B_RADMIN>' -Port 8080
 Test-NetConnection '<IP_B_RADMIN>' -Port 5101
 ```
 
-`TcpTestSucceeded : True` chỉ xác nhận cổng nhận kết nối; điều kiện Worker kết nối hoàn chỉnh là log có `REGISTERED` và Worker xuất hiện ở giao diện.
+`TcpTestSucceeded : True` chỉ xác nhận cổng nhận kết nối; điều kiện Worker kết nối hoàn chỉnh là log/kết quả báo `REGISTERED` / `ONLINE` và Worker xuất hiện ở giao diện.
 
-## 4. Khởi động cụm
+## 4. Khởi động nhanh trong 1 PowerShell & Kết nối 2 chiều (Khuyên dùng)
 
-Mở các terminal riêng, từ thư mục dự án trên mỗi laptop.
+**Bước 1 — Chạy cùng 1 câu lệnh trên CẢ máy A và máy B** (tại thư mục dự án, chỉ cần 1 cửa sổ PowerShell duy nhất):
 
-**A — Master** (chạy thường xuyên trong suốt demo):
+```powershell
+.\scripts\run-all.ps1
+```
+
+Trên mỗi máy, script tự động khởi chạy **Master (`:5000` / API `:8080`) + cụm Worker cục bộ (`5101–5103`) + Web UI (`:5173`)** ở chế độ nền và **mở thẳng trình duyệt vào `http://localhost:5173`** để demo ngay, đồng thời in sẵn IP Radmin của máy đó.
+
+**Bước 2 — Kết nối 1 lượt toàn bộ Worker đang hoạt động giữa A và B chỉ bằng 1 câu lệnh** (ngay trong cùng cửa sổ PowerShell đó, không cần khởi động lại Worker hay mở thêm PowerShell):
+
+- **Chiều máy B → Master máy A** (chạy trên **máy B**):
+  ```powershell
+  .\scripts\connect-workers.ps1 -ToMaster '<IP_A_RADMIN>' -OpenUI
+  ```
+  Toàn bộ Worker đang hoạt động trên máy B (bao gồm cả Worker khởi động ban đầu lẫn các batch tạo thêm từ Web UI) sẽ lập tức chuyển sang Master A và tự động nhận diện IP Radmin của máy B.
+
+- **Chiều ngược lại: từ Master A → các Worker ở máy B** (chạy trên **máy A**):
+  ```powershell
+  .\scripts\connect-workers.ps1 -FromPeer '<IP_B_RADMIN>'
+  ```
+  Master A chủ động kết nối sang máy B (qua HTTP API `:8080`, và tự động fallback quét TCP trực tiếp cổng Worker nếu máy B chỉ chạy Worker không bật Master B), kéo toàn bộ Worker đang hoạt động của máy B về Master A và xác thực TCP hai chiều (`PING/PONG` + `REGISTER_ACK`).
+
+- **Đưa toàn bộ Worker của máy hiện tại quay lại Master cục bộ (`localhost`)**:
+  ```powershell
+  .\scripts\connect-workers.ps1 -Local
+  ```
+
+- **Tắt sạch toàn bộ Master, Workers và Web UI trên máy hiện tại**:
+  ```powershell
+  .\scripts\stop-all.ps1
+  ```
+
+> Toàn bộ thao tác kéo/chuyển Worker hai chiều ở Bước 2 cũng có sẵn ngay trong giao diện Web tại tab **2. Quản lý Master–Worker → Kết nối Cụm 2 Máy 1 Lượt (Hai Chiều A ↔ B)**.
+
+### Cách khởi động thủ công từng terminal (nếu cần debug riêng từng tiến trình)
+
+**A — Master** (terminal 1):
 
 ```powershell
 .\scripts\start-lan-master.ps1 -Port 5000 -BindAddress 0.0.0.0 -Policy ROUND_ROBIN
@@ -75,13 +206,13 @@ Mở các terminal riêng, từ thư mục dự án trên mỗi laptop.
 
 *(Mặc định có thể dùng `RESOURCE_AWARE`, nhưng nếu máy demo đang sử dụng > 90% RAM, nên dùng `-Policy ROUND_ROBIN` hoặc `LEAST_LOADED` để tránh chặn cấp phát tác vụ do `RAM_HIGH`).*
 
-**A — ba Worker của máy A:**
+**A — ba Worker của máy A** (terminal 2):
 
 ```powershell
 .\scripts\start-lan-workers.ps1 -MasterAddress '<IP_A_RADMIN>' -WorkerAddress '<IP_A_RADMIN>' -MachineId demo-a -MachineName 'Laptop A' -Count 3 -StartPort 5101
 ```
 
-**B — ba Worker của máy B:**
+**B — ba Worker của máy B**:
 
 ```powershell
 .\scripts\start-lan-workers.ps1 -MasterAddress '<IP_A_RADMIN>' -WorkerAddress '<IP_B_RADMIN>' -MachineId demo-b -MachineName 'Laptop B' -Count 3 -StartPort 5101
@@ -91,17 +222,11 @@ Mở các terminal riêng, từ thư mục dự án trên mỗi laptop.
 
 WorkerAddress phải là IP đang có trên chính laptop chạy Worker. `MachineId` A/B phải khác nhau; script tự tạo các `workerId` khác nhau từ MachineId. Tăng `Count` nếu muốn nhiều Worker logic, nhưng nhiều Worker trên một laptop **không tạo thêm CPU hoặc RAM**. `HostParallelism` là giới hạn tính toán chung của laptop.
 
-Đợi thông báo `REGISTERED 3/3` ở cả hai máy. Nếu chỉ thấy `opened` hoặc `BIND`, Worker chưa được Master xác nhận.
+## 5. Mở giao diện chung trên cả hai máy
 
-## 5. Mở giao diện trên cả hai máy
+Khi dùng `.\scripts\run-all.ps1`, Web UI đã được tự động bật sẵn ở `0.0.0.0:5173` và tự mở `http://localhost:5173` trên máy hiện tại. (Nếu chạy thủ công, dùng `.\scripts\start-ui.ps1 -HostAddress 0.0.0.0 -Port 5173`).
 
-Trên A, chạy thêm terminal:
-
-```powershell
-.\scripts\start-ui.ps1 -HostAddress 0.0.0.0 -Port 5173
-```
-
-Trên trình duyệt của cả A và B, mở cùng URL:
+Trên máy A, có thể dùng trực tiếp `http://localhost:5173` hoặc `http://<IP_A_RADMIN>:5173`. Trên trình duyệt của máy B để xem cùng cụm với Master A, mở:
 
 ```text
 http://<IP_A_RADMIN>:5173

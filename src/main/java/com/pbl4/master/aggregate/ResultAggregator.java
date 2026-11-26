@@ -74,22 +74,61 @@ public class ResultAggregator {
 
     /**
      * Tong hop cac lat cat ma tran tu cac Worker thanh ma tran ket qua hoan chinh.
+     * Xu ly song song cac lat cat dong roi nhau de giam thoi gian gom ket qua tren Master.
      */
     public static Matrix aggregateMatrix(Job job, int totalRows, int totalCols) {
         Matrix resultMatrix = new Matrix(totalRows, totalCols);
-
-        for (TaskResult taskResult : job.getResults().values()) {
+        double[][] dest = resultMatrix.getData();
+        List<TaskResult> results = List.copyOf(job.getResults().values());
+        for (TaskResult taskResult : results) {
             if (!taskResult.isSuccess()) {
                 throw new RuntimeException("Task " + taskResult.getTaskId() + " that bai: " + taskResult.getErrorMessage());
             }
+        }
 
-            int startRow = toInt(taskResult.getResultValue("startRow"));
-            double[][] sliceData = parse2DArray(taskResult.getResultValue("sliceResult"));
-            resultMatrix.setRowSlice(startRow, sliceData);
+        long totalCells = (long) totalRows * totalCols;
+        if (results.size() > 1 && totalCells >= 100_000L) {
+            results.parallelStream().forEach(taskResult -> copyMatrixSliceInto(dest, taskResult));
+        } else {
+            for (TaskResult taskResult : results) {
+                copyMatrixSliceInto(dest, taskResult);
+            }
         }
 
         job.setFinalOutput(resultMatrix);
         return resultMatrix;
+    }
+
+    private static void copyMatrixSliceInto(double[][] dest, TaskResult taskResult) {
+        int startRow = toInt(taskResult.getResultValue("startRow"));
+        Object rawSlice = taskResult.getResultValue("sliceResult");
+        if (rawSlice instanceof double[][] arr) {
+            for (int i = 0; i < arr.length; i++) {
+                System.arraycopy(arr[i], 0, dest[startRow + i], 0, arr[i].length);
+            }
+        } else if (rawSlice instanceof List<?> outer) {
+            for (int i = 0; i < outer.size(); i++) {
+                Object rowObj = outer.get(i);
+                double[] targetRow = dest[startRow + i];
+                if (rowObj instanceof double[] rowArr) {
+                    System.arraycopy(rowArr, 0, targetRow, 0, rowArr.length);
+                } else if (rowObj instanceof List<?> inner) {
+                    int cols = Math.min(targetRow.length, inner.size());
+                    for (int c = 0; c < cols; c++) {
+                        Object cell = inner.get(c);
+                        targetRow[c] = (cell instanceof Number n) ? n.doubleValue() : toDouble(cell);
+                    }
+                } else {
+                    double[] converted = JsonUtils.getMapper().convertValue(rowObj, double[].class);
+                    System.arraycopy(converted, 0, targetRow, 0, converted.length);
+                }
+            }
+        } else {
+            double[][] sliceData = parse2DArray(rawSlice);
+            for (int i = 0; i < sliceData.length; i++) {
+                System.arraycopy(sliceData[i], 0, dest[startRow + i], 0, sliceData[i].length);
+            }
+        }
     }
 
     /**
@@ -99,24 +138,34 @@ public class ResultAggregator {
     public static Matrix aggregateMatrixTranspose(Job job, int origRows, int origCols) {
         Matrix resultMatrix = new Matrix(origCols, origRows);
         double[][] data = resultMatrix.getData();
-
-        for (TaskResult taskResult : job.getResults().values()) {
+        List<TaskResult> results = List.copyOf(job.getResults().values());
+        for (TaskResult taskResult : results) {
             if (!taskResult.isSuccess()) {
                 throw new RuntimeException("Task " + taskResult.getTaskId() + " that bai: " + taskResult.getErrorMessage());
             }
+        }
 
-            int startRow = toInt(taskResult.getResultValue("startRow"));
-            double[][] sliceData = parse2DArray(taskResult.getResultValue("sliceResult"));
-            int sliceRows = sliceData.length;
-            int sliceCols = sliceData[0].length;
-
-            for (int i = 0; i < sliceRows; i++) {
-                System.arraycopy(sliceData[i], 0, data[i], startRow, sliceCols);
+        long totalCells = (long) origRows * origCols;
+        if (results.size() > 1 && totalCells >= 100_000L) {
+            results.parallelStream().forEach(taskResult -> copyTransposeSliceInto(data, taskResult));
+        } else {
+            for (TaskResult taskResult : results) {
+                copyTransposeSliceInto(data, taskResult);
             }
         }
 
         job.setFinalOutput(resultMatrix);
         return resultMatrix;
+    }
+
+    private static void copyTransposeSliceInto(double[][] data, TaskResult taskResult) {
+        int startRow = toInt(taskResult.getResultValue("startRow"));
+        double[][] sliceData = parse2DArray(taskResult.getResultValue("sliceResult"));
+        int sliceRows = sliceData.length;
+        int sliceCols = sliceData[0].length;
+        for (int i = 0; i < sliceRows; i++) {
+            System.arraycopy(sliceData[i], 0, data[i], startRow, sliceCols);
+        }
     }
 
     /**
@@ -191,8 +240,29 @@ public class ResultAggregator {
     }
 
     private static double[][] parse2DArray(Object obj) {
-        if (obj instanceof double[][]) {
-            return (double[][]) obj;
+        if (obj instanceof double[][] arr) {
+            return arr;
+        }
+        if (obj instanceof List<?> outer) {
+            int rows = outer.size();
+            double[][] out = new double[rows][];
+            for (int r = 0; r < rows; r++) {
+                Object rowObj = outer.get(r);
+                if (rowObj instanceof double[] rowArr) {
+                    out[r] = rowArr;
+                } else if (rowObj instanceof List<?> inner) {
+                    int cols = inner.size();
+                    double[] row = new double[cols];
+                    for (int c = 0; c < cols; c++) {
+                        Object cell = inner.get(c);
+                        row[c] = (cell instanceof Number n) ? n.doubleValue() : toDouble(cell);
+                    }
+                    out[r] = row;
+                } else {
+                    out[r] = JsonUtils.getMapper().convertValue(rowObj, double[].class);
+                }
+            }
+            return out;
         }
         return JsonUtils.getMapper().convertValue(obj, double[][].class);
     }

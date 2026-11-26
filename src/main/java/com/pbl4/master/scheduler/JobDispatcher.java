@@ -14,7 +14,7 @@ public class JobDispatcher implements AutoCloseable {
     }
     private static final class Attempt {
         final Job job; final Task task; final WorkerInfo worker; final String id;
-        boolean cancelPending, requeueAfterCancel, rejected;
+        boolean cancelPending, requeueAfterCancel, rejected, committing;
         String retryReason;
         long lastCancelSentNanos;
         Attempt(Job job, Task task, WorkerInfo worker, String id) { this.job = job; this.task = task; this.worker = worker; this.id = id; }
@@ -31,8 +31,10 @@ public class JobDispatcher implements AutoCloseable {
     private final Map<String, AttemptProgress> progress = new HashMap<>();
     private final Deque<Task> queue = new ArrayDeque<>();
     private final List<Map<String, Object>> failoverEvents = Collections.synchronizedList(new ArrayList<>());
-    private final ExecutorService deliveries = Executors.newFixedThreadPool(8);
+    private final ExecutorService deliveries = Executors.newFixedThreadPool(
+            Math.max(8, Math.min(24, Runtime.getRuntime().availableProcessors() * 2)));
     private final ScheduledExecutorService pump = Executors.newSingleThreadScheduledExecutor();
+    private final java.util.concurrent.atomic.AtomicBoolean dispatchPending = new java.util.concurrent.atomic.AtomicBoolean();
     private boolean closed;
     private volatile ResultCommitter resultCommitter = result -> {};
     private volatile AttemptRecorder attemptRecorder = (task, worker) -> {};
@@ -42,6 +44,19 @@ public class JobDispatcher implements AutoCloseable {
     public JobDispatcher(String session, TaskScheduler scheduler) {
         this.session = session; this.scheduler = scheduler;
         pump.scheduleWithFixedDelay(this::dispatch, 0, 100, TimeUnit.MILLISECONDS);
+    }
+    private void triggerDispatch() {
+        if (closed) return;
+        if (dispatchPending.compareAndSet(false, true)) {
+            try {
+                pump.execute(() -> {
+                    dispatchPending.set(false);
+                    dispatch();
+                });
+            } catch (RejectedExecutionException ignored) {
+                dispatchPending.set(false);
+            }
+        }
     }
     public void setResultCommitter(ResultCommitter value) { resultCommitter = Objects.requireNonNull(value); }
     public void setAttemptRecorder(AttemptRecorder value) { attemptRecorder = Objects.requireNonNull(value); }
@@ -64,6 +79,7 @@ public class JobDispatcher implements AutoCloseable {
         job.setStatus(JobStatus.RUNNING); job.setStartTime(System.currentTimeMillis());
         jobs.put(job.getJobId(), job);
         queue.addAll(job.getTasks().stream().filter(t -> !job.getResults().containsKey(t.getTaskId())).toList());
+        triggerDispatch();
         long deadline = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(timeoutMs);
         try {
             while (!job.isComplete() && job.getStatus() == JobStatus.RUNNING && !closed) {
@@ -316,6 +332,7 @@ public class JobDispatcher implements AutoCloseable {
             System.out.println("[Dispatcher] REQUEUE " + a.task.getTaskId());
         }
         notifyAll();
+        triggerDispatch();
     }
     private void fail(Job job, String reason) {
         job.setFailureReason(reason);
@@ -334,24 +351,44 @@ public class JobDispatcher implements AutoCloseable {
             else retry(a, false, "Worker went OFFLINE");
         }
     }
-    public synchronized ResultDisposition result(TaskResult result) {
+    public ResultDisposition result(TaskResult result) {
         if (result == null || !session.equals(result.masterSession)) return ResultDisposition.STALE;
-        Attempt a = attempts.get(result.getTaskId());
-        if (a == null || !Objects.equals(a.id, result.attemptId)
-            || !Objects.equals(a.worker.sessionId, result.workerSession)
-            || !a.worker.getWorkerId().equals(result.getWorkerId())
-            || !a.job.getJobId().equals(result.getJobId()) || a.job.getStatus() != JobStatus.RUNNING || a.cancelPending) return ResultDisposition.STALE;
-        try { resultCommitter.commit(result); }
-        catch (java.io.IOException e) { System.err.println("[Dispatcher] Result persistence failed; requesting retry: " + e.getMessage()); return ResultDisposition.RETRY; }
-        attempts.remove(a.task.getTaskId()); scheduler.release(a.worker);
-        progress.remove(a.id);
-        if (!result.isSuccess()) fail(a.job, result.getErrorMessage());
-        else {
-            a.worker.incrementCompletedTasks(); a.job.addResult(result);
-            System.out.printf("[Result] %s <- %s (%d/%d)%n", result.getTaskId(), result.getWorkerId(),
-                a.job.getResults().size(), a.job.getTasks().size());
+        Attempt a;
+        synchronized (this) {
+            a = attempts.get(result.getTaskId());
+            if (a == null || a.committing || !Objects.equals(a.id, result.attemptId)
+                || !Objects.equals(a.worker.sessionId, result.workerSession)
+                || !a.worker.getWorkerId().equals(result.getWorkerId())
+                || !a.job.getJobId().equals(result.getJobId()) || a.job.getStatus() != JobStatus.RUNNING || a.cancelPending) {
+                return ResultDisposition.STALE;
+            }
+            a.committing = true;
         }
-        notifyAll();
+        try {
+            resultCommitter.commit(result);
+        } catch (java.io.IOException e) {
+            synchronized (this) {
+                if (attempts.get(result.getTaskId()) == a) a.committing = false;
+            }
+            System.err.println("[Dispatcher] Result persistence failed; requesting retry: " + e.getMessage());
+            return ResultDisposition.RETRY;
+        }
+        synchronized (this) {
+            if (attempts.get(result.getTaskId()) != a || a.job.getStatus() != JobStatus.RUNNING || a.cancelPending) {
+                return ResultDisposition.STALE;
+            }
+            attempts.remove(a.task.getTaskId());
+            scheduler.release(a.worker);
+            progress.remove(a.id);
+            if (!result.isSuccess()) fail(a.job, result.getErrorMessage());
+            else {
+                a.worker.incrementCompletedTasks(); a.job.addResult(result);
+                System.out.printf("[Result] %s <- %s (%d/%d)%n", result.getTaskId(), result.getWorkerId(),
+                    a.job.getResults().size(), a.job.getTasks().size());
+            }
+            notifyAll();
+        }
+        triggerDispatch();
         return ResultDisposition.COMMITTED;
     }
 

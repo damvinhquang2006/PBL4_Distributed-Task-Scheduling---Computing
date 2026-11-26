@@ -62,6 +62,7 @@ final class ClusterSnapshot {
         }
         result.put("availableWorkers", registry.getAvailableWorkers().size());
         result.put("effectiveParallelism", scheduler.effectiveCapacity());
+        result.put("storage", master.getStorageStatus());
         return result;
     }
     private static void increment(Map<String, Object> map, String key, int amount) { map.put(key, (int) map.get(key) + amount); }

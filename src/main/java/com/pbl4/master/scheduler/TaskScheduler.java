@@ -148,7 +148,7 @@ public class TaskScheduler {
         IOException failure = null;
         for (int i = 0; i < 2; i++) {
             try {
-                Message reply = SocketMessenger.sendAndReceive(target.getHost(), target.getPort(), request, 5000);
+                Message reply = SocketMessenger.sendAndReceive(target.getHost(), target.getPort(), request, 15_000);
                 if (reply == null || reply.protocolVersion != Message.CURRENT_VERSION
                     || !Objects.equals(reply.workerSession, task.workerSession)
                     || !Objects.equals(reply.masterSession, task.masterSession)) throw new IOException("Missing/incompatible task ACK");

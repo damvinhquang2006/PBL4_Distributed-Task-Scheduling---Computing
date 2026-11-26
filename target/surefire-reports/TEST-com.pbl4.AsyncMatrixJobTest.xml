@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.pbl4.AsyncMatrixJobTest" time="6.405" tests="10" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.pbl4.AsyncMatrixJobTest" time="8.575" tests="10" errors="0" skipped="0" failures="0">
   <properties>
     <property name="java.specification.version" value="25"/>
     <property name="sun.cpu.isalist" value="amd64"/>
     <property name="sun.jnu.encoding" value="Cp1252"/>
-    <property name="java.class.path" value="D:\New folder (2)\PBL4_Distributed Task Scheduling &amp; Computing\target\test-classes;D:\New folder (2)\PBL4_Distributed Task Scheduling &amp; Computing\target\classes;C:\Users\VINH_QUANG\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.17.0\jackson-databind-2.17.0.jar;C:\Users\VINH_QUANG\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.17.0\jackson-annotations-2.17.0.jar;C:\Users\VINH_QUANG\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.17.0\jackson-core-2.17.0.jar;C:\Users\VINH_QUANG\.m2\repository\net\bytebuddy\byte-buddy\1.14.9\byte-buddy-1.14.9.jar;C:\Users\VINH_QUANG\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.17.0\jackson-datatype-jsr310-2.17.0.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.2\junit-jupiter-5.10.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.2\junit-jupiter-api-5.10.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\platform\junit-platform-commons\1.10.2\junit-platform-commons-1.10.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.2\junit-jupiter-params-5.10.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.2\junit-jupiter-engine-5.10.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\platform\junit-platform-engine\1.10.2\junit-platform-engine-1.10.2.jar;"/>
+    <property name="java.class.path" value="D:\New folder (2)\PBL4_Distributed Task Scheduling &amp; Computing\target\test-classes;D:\New folder (2)\PBL4_Distributed Task Scheduling &amp; Computing\target\classes;C:\Users\VINH_QUANG\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.17.0\jackson-databind-2.17.0.jar;C:\Users\VINH_QUANG\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.17.0\jackson-annotations-2.17.0.jar;C:\Users\VINH_QUANG\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.17.0\jackson-core-2.17.0.jar;C:\Users\VINH_QUANG\.m2\repository\net\bytebuddy\byte-buddy\1.14.9\byte-buddy-1.14.9.jar;C:\Users\VINH_QUANG\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.17.0\jackson-datatype-jsr310-2.17.0.jar;C:\Users\VINH_QUANG\.m2\repository\org\xerial\sqlite-jdbc\3.47.2.0\sqlite-jdbc-3.47.2.0.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.2\junit-jupiter-5.10.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.2\junit-jupiter-api-5.10.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\platform\junit-platform-commons\1.10.2\junit-platform-commons-1.10.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.2\junit-jupiter-params-5.10.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.2\junit-jupiter-engine-5.10.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\platform\junit-platform-engine\1.10.2\junit-platform-engine-1.10.2.jar;"/>
     <property name="java.vm.vendor" value="Oracle Corporation"/>
     <property name="sun.arch.data.model" value="64"/>
     <property name="user.variant" value=""/>
@@ -15,9 +15,10 @@
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="user.country" value="US"/>
     <property name="sun.boot.library.path" value="C:\Program Files\Java\jdk-25.0.2\bin"/>
-    <property name="sun.java.command" value="C:\Users\VINH_QUANG\AppData\Local\Temp\surefire16589147692605094104\surefirebooter-20261118004635560_3.jar C:\Users\VINH_QUANG\AppData\Local\Temp\surefire16589147692605094104 2026-11-18T00-46-35_291-jvmRun1 surefire-20261118004635560_1tmp surefire_0-20261118004635560_2tmp"/>
+    <property name="sun.java.command" value="C:\Users\VINH_QUANG\AppData\Local\Temp\surefire16018779265956003432\surefirebooter-20261126113617774_3.jar C:\Users\VINH_QUANG\AppData\Local\Temp\surefire16018779265956003432 2026-11-26T11-36-17_362-jvmRun1 surefire-20261126113617774_1tmp surefire_0-20261126113617774_2tmp"/>
     <property name="jdk.debug" value="release"/>
-    <property name="surefire.test.class.path" value="D:\New folder (2)\PBL4_Distributed Task Scheduling &amp; Computing\target\test-classes;D:\New folder (2)\PBL4_Distributed Task Scheduling &amp; Computing\target\classes;C:\Users\VINH_QUANG\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.17.0\jackson-databind-2.17.0.jar;C:\Users\VINH_QUANG\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.17.0\jackson-annotations-2.17.0.jar;C:\Users\VINH_QUANG\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.17.0\jackson-core-2.17.0.jar;C:\Users\VINH_QUANG\.m2\repository\net\bytebuddy\byte-buddy\1.14.9\byte-buddy-1.14.9.jar;C:\Users\VINH_QUANG\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.17.0\jackson-datatype-jsr310-2.17.0.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.2\junit-jupiter-5.10.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.2\junit-jupiter-api-5.10.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\platform\junit-platform-commons\1.10.2\junit-platform-commons-1.10.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.2\junit-jupiter-params-5.10.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.2\junit-jupiter-engine-5.10.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\platform\junit-platform-engine\1.10.2\junit-platform-engine-1.10.2.jar;"/>
+    <property name="test" value="AsyncMatrixJobTest,MasterStateStoreTest"/>
+    <property name="surefire.test.class.path" value="D:\New folder (2)\PBL4_Distributed Task Scheduling &amp; Computing\target\test-classes;D:\New folder (2)\PBL4_Distributed Task Scheduling &amp; Computing\target\classes;C:\Users\VINH_QUANG\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.17.0\jackson-databind-2.17.0.jar;C:\Users\VINH_QUANG\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.17.0\jackson-annotations-2.17.0.jar;C:\Users\VINH_QUANG\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.17.0\jackson-core-2.17.0.jar;C:\Users\VINH_QUANG\.m2\repository\net\bytebuddy\byte-buddy\1.14.9\byte-buddy-1.14.9.jar;C:\Users\VINH_QUANG\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.17.0\jackson-datatype-jsr310-2.17.0.jar;C:\Users\VINH_QUANG\.m2\repository\org\xerial\sqlite-jdbc\3.47.2.0\sqlite-jdbc-3.47.2.0.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.2\junit-jupiter-5.10.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.2\junit-jupiter-api-5.10.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\platform\junit-platform-commons\1.10.2\junit-platform-commons-1.10.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.2\junit-jupiter-params-5.10.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.2\junit-jupiter-engine-5.10.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\platform\junit-platform-engine\1.10.2\junit-platform-engine-1.10.2.jar;"/>
     <property name="sun.cpu.endian" value="little"/>
     <property name="user.home" value="C:\Users\VINH_QUANG"/>
     <property name="user.language" value="en"/>
@@ -30,7 +31,7 @@
     <property name="line.separator" value="&#10;"/>
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
     <property name="java.specification.name" value="Java Platform API Specification"/>
-    <property name="surefire.real.class.path" value="C:\Users\VINH_QUANG\AppData\Local\Temp\surefire16589147692605094104\surefirebooter-20261118004635560_3.jar"/>
+    <property name="surefire.real.class.path" value="C:\Users\VINH_QUANG\AppData\Local\Temp\surefire16018779265956003432\surefirebooter-20261126113617774_3.jar"/>
     <property name="user.script" value=""/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="java.runtime.version" value="25.0.2+10-LTS-69"/>
@@ -50,7 +51,7 @@
     <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
     <property name="sun.os.patch.level" value=""/>
     <property name="native.encoding" value="Cp1252"/>
-    <property name="java.library.path" value="C:\Program Files\Java\jdk-25.0.2\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files (x86)\VMware\VMware Workstation\bin\;C:\Program Files\Java\jdk-25.0.2\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Git\cmd;D:\nodejs;D:\DBeaver;C:\Program Files\apache-maven-3.9.15\bin;C:\MinGW\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files\dotnet\;C:\Program Files\GitHub CLI\;C:\Program Files (x86)\cloudflared\;C:\Program Files\Cloudflare\Cloudflare WARP\;C:\Users\VINH_QUANG\.local\bin;C:\Users\VINH_QUANG\AppData\Local\agy\bin;C:\Program Files\Java\jdk-25.0.2\bin;C:\Users\VINH_QUANG\AppData\Local\Programs\Python\Launcher\;C:\Users\VINH_QUANG\AppData\Local\Microsoft\WindowsApps;C:\Users\VINH_QUANG\AppData\Local\Programs\Antigravity\bin;C:\Program Files\JetBrains\IntelliJ IDEA 2026.1.1\bin;C:\Users\VINH_QUANG\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\VINH_QUANG\.bun\bin;C:\Users\VINH_QUANG\.dotnet\tools;C:\Users\VINH_QUANG\AppData\Local\Programs\Zed\bin;C:\Users\VINH_QUANG\AppData\Local\Microsoft\WinGet\Packages\Ngrok.Ngrok_Microsoft.Winget.Source_8wekyb3d8bbwe;C:\Users\VINH_QUANG\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim;D:\UnityCLI\bin;."/>
+    <property name="java.library.path" value="C:\Program Files\Java\jdk-25.0.2\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:/Users/VINH_QUANG/.gemini/antigravity/bin;C:\Users\VINH_QUANG\AppData\Roaming\Antigravity\bin;C:\Program Files (x86)\VMware\VMware Workstation\bin\;C:\Program Files\Java\jdk-25.0.2\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Git\cmd;D:\nodejs;D:\DBeaver;C:\Program Files\apache-maven-3.9.15\bin;C:\MinGW\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files\dotnet\;C:\Program Files\GitHub CLI\;C:\Program Files (x86)\cloudflared\;C:\Program Files\Cloudflare\Cloudflare WARP\;D:\flutter\bin;C:\Users\VINH_QUANG\.local\bin;C:\Users\VINH_QUANG\AppData\Local\agy\bin;C:\Program Files\Java\jdk-25.0.2\bin;C:\Users\VINH_QUANG\AppData\Local\Programs\Python\Launcher\;C:\Users\VINH_QUANG\AppData\Local\Microsoft\WindowsApps;C:\Users\VINH_QUANG\AppData\Local\Programs\Antigravity\bin;C:\Program Files\JetBrains\IntelliJ IDEA 2026.1.1\bin;C:\Users\VINH_QUANG\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\VINH_QUANG\.bun\bin;C:\Users\VINH_QUANG\.dotnet\tools;C:\Users\VINH_QUANG\AppData\Local\Programs\Zed\bin;C:\Users\VINH_QUANG\AppData\Local\Microsoft\WinGet\Packages\Ngrok.Ngrok_Microsoft.Winget.Source_8wekyb3d8bbwe;C:\Users\VINH_QUANG\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim;D:\UnityCLI\bin;C:\Users\VINH_QUANG\AppData\Local\Microsoft\WinGet\Packages\SQLite.SQLite_Microsoft.Winget.Source_8wekyb3d8bbwe;;."/>
     <property name="java.vm.info" value="mixed mode, sharing"/>
     <property name="stderr.encoding" value="Cp1252"/>
     <property name="java.vendor" value="Oracle Corporation"/>
@@ -59,20 +60,21 @@
     <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
     <property name="java.class.version" value="69.0"/>
   </properties>
-  <testcase name="supportsFiftyMillionCellLimitAndSequentialSpeedupComparison" classname="com.pbl4.AsyncMatrixJobTest" time="1.682">
-    <system-out><![CDATA[[Master] Listening 0.0.0.0:55660
-[MasterHttpServer] REST API Server san sang tai: http://localhost:55661/api/
-[Registry] REGISTER [laptop-a-worker @ 127.0.0.1:55662 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
-[Registry] REGISTER [laptop-b-worker @ 127.0.0.1:55663 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
-[Master] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:55662
-[Master] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:55663
-[Worker] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:55662 -> Master 127.0.0.1:55660
-[Worker] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:55663 -> Master 127.0.0.1:55660
-[laptop-b-worker]  |-- [Buoc 1/5] Nhan lat cat A [10 x 40] (startRow=10) va ma tran B [40 x 40]... OK
+  <testcase name="supportsFiftyMillionCellLimitAndSequentialSpeedupComparison" classname="com.pbl4.AsyncMatrixJobTest" time="4.081">
+    <system-out><![CDATA[[Master] Listening 0.0.0.0:52848
+[MasterHttpServer] REST API Server san sang tai: http://localhost:52849/api/
+[Registry] REGISTER [laptop-b-worker @ 127.0.0.1:55720 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
+[Registry] REGISTER [laptop-a-worker @ 127.0.0.1:55719 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
+[Master] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:55719
+[Master] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:55720
+[Worker] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:55720 -> Master 127.0.0.1:52848
+[Worker] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:55719 -> Master 127.0.0.1:52848
+[Master] Partition plan async-mul-5bf2b044-a356-4428-9875-23396e800f68: 4 tasks (ADAPTIVE_BOUNDED_MULTIPLY | effCap=2, machines=1, onlineWorkers=2, zeroCopy=false)
 [laptop-a-worker]  |-- [Buoc 1/5] Nhan lat cat A [10 x 40] (startRow=0) va ma tran B [40 x 40]... OK
+[laptop-b-worker]  |-- [Buoc 1/5] Nhan lat cat A [10 x 40] (startRow=10) va ma tran B [40 x 40]... OK
+[laptop-b-worker]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [10 x 40]... OK
 [laptop-a-worker]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [10 x 40]... OK
 [laptop-a-worker]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
-[laptop-b-worker]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [10 x 40]... OK
 [laptop-b-worker]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
 [laptop-a-worker]  |    |-- Tien do: [=---------]  10% (Dong 1/10 hoan tat)
 [laptop-b-worker]  |    |-- Tien do: [=---------]  10% (Dong 1/10 hoan tat)
@@ -85,50 +87,51 @@
 [laptop-a-worker]  |    |-- Tien do: [=========-]  90% (Dong 9/10 hoan tat)
 [laptop-b-worker]  |    |-- Tien do: [=========-]  90% (Dong 9/10 hoan tat)
 [laptop-a-worker]  |    |-- Tien do: [==========] 100% (Dong 10/10 hoan tat)
-[laptop-a-worker]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 10 dong!... OK
 [laptop-b-worker]  |    |-- Tien do: [==========] 100% (Dong 10/10 hoan tat)
 [laptop-b-worker]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 10 dong!... OK
-[laptop-b-worker]  |-- [Buoc 5/5] Dong goi lat cat C_slice [10 x 40] vao TaskResult... OK
+[laptop-a-worker]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 10 dong!... OK
 [laptop-a-worker]  |-- [Buoc 5/5] Dong goi lat cat C_slice [10 x 40] vao TaskResult... OK
-[Result] async-mul-c4dca750-802d-4519-bb8d-edf18d57e772-task-02 <- laptop-b-worker (1/4)
-[Result] async-mul-c4dca750-802d-4519-bb8d-edf18d57e772-task-01 <- laptop-a-worker (2/4)
-[laptop-b-worker]  |-- [Buoc 1/5] Nhan lat cat A [10 x 40] (startRow=30) va ma tran B [40 x 40]... OK
-[laptop-b-worker]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [10 x 40]... OK
-[laptop-b-worker]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
+[laptop-b-worker]  |-- [Buoc 5/5] Dong goi lat cat C_slice [10 x 40] vao TaskResult... OK
+[Result] async-mul-5bf2b044-a356-4428-9875-23396e800f68-task-01 <- laptop-a-worker (1/4)
+[Result] async-mul-5bf2b044-a356-4428-9875-23396e800f68-task-02 <- laptop-b-worker (2/4)
 [laptop-a-worker]  |-- [Buoc 1/5] Nhan lat cat A [10 x 40] (startRow=20) va ma tran B [40 x 40]... OK
 [laptop-a-worker]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [10 x 40]... OK
 [laptop-a-worker]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
-[laptop-b-worker]  |    |-- Tien do: [=---------]  10% (Dong 1/10 hoan tat)
 [laptop-a-worker]  |    |-- Tien do: [=---------]  10% (Dong 1/10 hoan tat)
-[laptop-b-worker]  |    |-- Tien do: [===-------]  30% (Dong 3/10 hoan tat)
 [laptop-a-worker]  |    |-- Tien do: [===-------]  30% (Dong 3/10 hoan tat)
-[laptop-b-worker]  |    |-- Tien do: [=====-----]  50% (Dong 5/10 hoan tat)
 [laptop-a-worker]  |    |-- Tien do: [=====-----]  50% (Dong 5/10 hoan tat)
-[laptop-b-worker]  |    |-- Tien do: [=======---]  70% (Dong 7/10 hoan tat)
 [laptop-a-worker]  |    |-- Tien do: [=======---]  70% (Dong 7/10 hoan tat)
-[laptop-b-worker]  |    |-- Tien do: [=========-]  90% (Dong 9/10 hoan tat)
 [laptop-a-worker]  |    |-- Tien do: [=========-]  90% (Dong 9/10 hoan tat)
 [laptop-a-worker]  |    |-- Tien do: [==========] 100% (Dong 10/10 hoan tat)
 [laptop-a-worker]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 10 dong!... OK
 [laptop-a-worker]  |-- [Buoc 5/5] Dong goi lat cat C_slice [10 x 40] vao TaskResult... OK
+[laptop-b-worker]  |-- [Buoc 1/5] Nhan lat cat A [10 x 40] (startRow=30) va ma tran B [40 x 40]... OK
+[laptop-b-worker]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [10 x 40]... OK
+[laptop-b-worker]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
+[laptop-b-worker]  |    |-- Tien do: [=---------]  10% (Dong 1/10 hoan tat)
+[laptop-b-worker]  |    |-- Tien do: [===-------]  30% (Dong 3/10 hoan tat)
+[laptop-b-worker]  |    |-- Tien do: [=====-----]  50% (Dong 5/10 hoan tat)
+[laptop-b-worker]  |    |-- Tien do: [=======---]  70% (Dong 7/10 hoan tat)
+[laptop-b-worker]  |    |-- Tien do: [=========-]  90% (Dong 9/10 hoan tat)
 [laptop-b-worker]  |    |-- Tien do: [==========] 100% (Dong 10/10 hoan tat)
 [laptop-b-worker]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 10 dong!... OK
 [laptop-b-worker]  |-- [Buoc 5/5] Dong goi lat cat C_slice [10 x 40] vao TaskResult... OK
-[Result] async-mul-c4dca750-802d-4519-bb8d-edf18d57e772-task-03 <- laptop-a-worker (3/4)
-[Result] async-mul-c4dca750-802d-4519-bb8d-edf18d57e772-task-04 <- laptop-b-worker (4/4)
+[Result] async-mul-5bf2b044-a356-4428-9875-23396e800f68-task-04 <- laptop-b-worker (3/4)
+[Result] async-mul-5bf2b044-a356-4428-9875-23396e800f68-task-03 <- laptop-a-worker (4/4)
 [MasterHttpServer] Da dung HTTP Server an toan.
 [Master Server] Da dung hoat dong an toan.
 ]]></system-out>
   </testcase>
-  <testcase name="eightAndHundredRowMatricesReturnEveryCellAndBothWorkersCompute" classname="com.pbl4.AsyncMatrixJobTest" time="0.528">
-    <system-out><![CDATA[[Master] Listening 0.0.0.0:62944
-[MasterHttpServer] REST API Server san sang tai: http://localhost:62945/api/
-[Registry] REGISTER [laptop-a-worker @ 127.0.0.1:62946 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
-[Registry] REGISTER [laptop-b-worker @ 127.0.0.1:62947 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
-[Master] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:62946
-[Master] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:62947
-[Worker] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:62947 -> Master 127.0.0.1:62944
-[Worker] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:62946 -> Master 127.0.0.1:62944
+  <testcase name="eightAndHundredRowMatricesReturnEveryCellAndBothWorkersCompute" classname="com.pbl4.AsyncMatrixJobTest" time="0.586">
+    <system-out><![CDATA[[Master] Listening 0.0.0.0:59681
+[MasterHttpServer] REST API Server san sang tai: http://localhost:59682/api/
+[Registry] REGISTER [laptop-b-worker @ 127.0.0.1:59685 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
+[Master] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:59685
+[Worker] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:59685 -> Master 127.0.0.1:59681
+[Registry] REGISTER [laptop-a-worker @ 127.0.0.1:59683 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
+[Master] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:59683
+[Worker] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:59683 -> Master 127.0.0.1:59681
+[Master] Partition plan async-mul-9406d8be-0fa6-4639-b096-cb44a88821ff: 4 tasks (ADAPTIVE_BOUNDED_MULTIPLY | effCap=2, machines=1, onlineWorkers=2, zeroCopy=false)
 [laptop-a-worker]  |-- [Buoc 1/5] Nhan lat cat A [2 x 8] (startRow=0) va ma tran B [8 x 8]... OK
 [laptop-a-worker]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [2 x 8]... OK
 [laptop-a-worker]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
@@ -143,81 +146,85 @@
 [laptop-b-worker]  |    |-- Tien do: [==========] 100% (Dong 2/2 hoan tat)
 [laptop-b-worker]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 2 dong!... OK
 [laptop-b-worker]  |-- [Buoc 5/5] Dong goi lat cat C_slice [2 x 8] vao TaskResult... OK
-[Result] async-mul-608651e8-4cf3-4039-b717-56470be05149-task-01 <- laptop-a-worker (1/4)
-[Result] async-mul-608651e8-4cf3-4039-b717-56470be05149-task-02 <- laptop-b-worker (2/4)
+[Result] async-mul-9406d8be-0fa6-4639-b096-cb44a88821ff-task-01 <- laptop-a-worker (1/4)
+[Result] async-mul-9406d8be-0fa6-4639-b096-cb44a88821ff-task-02 <- laptop-b-worker (2/4)
 [laptop-a-worker]  |-- [Buoc 1/5] Nhan lat cat A [2 x 8] (startRow=4) va ma tran B [8 x 8]... OK
 [laptop-a-worker]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [2 x 8]... OK
 [laptop-a-worker]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
 [laptop-a-worker]  |    |-- Tien do: [=====-----]  50% (Dong 1/2 hoan tat)
 [laptop-a-worker]  |    |-- Tien do: [==========] 100% (Dong 2/2 hoan tat)
+[laptop-a-worker]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 2 dong!... OK
+[laptop-a-worker]  |-- [Buoc 5/5] Dong goi lat cat C_slice [2 x 8] vao TaskResult... OK
 [laptop-b-worker]  |-- [Buoc 1/5] Nhan lat cat A [2 x 8] (startRow=6) va ma tran B [8 x 8]... OK
 [laptop-b-worker]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [2 x 8]... OK
 [laptop-b-worker]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
 [laptop-b-worker]  |    |-- Tien do: [=====-----]  50% (Dong 1/2 hoan tat)
-[laptop-a-worker]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 2 dong!... OK
 [laptop-b-worker]  |    |-- Tien do: [==========] 100% (Dong 2/2 hoan tat)
 [laptop-b-worker]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 2 dong!... OK
 [laptop-b-worker]  |-- [Buoc 5/5] Dong goi lat cat C_slice [2 x 8] vao TaskResult... OK
-[laptop-a-worker]  |-- [Buoc 5/5] Dong goi lat cat C_slice [2 x 8] vao TaskResult... OK
-[Result] async-mul-608651e8-4cf3-4039-b717-56470be05149-task-04 <- laptop-b-worker (3/4)
-[Result] async-mul-608651e8-4cf3-4039-b717-56470be05149-task-03 <- laptop-a-worker (4/4)
-[laptop-a-worker]  |-- [Buoc 1/5] Nhan lat cat A [25 x 100] (startRow=0) va ma tran B [100 x 100]... OK
-[laptop-a-worker]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [25 x 100]... OK
-[laptop-a-worker]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
+[Result] async-mul-9406d8be-0fa6-4639-b096-cb44a88821ff-task-04 <- laptop-b-worker (3/4)
+[Result] async-mul-9406d8be-0fa6-4639-b096-cb44a88821ff-task-03 <- laptop-a-worker (4/4)
+[Master] Partition plan async-mul-82077245-79b3-4263-be78-a681e5081bb4: 4 tasks (ADAPTIVE_BOUNDED_MULTIPLY | effCap=2, machines=1, onlineWorkers=2, zeroCopy=false)
 [laptop-b-worker]  |-- [Buoc 1/5] Nhan lat cat A [25 x 100] (startRow=25) va ma tran B [100 x 100]... OK
 [laptop-b-worker]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [25 x 100]... OK
 [laptop-b-worker]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
 [laptop-b-worker]  |    |-- Tien do: [----------]   4% (Dong 1/25 hoan tat)
+[laptop-a-worker]  |-- [Buoc 1/5] Nhan lat cat A [25 x 100] (startRow=0) va ma tran B [100 x 100]... OK
+[laptop-a-worker]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [25 x 100]... OK
+[laptop-a-worker]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
 [laptop-a-worker]  |    |-- Tien do: [----------]   4% (Dong 1/25 hoan tat)
 [laptop-b-worker]  |    |-- Tien do: [==--------]  28% (Dong 7/25 hoan tat)
-[laptop-a-worker]  |    |-- Tien do: [==--------]  28% (Dong 7/25 hoan tat)
 [laptop-b-worker]  |    |-- Tien do: [=====-----]  52% (Dong 13/25 hoan tat)
-[laptop-a-worker]  |    |-- Tien do: [=====-----]  52% (Dong 13/25 hoan tat)
+[laptop-a-worker]  |    |-- Tien do: [==--------]  28% (Dong 7/25 hoan tat)
 [laptop-b-worker]  |    |-- Tien do: [=======---]  76% (Dong 19/25 hoan tat)
-[laptop-a-worker]  |    |-- Tien do: [=======---]  76% (Dong 19/25 hoan tat)
+[laptop-a-worker]  |    |-- Tien do: [=====-----]  52% (Dong 13/25 hoan tat)
 [laptop-b-worker]  |    |-- Tien do: [==========] 100% (Dong 25/25 hoan tat)
 [laptop-b-worker]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 25 dong!... OK
 [laptop-b-worker]  |-- [Buoc 5/5] Dong goi lat cat C_slice [25 x 100] vao TaskResult... OK
+[laptop-a-worker]  |    |-- Tien do: [=======---]  76% (Dong 19/25 hoan tat)
 [laptop-a-worker]  |    |-- Tien do: [==========] 100% (Dong 25/25 hoan tat)
 [laptop-a-worker]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 25 dong!... OK
 [laptop-a-worker]  |-- [Buoc 5/5] Dong goi lat cat C_slice [25 x 100] vao TaskResult... OK
-[Result] async-mul-08dfd970-05ee-4958-9105-9849fb3f4990-task-02 <- laptop-b-worker (1/4)
-[Result] async-mul-08dfd970-05ee-4958-9105-9849fb3f4990-task-01 <- laptop-a-worker (2/4)
+[Result] async-mul-82077245-79b3-4263-be78-a681e5081bb4-task-01 <- laptop-a-worker (1/4)
+[Result] async-mul-82077245-79b3-4263-be78-a681e5081bb4-task-02 <- laptop-b-worker (2/4)
+[laptop-a-worker]  |-- [Buoc 1/5] Nhan lat cat A [25 x 100] (startRow=50) va ma tran B [100 x 100]... OK
+[laptop-a-worker]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [25 x 100]... OK
+[laptop-a-worker]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
+[laptop-a-worker]  |    |-- Tien do: [----------]   4% (Dong 1/25 hoan tat)
+[laptop-a-worker]  |    |-- Tien do: [==--------]  28% (Dong 7/25 hoan tat)
+[laptop-a-worker]  |    |-- Tien do: [=====-----]  52% (Dong 13/25 hoan tat)
+[laptop-a-worker]  |    |-- Tien do: [=======---]  76% (Dong 19/25 hoan tat)
+[laptop-a-worker]  |    |-- Tien do: [==========] 100% (Dong 25/25 hoan tat)
+[laptop-a-worker]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 25 dong!... OK
+[laptop-a-worker]  |-- [Buoc 5/5] Dong goi lat cat C_slice [25 x 100] vao TaskResult... OK
 [laptop-b-worker]  |-- [Buoc 1/5] Nhan lat cat A [25 x 100] (startRow=75) va ma tran B [100 x 100]... OK
 [laptop-b-worker]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [25 x 100]... OK
 [laptop-b-worker]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
 [laptop-b-worker]  |    |-- Tien do: [----------]   4% (Dong 1/25 hoan tat)
-[laptop-a-worker]  |-- [Buoc 1/5] Nhan lat cat A [25 x 100] (startRow=50) va ma tran B [100 x 100]... OK
-[laptop-a-worker]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [25 x 100]... OK
-[laptop-a-worker]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
 [laptop-b-worker]  |    |-- Tien do: [==--------]  28% (Dong 7/25 hoan tat)
-[laptop-a-worker]  |    |-- Tien do: [----------]   4% (Dong 1/25 hoan tat)
 [laptop-b-worker]  |    |-- Tien do: [=====-----]  52% (Dong 13/25 hoan tat)
-[laptop-a-worker]  |    |-- Tien do: [==--------]  28% (Dong 7/25 hoan tat)
 [laptop-b-worker]  |    |-- Tien do: [=======---]  76% (Dong 19/25 hoan tat)
-[laptop-a-worker]  |    |-- Tien do: [=====-----]  52% (Dong 13/25 hoan tat)
 [laptop-b-worker]  |    |-- Tien do: [==========] 100% (Dong 25/25 hoan tat)
-[laptop-a-worker]  |    |-- Tien do: [=======---]  76% (Dong 19/25 hoan tat)
 [laptop-b-worker]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 25 dong!... OK
-[laptop-a-worker]  |    |-- Tien do: [==========] 100% (Dong 25/25 hoan tat)
-[laptop-a-worker]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 25 dong!... OK
-[laptop-a-worker]  |-- [Buoc 5/5] Dong goi lat cat C_slice [25 x 100] vao TaskResult... OK
 [laptop-b-worker]  |-- [Buoc 5/5] Dong goi lat cat C_slice [25 x 100] vao TaskResult... OK
-[Result] async-mul-08dfd970-05ee-4958-9105-9849fb3f4990-task-04 <- laptop-b-worker (3/4)
-[Result] async-mul-08dfd970-05ee-4958-9105-9849fb3f4990-task-03 <- laptop-a-worker (4/4)
+[Result] async-mul-82077245-79b3-4263-be78-a681e5081bb4-task-03 <- laptop-a-worker (3/4)
+[Result] async-mul-82077245-79b3-4263-be78-a681e5081bb4-task-04 <- laptop-b-worker (4/4)
 [MasterHttpServer] Da dung HTTP Server an toan.
 [Master Server] Da dung hoat dong an toan.
 ]]></system-out>
+    <system-err><![CDATA[[Master] Could not record solve history async-mul-5bf2b044-a356-4428-9875-23396e800f68: Master state store is closed
+]]></system-err>
   </testcase>
-  <testcase name="descriptorJobsComputeRealRectangularProductsAndScalarResults" classname="com.pbl4.AsyncMatrixJobTest" time="0.67">
-    <system-out><![CDATA[[Master] Listening 0.0.0.0:61386
-[MasterHttpServer] REST API Server san sang tai: http://localhost:61387/api/
-[Registry] REGISTER [laptop-b-worker @ 127.0.0.1:61389 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
-[Registry] REGISTER [laptop-a-worker @ 127.0.0.1:61388 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
-[Master] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:61389
-[Master] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:61388
-[Worker] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:61389 -> Master 127.0.0.1:61386
-[Worker] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:61388 -> Master 127.0.0.1:61386
+  <testcase name="descriptorJobsComputeRealRectangularProductsAndScalarResults" classname="com.pbl4.AsyncMatrixJobTest" time="0.434">
+    <system-out><![CDATA[[Master] Listening 0.0.0.0:59707
+[MasterHttpServer] REST API Server san sang tai: http://localhost:59708/api/
+[Registry] REGISTER [laptop-a-worker @ 127.0.0.1:59709 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
+[Master] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:59709
+[Worker] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:59709 -> Master 127.0.0.1:59707
+[Registry] REGISTER [laptop-b-worker @ 127.0.0.1:59710 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
+[Master] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:59710
+[Worker] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:59710 -> Master 127.0.0.1:59707
+[Master] Partition plan async-mul-e3b3a355-756a-49b7-b0c3-bcb4d49291d5: 4 tasks (ADAPTIVE_BOUNDED_MULTIPLY | effCap=2, machines=1, onlineWorkers=2, zeroCopy=false)
 [laptop-a-worker]  |-- [Buoc 1/5] Nhan lat cat A [2 x 3] (startRow=0) va ma tran B [3 x 2]... OK
 [laptop-a-worker]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [2 x 2]... OK
 [laptop-a-worker]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
@@ -225,114 +232,106 @@
 [laptop-a-worker]  |    |-- Tien do: [==========] 100% (Dong 2/2 hoan tat)
 [laptop-a-worker]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 2 dong!... OK
 [laptop-a-worker]  |-- [Buoc 5/5] Dong goi lat cat C_slice [2 x 2] vao TaskResult... OK
+[Result] async-mul-e3b3a355-756a-49b7-b0c3-bcb4d49291d5-task-01 <- laptop-a-worker (1/4)
 [laptop-b-worker]  |-- [Buoc 1/5] Nhan lat cat A [1 x 3] (startRow=2) va ma tran B [3 x 2]... OK
 [laptop-b-worker]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [1 x 2]... OK
 [laptop-b-worker]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
 [laptop-b-worker]  |    |-- Tien do: [==========] 100% (Dong 1/1 hoan tat)
 [laptop-b-worker]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 1 dong!... OK
 [laptop-b-worker]  |-- [Buoc 5/5] Dong goi lat cat C_slice [1 x 2] vao TaskResult... OK
-[Result] async-mul-0f149bdd-4101-4a73-a8f6-604dc48f1dd1-task-01 <- laptop-a-worker (1/4)
-[Result] async-mul-0f149bdd-4101-4a73-a8f6-604dc48f1dd1-task-02 <- laptop-b-worker (2/4)
 [laptop-a-worker]  |-- [Buoc 1/5] Nhan lat cat A [1 x 3] (startRow=3) va ma tran B [3 x 2]... OK
 [laptop-a-worker]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [1 x 2]... OK
 [laptop-a-worker]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
 [laptop-a-worker]  |    |-- Tien do: [==========] 100% (Dong 1/1 hoan tat)
 [laptop-a-worker]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 1 dong!... OK
 [laptop-a-worker]  |-- [Buoc 5/5] Dong goi lat cat C_slice [1 x 2] vao TaskResult... OK
+[Result] async-mul-e3b3a355-756a-49b7-b0c3-bcb4d49291d5-task-02 <- laptop-b-worker (2/4)
 [laptop-b-worker]  |-- [Buoc 1/5] Nhan lat cat A [1 x 3] (startRow=4) va ma tran B [3 x 2]... OK
 [laptop-b-worker]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [1 x 2]... OK
 [laptop-b-worker]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
 [laptop-b-worker]  |    |-- Tien do: [==========] 100% (Dong 1/1 hoan tat)
 [laptop-b-worker]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 1 dong!... OK
 [laptop-b-worker]  |-- [Buoc 5/5] Dong goi lat cat C_slice [1 x 2] vao TaskResult... OK
-[Result] async-mul-0f149bdd-4101-4a73-a8f6-604dc48f1dd1-task-03 <- laptop-a-worker (3/4)
-[Result] async-mul-0f149bdd-4101-4a73-a8f6-604dc48f1dd1-task-04 <- laptop-b-worker (4/4)
+[Result] async-mul-e3b3a355-756a-49b7-b0c3-bcb4d49291d5-task-03 <- laptop-a-worker (3/4)
+[Result] async-mul-e3b3a355-756a-49b7-b0c3-bcb4d49291d5-task-04 <- laptop-b-worker (4/4)
+[Master] Partition plan async-det-a8bef985-395d-4c51-bee9-db45d43e3e0f: 3 tasks (ADAPTIVE_BOUNDED_DETERMINANT | effCap=2, machines=1, onlineWorkers=2, zeroCopy=false)
 [laptop-a-worker]  |-- [Buoc 1/4] Giai ma ma tran vuong [3 x 3] va 1 cot cofactor... OK
 [laptop-a-worker]  |-- [Buoc 2/4] Bat dau tinh cac so hang cofactor duoc giao:
 [laptop-b-worker]  |-- [Buoc 1/4] Giai ma ma tran vuong [3 x 3] va 1 cot cofactor... OK
 [laptop-b-worker]  |-- [Buoc 2/4] Bat dau tinh cac so hang cofactor duoc giao:
-[laptop-b-worker]  |    |-- Tien do: [==========] 100% (Cot 1, so hang -0.0000)
-[laptop-b-worker]  |-- [Buoc 3/4] Hoan thanh tong rieng dinh thuc: 0.000000... OK
-[laptop-b-worker]  |-- [Buoc 4/4] Dong goi tong rieng dinh thuc vao TaskResult... OK
 [laptop-a-worker]  |    |-- Tien do: [==========] 100% (Cot 0, so hang 0.0000)
 [laptop-a-worker]  |-- [Buoc 3/4] Hoan thanh tong rieng dinh thuc: 0.000000... OK
 [laptop-a-worker]  |-- [Buoc 4/4] Dong goi tong rieng dinh thuc vao TaskResult... OK
-[Result] async-det-bfda9db9-68cb-4f33-9257-d1d00d48ac18-task-01 <- laptop-a-worker (1/3)
-[Result] async-det-bfda9db9-68cb-4f33-9257-d1d00d48ac18-task-02 <- laptop-b-worker (2/3)
-[laptop-a-worker]  |-- [Buoc 1/4] Giai ma ma tran vuong [3 x 3] va 1 cot cofactor... OK
-[laptop-a-worker]  |-- [Buoc 2/4] Bat dau tinh cac so hang cofactor duoc giao:
-[laptop-a-worker]  |    |-- Tien do: [==========] 100% (Cot 2, so hang 0.0000)
-[laptop-a-worker]  |-- [Buoc 3/4] Hoan thanh tong rieng dinh thuc: 0.000000... OK
-[laptop-a-worker]  |-- [Buoc 4/4] Dong goi tong rieng dinh thuc vao TaskResult... OK
-[Result] async-det-bfda9db9-68cb-4f33-9257-d1d00d48ac18-task-03 <- laptop-a-worker (3/3)
-[laptop-b-worker]  |-- [Buoc 1/4] Giai ma lat cat A (startRow=0, so dong=1, so cot=3)... OK
-[laptop-b-worker]  |-- [Buoc 2/4] Rut gon lat cat dong thanh basis cuc bo...
-[laptop-a-worker]  |-- [Buoc 1/4] Giai ma lat cat A (startRow=1, so dong=1, so cot=3)... OK
+[laptop-b-worker]  |    |-- Tien do: [==========] 100% (Cot 1, so hang -0.0000)
+[laptop-b-worker]  |-- [Buoc 3/4] Hoan thanh tong rieng dinh thuc: 0.000000... OK
+[laptop-b-worker]  |-- [Buoc 4/4] Dong goi tong rieng dinh thuc vao TaskResult... OK
+[Result] async-det-a8bef985-395d-4c51-bee9-db45d43e3e0f-task-02 <- laptop-b-worker (1/3)
+[Result] async-det-a8bef985-395d-4c51-bee9-db45d43e3e0f-task-01 <- laptop-a-worker (2/3)
+[laptop-b-worker]  |-- [Buoc 1/4] Giai ma ma tran vuong [3 x 3] va 1 cot cofactor... OK
+[laptop-b-worker]  |-- [Buoc 2/4] Bat dau tinh cac so hang cofactor duoc giao:
+[laptop-b-worker]  |    |-- Tien do: [==========] 100% (Cot 2, so hang 0.0000)
+[laptop-b-worker]  |-- [Buoc 3/4] Hoan thanh tong rieng dinh thuc: 0.000000... OK
+[laptop-b-worker]  |-- [Buoc 4/4] Dong goi tong rieng dinh thuc vao TaskResult... OK
+[Result] async-det-a8bef985-395d-4c51-bee9-db45d43e3e0f-task-03 <- laptop-b-worker (3/3)
+[Master] Partition plan async-rank-7b945815-918c-4157-a45d-da5932f19437: 3 tasks (ADAPTIVE_BOUNDED_RANK | effCap=2, machines=1, onlineWorkers=2, zeroCopy=false)
+[laptop-a-worker]  |-- [Buoc 1/4] Giai ma lat cat A (startRow=0, so dong=1, so cot=3)... OK
 [laptop-a-worker]  |-- [Buoc 2/4] Rut gon lat cat dong thanh basis cuc bo...
-[laptop-b-worker]  |    |-- Tien do: [==========] 100% (Basis cuc bo co 1 dong doc lap)
-[laptop-b-worker]  |-- [Buoc 3/4] Hoan tat rut gon hang cuc bo... OK
-[laptop-b-worker]  |-- [Buoc 4/4] Dong goi basis cuc bo vao TaskResult... OK
 [laptop-a-worker]  |    |-- Tien do: [==========] 100% (Basis cuc bo co 1 dong doc lap)
 [laptop-a-worker]  |-- [Buoc 3/4] Hoan tat rut gon hang cuc bo... OK
 [laptop-a-worker]  |-- [Buoc 4/4] Dong goi basis cuc bo vao TaskResult... OK
-[Result] async-rank-735adc22-0fb8-484c-a5c2-5b71aa20842b-task-01 <- laptop-b-worker (1/3)
-[Result] async-rank-735adc22-0fb8-484c-a5c2-5b71aa20842b-task-02 <- laptop-a-worker (2/3)
-[laptop-b-worker]  |-- [Buoc 1/4] Giai ma lat cat A (startRow=2, so dong=1, so cot=3)... OK
+[laptop-b-worker]  |-- [Buoc 1/4] Giai ma lat cat A (startRow=1, so dong=1, so cot=3)... OK
 [laptop-b-worker]  |-- [Buoc 2/4] Rut gon lat cat dong thanh basis cuc bo...
 [laptop-b-worker]  |    |-- Tien do: [==========] 100% (Basis cuc bo co 1 dong doc lap)
 [laptop-b-worker]  |-- [Buoc 3/4] Hoan tat rut gon hang cuc bo... OK
 [laptop-b-worker]  |-- [Buoc 4/4] Dong goi basis cuc bo vao TaskResult... OK
-[Result] async-rank-735adc22-0fb8-484c-a5c2-5b71aa20842b-task-03 <- laptop-b-worker (3/3)
+[Result] async-rank-7b945815-918c-4157-a45d-da5932f19437-task-01 <- laptop-a-worker (1/3)
+[Result] async-rank-7b945815-918c-4157-a45d-da5932f19437-task-02 <- laptop-b-worker (2/3)
+[laptop-a-worker]  |-- [Buoc 1/4] Giai ma lat cat A (startRow=2, so dong=1, so cot=3)... OK
+[laptop-a-worker]  |-- [Buoc 2/4] Rut gon lat cat dong thanh basis cuc bo...
+[laptop-a-worker]  |    |-- Tien do: [==========] 100% (Basis cuc bo co 1 dong doc lap)
+[laptop-a-worker]  |-- [Buoc 3/4] Hoan tat rut gon hang cuc bo... OK
+[laptop-a-worker]  |-- [Buoc 4/4] Dong goi basis cuc bo vao TaskResult... OK
+[Result] async-rank-7b945815-918c-4157-a45d-da5932f19437-task-03 <- laptop-a-worker (3/3)
 [MasterHttpServer] Da dung HTTP Server an toan.
 [Master Server] Da dung hoat dong an toan.
 ]]></system-out>
   </testcase>
-  <testcase name="remainingWorkerCanFinishHundredByHundredAfterOtherGoesOffline" classname="com.pbl4.AsyncMatrixJobTest" time="0.278">
-    <system-out><![CDATA[[Master] Listening 0.0.0.0:62144
-[MasterHttpServer] REST API Server san sang tai: http://localhost:62145/api/
-[Registry] REGISTER [laptop-a-worker @ 127.0.0.1:62146 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
-[Registry] REGISTER [laptop-b-worker @ 127.0.0.1:62147 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
-[Master] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:62146
-[Master] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:62147
-[Worker] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:62146 -> Master 127.0.0.1:62144
-[Worker] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:62147 -> Master 127.0.0.1:62144
+  <testcase name="remainingWorkerCanFinishHundredByHundredAfterOtherGoesOffline" classname="com.pbl4.AsyncMatrixJobTest" time="0.348">
+    <system-out><![CDATA[[Master] Listening 0.0.0.0:59736
+[MasterHttpServer] REST API Server san sang tai: http://localhost:59737/api/
+[Registry] REGISTER [laptop-a-worker @ 127.0.0.1:59738 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
+[Master] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:59738
+[Worker] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:59738 -> Master 127.0.0.1:59736
+[Registry] REGISTER [laptop-b-worker @ 127.0.0.1:59739 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
+[Master] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:59739
+[Worker] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:59739 -> Master 127.0.0.1:59736
+[Master] Partition plan async-mul-87f3a668-5573-4a33-a7c2-2dba53b86638: 2 tasks (ADAPTIVE_BOUNDED_MULTIPLY | effCap=1, machines=1, onlineWorkers=1, zeroCopy=false)
 [laptop-a-worker]  |-- [Buoc 1/5] Nhan lat cat A [50 x 100] (startRow=0) va ma tran B [100 x 100]... OK
 [laptop-a-worker]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [50 x 100]... OK
 [laptop-a-worker]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
-[laptop-a-worker]  |    |-- Tien do: [----------]   2% (Dong 1/50 hoan tat)
-[laptop-a-worker]  |    |-- Tien do: [==--------]  26% (Dong 13/50 hoan tat)
-[laptop-a-worker]  |    |-- Tien do: [=====-----]  50% (Dong 25/50 hoan tat)
-[laptop-a-worker]  |    |-- Tien do: [=======---]  74% (Dong 37/50 hoan tat)
-[laptop-a-worker]  |    |-- Tien do: [=========-]  98% (Dong 49/50 hoan tat)
-[laptop-a-worker]  |    |-- Tien do: [==========] 100% (Dong 50/50 hoan tat)
 [laptop-a-worker]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 50 dong!... OK
 [laptop-a-worker]  |-- [Buoc 5/5] Dong goi lat cat C_slice [50 x 100] vao TaskResult... OK
-[Result] async-mul-56536b4d-c3c5-40dd-b317-1bbfd59ff2d9-task-01 <- laptop-a-worker (1/2)
+[Result] async-mul-87f3a668-5573-4a33-a7c2-2dba53b86638-task-01 <- laptop-a-worker (1/2)
 [laptop-a-worker]  |-- [Buoc 1/5] Nhan lat cat A [50 x 100] (startRow=50) va ma tran B [100 x 100]... OK
 [laptop-a-worker]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [50 x 100]... OK
 [laptop-a-worker]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
-[laptop-a-worker]  |    |-- Tien do: [----------]   2% (Dong 1/50 hoan tat)
-[laptop-a-worker]  |    |-- Tien do: [==--------]  26% (Dong 13/50 hoan tat)
-[laptop-a-worker]  |    |-- Tien do: [=====-----]  50% (Dong 25/50 hoan tat)
-[laptop-a-worker]  |    |-- Tien do: [=======---]  74% (Dong 37/50 hoan tat)
-[laptop-a-worker]  |    |-- Tien do: [=========-]  98% (Dong 49/50 hoan tat)
-[laptop-a-worker]  |    |-- Tien do: [==========] 100% (Dong 50/50 hoan tat)
 [laptop-a-worker]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 50 dong!... OK
 [laptop-a-worker]  |-- [Buoc 5/5] Dong goi lat cat C_slice [50 x 100] vao TaskResult... OK
-[Result] async-mul-56536b4d-c3c5-40dd-b317-1bbfd59ff2d9-task-02 <- laptop-a-worker (2/2)
+[Result] async-mul-87f3a668-5573-4a33-a7c2-2dba53b86638-task-02 <- laptop-a-worker (2/2)
 [MasterHttpServer] Da dung HTTP Server an toan.
 [Master Server] Da dung hoat dong an toan.
 ]]></system-out>
   </testcase>
-  <testcase name="webMultiplicationUsesBothWorkersAndClampsFiftyTasksToThreeRows" classname="com.pbl4.AsyncMatrixJobTest" time="0.246">
-    <system-out><![CDATA[[Master] Listening 0.0.0.0:62157
-[MasterHttpServer] REST API Server san sang tai: http://localhost:62158/api/
-[Registry] REGISTER [laptop-b-worker @ 127.0.0.1:62160 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
-[Registry] REGISTER [laptop-a-worker @ 127.0.0.1:62159 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
-[Master] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:62160
-[Master] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:62159
-[Worker] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:62160 -> Master 127.0.0.1:62157
-[Worker] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:62159 -> Master 127.0.0.1:62157
+  <testcase name="webMultiplicationUsesBothWorkersAndClampsFiftyTasksToThreeRows" classname="com.pbl4.AsyncMatrixJobTest" time="0.2">
+    <system-out><![CDATA[[Master] Listening 0.0.0.0:59749
+[MasterHttpServer] REST API Server san sang tai: http://localhost:59750/api/
+[Registry] REGISTER [laptop-a-worker @ 127.0.0.1:59751 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
+[Master] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:59751
+[Worker] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:59751 -> Master 127.0.0.1:59749
+[Registry] REGISTER [laptop-b-worker @ 127.0.0.1:59752 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
+[Master] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:59752
+[Worker] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:59752 -> Master 127.0.0.1:59749
+[Master] Partition plan async-mul-34b45373-84e6-47c8-8fde-82b3d3548c9d: 3 tasks (USER_EXPLICIT | effCap=2, machines=1, onlineWorkers=2, zeroCopy=false)
 [laptop-a-worker]  |-- [Buoc 1/5] Nhan lat cat A [1 x 3] (startRow=0) va ma tran B [3 x 3]... OK
 [laptop-a-worker]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [1 x 3]... OK
 [laptop-a-worker]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
@@ -345,28 +344,29 @@
 [laptop-b-worker]  |    |-- Tien do: [==========] 100% (Dong 1/1 hoan tat)
 [laptop-b-worker]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 1 dong!... OK
 [laptop-b-worker]  |-- [Buoc 5/5] Dong goi lat cat C_slice [1 x 3] vao TaskResult... OK
-[Result] async-mul-54098419-a5e5-4f36-a5f1-6718bb7a4720-task-02 <- laptop-b-worker (1/3)
-[Result] async-mul-54098419-a5e5-4f36-a5f1-6718bb7a4720-task-01 <- laptop-a-worker (2/3)
+[Result] async-mul-34b45373-84e6-47c8-8fde-82b3d3548c9d-task-01 <- laptop-a-worker (1/3)
+[Result] async-mul-34b45373-84e6-47c8-8fde-82b3d3548c9d-task-02 <- laptop-b-worker (2/3)
 [laptop-a-worker]  |-- [Buoc 1/5] Nhan lat cat A [1 x 3] (startRow=2) va ma tran B [3 x 3]... OK
 [laptop-a-worker]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [1 x 3]... OK
 [laptop-a-worker]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
 [laptop-a-worker]  |    |-- Tien do: [==========] 100% (Dong 1/1 hoan tat)
 [laptop-a-worker]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 1 dong!... OK
 [laptop-a-worker]  |-- [Buoc 5/5] Dong goi lat cat C_slice [1 x 3] vao TaskResult... OK
-[Result] async-mul-54098419-a5e5-4f36-a5f1-6718bb7a4720-task-03 <- laptop-a-worker (3/3)
+[Result] async-mul-34b45373-84e6-47c8-8fde-82b3d3548c9d-task-03 <- laptop-a-worker (3/3)
 [MasterHttpServer] Da dung HTTP Server an toan.
 [Master Server] Da dung hoat dong an toan.
 ]]></system-out>
   </testcase>
-  <testcase name="preservesWorkerComputationErrorInsteadOfGenericTimeout" classname="com.pbl4.AsyncMatrixJobTest" time="0.133">
-    <system-out><![CDATA[[Master] Listening 0.0.0.0:62172
-[MasterHttpServer] REST API Server san sang tai: http://localhost:62173/api/
-[Registry] REGISTER [laptop-a-worker @ 127.0.0.1:62174 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
-[Master] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:62174
-[Registry] REGISTER [laptop-b-worker @ 127.0.0.1:62175 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
-[Master] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:62175
-[Worker] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:62174 -> Master 127.0.0.1:62172
-[Worker] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:62175 -> Master 127.0.0.1:62172
+  <testcase name="preservesWorkerComputationErrorInsteadOfGenericTimeout" classname="com.pbl4.AsyncMatrixJobTest" time="0.206">
+    <system-out><![CDATA[[Master] Listening 0.0.0.0:59766
+[MasterHttpServer] REST API Server san sang tai: http://localhost:59767/api/
+[Registry] REGISTER [laptop-a-worker @ 127.0.0.1:59768 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
+[Master] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:59768
+[Worker] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:59768 -> Master 127.0.0.1:59766
+[Registry] REGISTER [laptop-b-worker @ 127.0.0.1:59769 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
+[Master] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:59769
+[Worker] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:59769 -> Master 127.0.0.1:59766
+[Master] Partition plan async-inv-47596f13-98c4-413b-bd13-91c1ced71539: 2 tasks (ADAPTIVE_BOUNDED_INVERSE | effCap=2, machines=1, onlineWorkers=2, zeroCopy=false)
 [laptop-a-worker]  |-- [Buoc 1/4] Giai ma ma tran goc [2 x 2] va dai dong can nghich dao [0..1)... OK
 [laptop-a-worker]  |-- [Buoc 2/4] Chay thuat toan Gauss-Jordan tren ma tran mo rong [A^T | I_slice]...
 [laptop-b-worker]  |-- [Buoc 1/4] Giai ma ma tran goc [2 x 2] va dai dong can nghich dao [1..2)... OK
@@ -374,68 +374,71 @@
 [MasterHttpServer] Da dung HTTP Server an toan.
 [Master Server] Da dung hoat dong an toan.
 ]]></system-out>
-    <system-err><![CDATA[[Task failed] laptop-a-worker / async-inv-7931738c-9dc9-4dcd-9a31-553d418e38bc-task-01: Ma trận suy biến (định thức bằng 0), không thể nghịch đảo!
-[Task failed] laptop-b-worker / async-inv-7931738c-9dc9-4dcd-9a31-553d418e38bc-task-02: Ma trận suy biến (định thức bằng 0), không thể nghịch đảo!
-[Job] async-inv-7931738c-9dc9-4dcd-9a31-553d418e38bc: Ma trận suy biến (định thức bằng 0), không thể nghịch đảo!
-[Job] FAILED async-inv-7931738c-9dc9-4dcd-9a31-553d418e38bc
+    <system-err><![CDATA[[Task failed] laptop-a-worker / async-inv-47596f13-98c4-413b-bd13-91c1ced71539-task-01: Ma trận suy biến (định thức bằng 0), không thể nghịch đảo!
+[Task failed] laptop-b-worker / async-inv-47596f13-98c4-413b-bd13-91c1ced71539-task-02: Ma trận suy biến (định thức bằng 0), không thể nghịch đảo!
+[Job] async-inv-47596f13-98c4-413b-bd13-91c1ced71539: Ma trận suy biến (định thức bằng 0), không thể nghịch đảo!
+[Job] FAILED async-inv-47596f13-98c4-413b-bd13-91c1ced71539
 ]]></system-err>
   </testcase>
-  <testcase name="rejectsBadDimensionsAndOversizedMatricesBeforeQueuing" classname="com.pbl4.AsyncMatrixJobTest" time="0.071">
-    <system-out><![CDATA[[Master] Listening 0.0.0.0:62186
-[MasterHttpServer] REST API Server san sang tai: http://localhost:62187/api/
-[Registry] REGISTER [laptop-a-worker @ 127.0.0.1:62188 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
-[Registry] REGISTER [laptop-b-worker @ 127.0.0.1:62189 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
-[Master] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:62188
-[Master] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:62189
-[Worker] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:62188 -> Master 127.0.0.1:62186
-[Worker] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:62189 -> Master 127.0.0.1:62186
+  <testcase name="rejectsBadDimensionsAndOversizedMatricesBeforeQueuing" classname="com.pbl4.AsyncMatrixJobTest" time="0.104">
+    <system-out><![CDATA[[Master] Listening 0.0.0.0:58840
+[MasterHttpServer] REST API Server san sang tai: http://localhost:58841/api/
+[Registry] REGISTER [laptop-a-worker @ 127.0.0.1:58842 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
+[Master] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:58842
+[Worker] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:58842 -> Master 127.0.0.1:58840
+[Registry] REGISTER [laptop-b-worker @ 127.0.0.1:58843 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
+[Master] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:58843
+[Worker] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:58843 -> Master 127.0.0.1:58840
 [MasterHttpServer] Da dung HTTP Server an toan.
 [Master Server] Da dung hoat dong an toan.
 ]]></system-out>
   </testcase>
-  <testcase name="connectedButPausedWorkersExplainWhyNoComputationStarts" classname="com.pbl4.AsyncMatrixJobTest" time="0.755">
-    <system-out><![CDATA[[Master] Listening 0.0.0.0:62195
-[MasterHttpServer] REST API Server san sang tai: http://localhost:62196/api/
-[Registry] REGISTER [laptop-a-worker @ 127.0.0.1:62197 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
-[Registry] REGISTER [laptop-b-worker @ 127.0.0.1:62198 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
-[Master] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:62197
-[Master] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:62198
-[Worker] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:62197 -> Master 127.0.0.1:62195
-[Worker] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:62198 -> Master 127.0.0.1:62195
+  <testcase name="connectedButPausedWorkersExplainWhyNoComputationStarts" classname="com.pbl4.AsyncMatrixJobTest" time="0.839">
+    <system-out><![CDATA[[Master] Listening 0.0.0.0:58849
+[MasterHttpServer] REST API Server san sang tai: http://localhost:58850/api/
+[Registry] REGISTER [laptop-a-worker @ 127.0.0.1:58851 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
+[Master] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:58851
+[Worker] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:58851 -> Master 127.0.0.1:58849
+[Registry] REGISTER [laptop-b-worker @ 127.0.0.1:58852 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
+[Master] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:58852
+[Worker] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:58852 -> Master 127.0.0.1:58849
+[Master] Partition plan async-mul-b2dd6663-2b56-4cb2-a143-13ac276b75f9: 2 tasks (ADAPTIVE_BOUNDED_MULTIPLY | effCap=1, machines=1, onlineWorkers=2, zeroCopy=false)
 [MasterHttpServer] Da dung HTTP Server an toan.
 [Master Server] Da dung hoat dong an toan.
 ]]></system-out>
-    <system-err><![CDATA[[Job] async-mul-5b032b5f-1272-41b6-9d89-5e41bf3642cc: Hết thời gian chờ Worker hoàn thành tác vụ. laptop-a-worker (127.0.0.1:62197): PAUSED; laptop-b-worker (127.0.0.1:62198): PAUSED
-[Job] FAILED async-mul-5b032b5f-1272-41b6-9d89-5e41bf3642cc
+    <system-err><![CDATA[[Job] async-mul-b2dd6663-2b56-4cb2-a143-13ac276b75f9: Hết thời gian chờ Worker hoàn thành tác vụ. laptop-a-worker (127.0.0.1:58851): PAUSED; laptop-b-worker (127.0.0.1:58852): PAUSED
+[Job] FAILED async-mul-b2dd6663-2b56-4cb2-a143-13ac276b75f9
 ]]></system-err>
   </testcase>
-  <testcase name="absentWorkersCauseTimeoutWithoutSpawningLocalWorkers" classname="com.pbl4.AsyncMatrixJobTest" time="0.308">
-    <system-out><![CDATA[[Master] Listening 0.0.0.0:55784
-[MasterHttpServer] REST API Server san sang tai: http://localhost:55785/api/
-[Registry] REGISTER [laptop-a-worker @ 127.0.0.1:55786 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
-[Master] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:55786
-[Worker] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:55786[Registry] REGISTER [laptop-b-worker @ 127.0.0.1:55787 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
- -> Master 127.0.0.1:55784
-[Master] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:55787
-[Worker] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:55787 -> Master 127.0.0.1:55784
-[Master] Listening 0.0.0.0:55792
+  <testcase name="absentWorkersCauseTimeoutWithoutSpawningLocalWorkers" classname="com.pbl4.AsyncMatrixJobTest" time="0.391">
+    <system-out><![CDATA[[Master] Listening 0.0.0.0:58863
+[MasterHttpServer] REST API Server san sang tai: http://localhost:58864/api/
+[Registry] REGISTER [laptop-a-worker @ 127.0.0.1:58865 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
+[Master] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:58865
+[Registry] REGISTER [laptop-b-worker @ 127.0.0.1:58866 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
+[Master] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:58866
+[Worker] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:58865 -> Master 127.0.0.1:58863
+[Worker] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:58866 -> Master 127.0.0.1:58863
+[Master] Listening 0.0.0.0:58871
+[Master] Partition plan async-mul-5b3f17e7-561c-46d0-af37-55b6110dee7d: 3 tasks (USER_EXPLICIT | effCap=1, machines=1, onlineWorkers=0, zeroCopy=false)
 [Master Server] Da dung hoat dong an toan.
 [MasterHttpServer] Da dung HTTP Server an toan.
 [Master Server] Da dung hoat dong an toan.
 ]]></system-out>
-    <system-err><![CDATA[[Job] async-mul-ff4c3512-6873-4658-80f4-f405473594d5: Hết thời gian chờ Worker hoàn thành tác vụ. Chưa có Worker đăng ký với Master.
-[Job] FAILED async-mul-ff4c3512-6873-4658-80f4-f405473594d5
+    <system-err><![CDATA[[Job] async-mul-5b3f17e7-561c-46d0-af37-55b6110dee7d: Hết thời gian chờ Worker hoàn thành tác vụ. Chưa có Worker đăng ký với Master.
+[Job] FAILED async-mul-5b3f17e7-561c-46d0-af37-55b6110dee7d
 ]]></system-err>
   </testcase>
-  <testcase name="otherWebOperationsUseTheSameExactMathAsTheConsole" classname="com.pbl4.AsyncMatrixJobTest" time="1.293">
-    <system-out><![CDATA[[Master] Listening 0.0.0.0:49829
-[MasterHttpServer] REST API Server san sang tai: http://localhost:49830/api/
-[Registry] REGISTER [laptop-a-worker @ 127.0.0.1:49831 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
-[Master] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:49831
-[Registry] REGISTER [laptop-b-worker @ 127.0.0.1:49832 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
-[Worker] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:49831 -> Master 127.0.0.1:49829
-[Master] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:49832
-[Worker] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:49832 -> Master 127.0.0.1:49829
+  <testcase name="otherWebOperationsUseTheSameExactMathAsTheConsole" classname="com.pbl4.AsyncMatrixJobTest" time="0.59">
+    <system-out><![CDATA[[Master] Listening 0.0.0.0:58872
+[MasterHttpServer] REST API Server san sang tai: http://localhost:58873/api/
+[Registry] REGISTER [laptop-a-worker @ 127.0.0.1:58874 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
+[Master] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:58874
+[Worker] REGISTERED laptop-a-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:58874 -> Master 127.0.0.1:58872
+[Registry] REGISTER [laptop-b-worker @ 127.0.0.1:58875 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
+[Master] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:58875
+[Worker] REGISTERED laptop-b-worker | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:58875 -> Master 127.0.0.1:58872
+[Master] Partition plan async-add-867bbeee-84cb-4d81-87d0-189fada478bd: 3 tasks (ADAPTIVE_BOUNDED_LINEAR | effCap=2, machines=1, onlineWorkers=2, zeroCopy=false)
 [laptop-a-worker]  |-- [Buoc 1/4] Giai ma du lieu lat cat (startRow=0, so dong=1)... OK
 [laptop-a-worker]  |-- [Buoc 2/4] Bat dau cong tung phan tu ma tran theo dong:
 [laptop-a-worker]  |    |-- Tien do: [==========] 100% (Dong 1/1 hoan tat)
@@ -446,14 +449,15 @@
 [laptop-b-worker]  |    |-- Tien do: [==========] 100% (Dong 1/1 hoan tat)
 [laptop-b-worker]  |-- [Buoc 3/4] Tinh toan xong toan bo 1 dong cua lat cat... OK
 [laptop-b-worker]  |-- [Buoc 4/4] Dong goi lat cat ket qua vao TaskResult... OK
-[Result] async-add-5d9c307e-dc95-4f42-a8fc-d24f88bda3e3-task-01 <- laptop-a-worker (1/3)
-[Result] async-add-5d9c307e-dc95-4f42-a8fc-d24f88bda3e3-task-02 <- laptop-b-worker (2/3)
+[Result] async-add-867bbeee-84cb-4d81-87d0-189fada478bd-task-01 <- laptop-a-worker (1/3)
+[Result] async-add-867bbeee-84cb-4d81-87d0-189fada478bd-task-02 <- laptop-b-worker (2/3)
 [laptop-a-worker]  |-- [Buoc 1/4] Giai ma du lieu lat cat (startRow=2, so dong=1)... OK
 [laptop-a-worker]  |-- [Buoc 2/4] Bat dau cong tung phan tu ma tran theo dong:
 [laptop-a-worker]  |    |-- Tien do: [==========] 100% (Dong 1/1 hoan tat)
 [laptop-a-worker]  |-- [Buoc 3/4] Tinh toan xong toan bo 1 dong cua lat cat... OK
 [laptop-a-worker]  |-- [Buoc 4/4] Dong goi lat cat ket qua vao TaskResult... OK
-[Result] async-add-5d9c307e-dc95-4f42-a8fc-d24f88bda3e3-task-03 <- laptop-a-worker (3/3)
+[Result] async-add-867bbeee-84cb-4d81-87d0-189fada478bd-task-03 <- laptop-a-worker (3/3)
+[Master] Partition plan async-sub-582b9aa8-bb9e-4e51-af3b-83b4f701a657: 3 tasks (ADAPTIVE_BOUNDED_LINEAR | effCap=2, machines=1, onlineWorkers=2, zeroCopy=false)
 [laptop-b-worker]  |-- [Buoc 1/4] Giai ma du lieu lat cat (startRow=0, so dong=1)... OK
 [laptop-b-worker]  |-- [Buoc 2/4] Bat dau tru tung phan tu ma tran theo dong:
 [laptop-b-worker]  |    |-- Tien do: [==========] 100% (Dong 1/1 hoan tat)
@@ -464,14 +468,15 @@
 [laptop-a-worker]  |    |-- Tien do: [==========] 100% (Dong 1/1 hoan tat)
 [laptop-a-worker]  |-- [Buoc 3/4] Tinh toan xong toan bo 1 dong cua lat cat... OK
 [laptop-a-worker]  |-- [Buoc 4/4] Dong goi lat cat ket qua vao TaskResult... OK
-[Result] async-sub-47fffb4e-0226-4404-88e6-b48acaf8c8d3-task-01 <- laptop-b-worker (1/3)
-[Result] async-sub-47fffb4e-0226-4404-88e6-b48acaf8c8d3-task-02 <- laptop-a-worker (2/3)
+[Result] async-sub-582b9aa8-bb9e-4e51-af3b-83b4f701a657-task-01 <- laptop-b-worker (1/3)
+[Result] async-sub-582b9aa8-bb9e-4e51-af3b-83b4f701a657-task-02 <- laptop-a-worker (2/3)
 [laptop-b-worker]  |-- [Buoc 1/4] Giai ma du lieu lat cat (startRow=2, so dong=1)... OK
 [laptop-b-worker]  |-- [Buoc 2/4] Bat dau tru tung phan tu ma tran theo dong:
 [laptop-b-worker]  |    |-- Tien do: [==========] 100% (Dong 1/1 hoan tat)
 [laptop-b-worker]  |-- [Buoc 3/4] Tinh toan xong toan bo 1 dong cua lat cat... OK
 [laptop-b-worker]  |-- [Buoc 4/4] Dong goi lat cat ket qua vao TaskResult... OK
-[Result] async-sub-47fffb4e-0226-4404-88e6-b48acaf8c8d3-task-03 <- laptop-b-worker (3/3)
+[Result] async-sub-582b9aa8-bb9e-4e51-af3b-83b4f701a657-task-03 <- laptop-b-worker (3/3)
+[Master] Partition plan async-mod-d4d8a9e2-e3de-4f32-a7ab-54f89dc10c7d: 3 tasks (ADAPTIVE_BOUNDED_LINEAR | effCap=2, machines=1, onlineWorkers=2, zeroCopy=false)
 [laptop-a-worker]  |-- [Buoc 1/4] Giai ma du lieu lat cat modulo (startRow=0, so dong=1)... OK
 [laptop-a-worker]  |-- [Buoc 2/4] Bat dau chia lay du tung phan tu ma tran theo dong:
 [laptop-a-worker]  |    |-- Tien do: [==========] 100% (Dong 1/1 hoan tat)
@@ -482,68 +487,65 @@
 [laptop-b-worker]  |    |-- Tien do: [==========] 100% (Dong 1/1 hoan tat)
 [laptop-b-worker]  |-- [Buoc 3/4] Tinh toan xong toan bo 1 dong modulo cua lat cat... OK
 [laptop-b-worker]  |-- [Buoc 4/4] Dong goi lat cat ket qua vao TaskResult... OK
-[Result] async-mod-4d35017d-5091-408e-87da-9c0a265575cc-task-01 <- laptop-a-worker (1/3)
-[Result] async-mod-4d35017d-5091-408e-87da-9c0a265575cc-task-02 <- laptop-b-worker (2/3)
-[laptop-a-worker]  |-- [Buoc 1/4] Giai ma du lieu lat cat modulo (startRow=2, so dong=1)... OK
-[laptop-a-worker]  |-- [Buoc 2/4] Bat dau chia lay du tung phan tu ma tran theo dong:
-[laptop-a-worker]  |    |-- Tien do: [==========] 100% (Dong 1/1 hoan tat)
-[laptop-a-worker]  |-- [Buoc 3/4] Tinh toan xong toan bo 1 dong modulo cua lat cat... OK
-[laptop-a-worker]  |-- [Buoc 4/4] Dong goi lat cat ket qua vao TaskResult... OK
-[Result] async-mod-4d35017d-5091-408e-87da-9c0a265575cc-task-03 <- laptop-a-worker (3/3)
-[laptop-b-worker]  |-- [Buoc 1/4] Giai ma lat cat A (startRow=0, [1 x 3]) va scalar=2.50... OK
-[laptop-b-worker]  |-- [Buoc 2/4] Bat dau nhan tung phan tu voi so vo huong: 2.50
-[laptop-a-worker]  |-- [Buoc 1/4] Giai ma lat cat A (startRow=1, [1 x 3]) va scalar=2.50... OK
+[Result] async-mod-d4d8a9e2-e3de-4f32-a7ab-54f89dc10c7d-task-02 <- laptop-b-worker (1/3)
+[Result] async-mod-d4d8a9e2-e3de-4f32-a7ab-54f89dc10c7d-task-01 <- laptop-a-worker (2/3)
+[laptop-b-worker]  |-- [Buoc 1/4] Giai ma du lieu lat cat modulo (startRow=2, so dong=1)... OK
+[laptop-b-worker]  |-- [Buoc 2/4] Bat dau chia lay du tung phan tu ma tran theo dong:
+[laptop-b-worker]  |    |-- Tien do: [==========] 100% (Dong 1/1 hoan tat)
+[laptop-b-worker]  |-- [Buoc 3/4] Tinh toan xong toan bo 1 dong modulo cua lat cat... OK
+[laptop-b-worker]  |-- [Buoc 4/4] Dong goi lat cat ket qua vao TaskResult... OK
+[Result] async-mod-d4d8a9e2-e3de-4f32-a7ab-54f89dc10c7d-task-03 <- laptop-b-worker (3/3)
+[Master] Partition plan async-scalar-cfb50356-2904-48a5-a1cb-fe0f71a662a0: 3 tasks (ADAPTIVE_BOUNDED_LINEAR | effCap=2, machines=1, onlineWorkers=2, zeroCopy=false)
+[laptop-a-worker]  |-- [Buoc 1/4] Giai ma lat cat A (startRow=0, [1 x 3]) va scalar=2.50... OK
 [laptop-a-worker]  |-- [Buoc 2/4] Bat dau nhan tung phan tu voi so vo huong: 2.50
 [laptop-a-worker]  |    |-- Tien do: [==========] 100% (Dong 1/1 hoan tat)
 [laptop-a-worker]  |-- [Buoc 3/4] Tinh toan xong toan bo 1 dong voi so vo huong... OK
 [laptop-a-worker]  |-- [Buoc 4/4] Dong goi lat cat ket qua vao TaskResult... OK
-[laptop-b-worker]  |    |-- Tien do: [==========] 100% (Dong 1/1 hoan tat)
-[laptop-b-worker]  |-- [Buoc 3/4] Tinh toan xong toan bo 1 dong voi so vo huong... OK
-[laptop-b-worker]  |-- [Buoc 4/4] Dong goi lat cat ket qua vao TaskResult... OK
-[Result] async-scalar-265feff1-04ed-4a45-80e1-91d811be38d3-task-02 <- laptop-a-worker (1/3)
-[Result] async-scalar-265feff1-04ed-4a45-80e1-91d811be38d3-task-01 <- laptop-b-worker (2/3)
-[laptop-b-worker]  |-- [Buoc 1/4] Giai ma lat cat A (startRow=2, [1 x 3]) va scalar=2.50... OK
+[laptop-b-worker]  |-- [Buoc 1/4] Giai ma lat cat A (startRow=1, [1 x 3]) va scalar=2.50... OK
 [laptop-b-worker]  |-- [Buoc 2/4] Bat dau nhan tung phan tu voi so vo huong: 2.50
 [laptop-b-worker]  |    |-- Tien do: [==========] 100% (Dong 1/1 hoan tat)
 [laptop-b-worker]  |-- [Buoc 3/4] Tinh toan xong toan bo 1 dong voi so vo huong... OK
 [laptop-b-worker]  |-- [Buoc 4/4] Dong goi lat cat ket qua vao TaskResult... OK
-[Result] async-scalar-265feff1-04ed-4a45-80e1-91d811be38d3-task-03 <- laptop-b-worker (3/3)
-[laptop-a-worker]  |-- [Buoc 1/4] Giai ma lat cat A (startRow=0, [1 x 3])... OK
+[Result] async-scalar-cfb50356-2904-48a5-a1cb-fe0f71a662a0-task-01 <- laptop-a-worker (1/3)
+[Result] async-scalar-cfb50356-2904-48a5-a1cb-fe0f71a662a0-task-02 <- laptop-b-worker (2/3)
+[laptop-a-worker]  |-- [Buoc 1/4] Giai ma lat cat A (startRow=2, [1 x 3]) va scalar=2.50... OK
+[laptop-a-worker]  |-- [Buoc 2/4] Bat dau nhan tung phan tu voi so vo huong: 2.50
+[laptop-a-worker]  |    |-- Tien do: [==========] 100% (Dong 1/1 hoan tat)
+[laptop-a-worker]  |-- [Buoc 3/4] Tinh toan xong toan bo 1 dong voi so vo huong... OK
+[laptop-a-worker]  |-- [Buoc 4/4] Dong goi lat cat ket qua vao TaskResult... OK
+[Result] async-scalar-cfb50356-2904-48a5-a1cb-fe0f71a662a0-task-03 <- laptop-a-worker (3/3)
+[Master] Partition plan async-t-9b8d38ff-f01f-4684-98fc-61b64b0f0f8d: 3 tasks (ADAPTIVE_BOUNDED_LINEAR | effCap=2, machines=1, onlineWorkers=2, zeroCopy=false)
+[laptop-b-worker]  |-- [Buoc 1/4] Giai ma lat cat A (startRow=0, [1 x 3])... OK
+[laptop-b-worker]  |-- [Buoc 2/4] Bat dau chuyen vi cac phan tu cua lat cat dong:
+[laptop-a-worker]  |-- [Buoc 1/4] Giai ma lat cat A (startRow=1, [1 x 3])... OK
 [laptop-a-worker]  |-- [Buoc 2/4] Bat dau chuyen vi cac phan tu cua lat cat dong:
-[laptop-b-worker]  |-- [Buoc 1/4] Giai ma lat cat A (startRow=1, [1 x 3])... OK
+[laptop-a-worker]  |    |-- Tien do: [==========] 100% (Chuyen vi thanh cong [3 x 1])
+[laptop-a-worker]  |-- [Buoc 3/4] Hoan tat chuyen vi lat cat... OK
+[laptop-b-worker]  |    |-- Tien do: [==========] 100% (Chuyen vi thanh cong [3 x 1])
+[laptop-b-worker]  |-- [Buoc 3/4] Hoan tat chuyen vi lat cat... OK
+[laptop-b-worker]  |-- [Buoc 4/4] Dong goi lat cat chuyen vi vao TaskResult... OK
+[laptop-a-worker]  |-- [Buoc 4/4] Dong goi lat cat chuyen vi vao TaskResult... OK
+[Result] async-t-9b8d38ff-f01f-4684-98fc-61b64b0f0f8d-task-01 <- laptop-b-worker (1/3)
+[Result] async-t-9b8d38ff-f01f-4684-98fc-61b64b0f0f8d-task-02 <- laptop-a-worker (2/3)
+[laptop-b-worker]  |-- [Buoc 1/4] Giai ma lat cat A (startRow=2, [1 x 3])... OK
 [laptop-b-worker]  |-- [Buoc 2/4] Bat dau chuyen vi cac phan tu cua lat cat dong:
 [laptop-b-worker]  |    |-- Tien do: [==========] 100% (Chuyen vi thanh cong [3 x 1])
 [laptop-b-worker]  |-- [Buoc 3/4] Hoan tat chuyen vi lat cat... OK
 [laptop-b-worker]  |-- [Buoc 4/4] Dong goi lat cat chuyen vi vao TaskResult... OK
-[laptop-a-worker]  |    |-- Tien do: [==========] 100% (Chuyen vi thanh cong [3 x 1])
-[laptop-a-worker]  |-- [Buoc 3/4] Hoan tat chuyen vi lat cat... OK
-[laptop-a-worker]  |-- [Buoc 4/4] Dong goi lat cat chuyen vi vao TaskResult... OK
-[Result] async-t-35fa9338-8895-447c-9371-d7bdbf3a5872-task-01 <- laptop-a-worker (1/3)
-[Result] async-t-35fa9338-8895-447c-9371-d7bdbf3a5872-task-02 <- laptop-b-worker (2/3)
-[laptop-a-worker]  |-- [Buoc 1/4] Giai ma lat cat A (startRow=2, [1 x 3])... OK
-[laptop-a-worker]  |-- [Buoc 2/4] Bat dau chuyen vi cac phan tu cua lat cat dong:
-[laptop-a-worker]  |    |-- Tien do: [==========] 100% (Chuyen vi thanh cong [3 x 1])
-[laptop-a-worker]  |-- [Buoc 3/4] Hoan tat chuyen vi lat cat... OK
-[laptop-a-worker]  |-- [Buoc 4/4] Dong goi lat cat chuyen vi vao TaskResult... OK
-[Result] async-t-35fa9338-8895-447c-9371-d7bdbf3a5872-task-03 <- laptop-a-worker (3/3)
-[laptop-b-worker]  |-- [Buoc 1/4] Giai ma ma tran goc [3 x 3] va dai dong can nghich dao [0..1)... OK
-[laptop-b-worker]  |-- [Buoc 2/4] Chay thuat toan Gauss-Jordan tren ma tran mo rong [A^T | I_slice]...
-[laptop-b-worker]  |    |-- Tien do: [==========] 100% (Giai xong he phuong trinh cho 1 dong)
-[laptop-b-worker]  |-- [Buoc 3/4] Hoan tat tinh toan 1 dong cua ma tran nghich dao... OK
-[laptop-b-worker]  |-- [Buoc 4/4] Dong goi lat cat ma tran nghich dao vao TaskResult... OK
-[laptop-a-worker]  |-- [Buoc 1/4] Giai ma ma tran goc [3 x 3] va dai dong can nghich dao [1..2)... OK
-[laptop-a-worker]  |-- [Buoc 2/4] Chay thuat toan Gauss-Jordan tren ma tran mo rong [A^T | I_slice]...
-[laptop-a-worker]  |    |-- Tien do: [==========] 100% (Giai xong he phuong trinh cho 1 dong)
-[laptop-a-worker]  |-- [Buoc 3/4] Hoan tat tinh toan 1 dong cua ma tran nghich dao... OK
-[laptop-a-worker]  |-- [Buoc 4/4] Dong goi lat cat ma tran nghich dao vao TaskResult... OK
-[Result] async-inv-cb1fcac2-9f38-47d3-88b1-f4fbec39da0c-task-01 <- laptop-b-worker (1/3)
-[Result] async-inv-cb1fcac2-9f38-47d3-88b1-f4fbec39da0c-task-02 <- laptop-a-worker (2/3)
+[Result] async-t-9b8d38ff-f01f-4684-98fc-61b64b0f0f8d-task-03 <- laptop-b-worker (3/3)
+[Master] Partition plan async-inv-4bc4747a-c466-490a-9adc-b7a166cb8d54: 2 tasks (ADAPTIVE_BOUNDED_INVERSE | effCap=2, machines=1, onlineWorkers=2, zeroCopy=false)
 [laptop-b-worker]  |-- [Buoc 1/4] Giai ma ma tran goc [3 x 3] va dai dong can nghich dao [2..3)... OK
 [laptop-b-worker]  |-- [Buoc 2/4] Chay thuat toan Gauss-Jordan tren ma tran mo rong [A^T | I_slice]...
 [laptop-b-worker]  |    |-- Tien do: [==========] 100% (Giai xong he phuong trinh cho 1 dong)
 [laptop-b-worker]  |-- [Buoc 3/4] Hoan tat tinh toan 1 dong cua ma tran nghich dao... OK
 [laptop-b-worker]  |-- [Buoc 4/4] Dong goi lat cat ma tran nghich dao vao TaskResult... OK
-[Result] async-inv-cb1fcac2-9f38-47d3-88b1-f4fbec39da0c-task-03 <- laptop-b-worker (3/3)
+[laptop-a-worker]  |-- [Buoc 1/4] Giai ma ma tran goc [3 x 3] va dai dong can nghich dao [0..2)... OK
+[laptop-a-worker]  |-- [Buoc 2/4] Chay thuat toan Gauss-Jordan tren ma tran mo rong [A^T | I_slice]...
+[laptop-a-worker]  |    |-- Tien do: [==========] 100% (Giai xong he phuong trinh cho 2 dong)
+[laptop-a-worker]  |-- [Buoc 3/4] Hoan tat tinh toan 2 dong cua ma tran nghich dao... OK
+[laptop-a-worker]  |-- [Buoc 4/4] Dong goi lat cat ma tran nghich dao vao TaskResult... OK
+[Result] async-inv-4bc4747a-c466-490a-9adc-b7a166cb8d54-task-01 <- laptop-a-worker (1/2)
+[Result] async-inv-4bc4747a-c466-490a-9adc-b7a166cb8d54-task-02 <- laptop-b-worker (2/2)
 [MasterHttpServer] Da dung HTTP Server an toan.
 [Master Server] Da dung hoat dong an toan.
 ]]></system-out>

@@ -1,6 +1,8 @@
 package com.pbl4.worker;
 
 import com.pbl4.core.model.*;
+import com.pbl4.core.network.JsonUtils;
+import com.pbl4.core.network.NetworkUtils;
 import com.pbl4.core.network.SocketMessenger;
 import com.pbl4.worker.executor.TaskExecutor;
 import java.io.*;
@@ -20,9 +22,10 @@ public class WorkerNode {
     private final boolean ownsRuntime;
     private ScheduledFuture<?> ticker;
     private final AtomicBoolean contacting = new AtomicBoolean();
+    private final AtomicLong targetGeneration = new AtomicLong();
     private ServerSocket server;
     private final ConcurrentMap<String, Execution> executions = new ConcurrentHashMap<>();
-    private long nextContact; private int backoff = 1;
+    private volatile long nextContact; private volatile int backoff = 1;
     private static final long RETENTION = 300_000;
     private static class Execution {
         final String attemptId;
@@ -51,6 +54,7 @@ public class WorkerNode {
         catch (IOException | RuntimeException e) { server.close(); throw e; }
         if (ownsRuntime) runtime = new WorkerRuntime(config.getHostParallelism());
         running = true; registered = false;
+        LocalActiveWorkerRegistry.register(config.getActiveWorkersDir(), config, session);
         Thread listener = new Thread(this::listen, "Worker-" + config.getWorkerId()); listener.setDaemon(true); listener.start();
         ticker = runtime.timer.scheduleWithFixedDelay(() -> {
             if (!running || !contacting.compareAndSet(false, true)) return;
@@ -100,9 +104,117 @@ public class WorkerNode {
                     }
                 }
                 case SHUTDOWN -> { if (Objects.equals(masterSession, request.masterSession)) stop(); }
+                case RETARGET_MASTER -> handleRetarget(request, writer);
                 default -> { }
             }
         } catch (Exception e) { if (running) System.err.println("[Worker connection] " + e.getMessage()); }
+    }
+    @SuppressWarnings("unchecked")
+    private void handleRetarget(Message request, BufferedWriter writer) throws IOException {
+        try {
+            String raw = request.getContent();
+            if (raw == null || raw.isBlank()) throw new IllegalArgumentException("Missing retarget payload");
+            Map<String, Object> payload = JsonUtils.fromJson(raw, Map.class);
+            Object hostObj = payload.get("masterHost");
+            Object portObj = payload.get("masterPort");
+            Object workerHostObj = payload.get("workerHost");
+            if (!(hostObj instanceof String masterHost) || masterHost.isBlank()) {
+                throw new IllegalArgumentException("masterHost is required");
+            }
+            if (!(portObj instanceof Number portNum)) {
+                throw new IllegalArgumentException("masterPort is required");
+            }
+            String requestedWorkerHost = workerHostObj instanceof String s ? s : null;
+            Map<String, Object> info = retargetMaster(masterHost, portNum.intValue(), requestedWorkerHost);
+            Message ack = reply(MessageType.RETARGET_ACK);
+            ack.setContent(JsonUtils.toJson(info));
+            SocketMessenger.sendMessage(writer, ack);
+        } catch (Exception e) {
+            Message rejected = reply(MessageType.TASK_REJECTED);
+            rejected.setContent(e.getMessage() == null ? "Invalid RETARGET_MASTER request" : e.getMessage());
+            SocketMessenger.sendMessage(writer, rejected);
+        }
+    }
+    public synchronized Map<String, Object> retargetMaster(String newMasterHost, int newMasterPort, String requestedWorkerHost) throws IOException {
+        if (!running) throw new IllegalStateException("Worker is not running");
+        if (newMasterHost == null || newMasterHost.isBlank()) throw new IllegalArgumentException("masterHost is required");
+        if (newMasterPort < 1 || newMasterPort > 65535) throw new IllegalArgumentException("masterPort must be between 1 and 65535");
+        String targetMasterHost = newMasterHost.strip();
+        InetAddress masterAddr = InetAddress.getByName(targetMasterHost);
+        if (masterAddr.isAnyLocalAddress()) {
+            throw new IllegalArgumentException("masterHost cannot be a wildcard address (0.0.0.0)");
+        }
+        String effectiveWorkerHost;
+        if (requestedWorkerHost != null && !requestedWorkerHost.isBlank()
+                && !"auto".equalsIgnoreCase(requestedWorkerHost.strip())
+                && !"0.0.0.0".equals(requestedWorkerHost.strip())
+                && NetworkUtils.isLocalAddress(requestedWorkerHost.strip())) {
+            effectiveWorkerHost = requestedWorkerHost.strip();
+        } else {
+            effectiveWorkerHost = NetworkUtils.resolveLocalAddressForTarget(targetMasterHost, newMasterPort);
+        }
+        InetAddress workerAddr = InetAddress.getByName(effectiveWorkerHost);
+        if (workerAddr.isAnyLocalAddress() || (workerAddr.isLoopbackAddress() && !masterAddr.isLoopbackAddress())) {
+            throw new IllegalArgumentException("Cannot resolve a reachable worker address for Master " + targetMasterHost + ":" + newMasterPort);
+        }
+
+        boolean sameTarget = registered
+                && targetMasterHost.equalsIgnoreCase(config.getMasterHost())
+                && newMasterPort == config.getMasterPort()
+                && effectiveWorkerHost.equalsIgnoreCase(config.getHost());
+
+        if (!sameTarget) {
+            targetGeneration.incrementAndGet();
+            cancelPreviousEpochs("");
+            config.setMasterHost(targetMasterHost);
+            config.setMasterPort(newMasterPort);
+            config.setHost(effectiveWorkerHost);
+            registered = false;
+            masterSession = null;
+            nextContact = 0;
+            backoff = 1;
+            LocalActiveWorkerRegistry.register(config.getActiveWorkersDir(), config, session);
+            System.out.printf("[Worker] RETARGET %s | advertised=%s:%d -> Master %s:%d%n",
+                    config.getWorkerId(), effectiveWorkerHost, config.getPort(), targetMasterHost, newMasterPort);
+            triggerImmediateMaintain();
+        }
+
+        Map<String, Object> summary = new LinkedHashMap<>();
+        summary.put("workerId", config.getWorkerId());
+        summary.put("machineId", config.getMachineId());
+        summary.put("machineName", config.getMachineName());
+        summary.put("host", config.getHost());
+        summary.put("port", config.getPort());
+        summary.put("masterHost", config.getMasterHost());
+        summary.put("masterPort", config.getMasterPort());
+        summary.put("sessionId", session);
+        summary.put("alreadyConnected", sameTarget);
+        return summary;
+    }
+    private void triggerImmediateMaintain() {
+        if (!running || runtime == null) return;
+        Runnable attempt = () -> {
+            if (!running) return;
+            if (contacting.compareAndSet(false, true)) {
+                try {
+                    runtime.contacts.submit(() -> { try { maintain(); } finally { contacting.set(false); } });
+                } catch (RejectedExecutionException e) {
+                    contacting.set(false);
+                }
+            }
+        };
+        if (contacting.compareAndSet(false, true)) {
+            try {
+                runtime.contacts.submit(() -> { try { maintain(); } finally { contacting.set(false); } });
+            } catch (RejectedExecutionException e) {
+                contacting.set(false);
+            }
+        } else {
+            try {
+                runtime.timer.schedule(attempt, 120, TimeUnit.MILLISECONDS);
+            } catch (RejectedExecutionException ignored) {
+            }
+        }
     }
     private synchronized void accept(Message request, BufferedWriter writer) throws IOException {
         Task task = request.getTask();
@@ -187,10 +299,14 @@ public class WorkerNode {
         if (!running) return;
         long now = System.currentTimeMillis();
         if (now >= nextContact) {
+            long gen = targetGeneration.get();
+            String targetMasterHost = config.getMasterHost();
+            int targetMasterPort = config.getMasterPort();
+            String advertisedHost = config.getHost();
             try {
                 Message response;
                 if (!registered) {
-                    WorkerInfo info = new WorkerInfo(config.getWorkerId(), config.getHost(), config.getPort(), config.getCapacity());
+                    WorkerInfo info = new WorkerInfo(config.getWorkerId(), advertisedHost, config.getPort(), config.getCapacity());
                     info.jarSha256 = com.pbl4.core.network.RuntimeBuild.SHA256;
                     info.machineId = config.getMachineId(); info.machineName = config.getMachineName();
                     info.hostParallelism = config.getHostParallelism();
@@ -200,7 +316,8 @@ public class WorkerNode {
                     info.paused = config.isStartPaused();
                     info.sessionId = session; info.metrics = runtime.metrics(active.get());
                     Message request = Message.register(info); request.workerSession = session;
-                    response = SocketMessenger.sendAndReceive(config.getMasterHost(), config.getMasterPort(), request, 5000);
+                    response = SocketMessenger.sendAndReceive(targetMasterHost, targetMasterPort, request, 5000);
+                    if (targetGeneration.get() != gen) return;
                     if (response == null || response.protocolVersion != Message.CURRENT_VERSION || response.getType() != MessageType.REGISTER_ACK)
                         throw new IOException(response == null ? "No register ACK" : response.getContent());
                     String previousMaster = masterSession;
@@ -209,17 +326,19 @@ public class WorkerNode {
                     registered = true;
                     enabled = !"PAUSED".equals(response.getContent());
                     System.out.printf("[Worker] REGISTERED %s | laptop=%s (%s) | %s:%d -> Master %s:%d%n",
-                        config.getWorkerId(), config.getMachineId(), config.getMachineName(), config.getHost(), config.getPort(), config.getMasterHost(), config.getMasterPort());
+                        config.getWorkerId(), config.getMachineId(), config.getMachineName(), advertisedHost, config.getPort(), targetMasterHost, targetMasterPort);
                 } else {
                     Message request = Message.heartbeat(config.getWorkerId()); request.workerSession = session;
                     request.masterSession = masterSession; request.metrics = runtime.metrics(active.get());
-                    response = SocketMessenger.sendAndReceive(config.getMasterHost(), config.getMasterPort(), request, 3000);
+                    response = SocketMessenger.sendAndReceive(targetMasterHost, targetMasterPort, request, 3000);
+                    if (targetGeneration.get() != gen) return;
                     if (response == null || response.protocolVersion != Message.CURRENT_VERSION || response.getType() != MessageType.HEARTBEAT_ACK
                         || !Objects.equals(masterSession, response.masterSession)) throw new IOException("Registration required");
                     enabled = !"PAUSED".equals(response.getContent());
                 }
                 backoff = 1; nextContact = now + config.getHeartbeatIntervalSeconds() * 1000L;
             } catch (Exception e) {
+                if (targetGeneration.get() != gen) return;
                 registered = false; nextContact = System.currentTimeMillis() + backoff * 1000L; backoff = Math.min(10, backoff * 2);
                 System.err.println("[Worker reconnect] " + config.getWorkerId() + " / " + config.getMachineId() + ": " + e.getMessage());
             }
@@ -249,7 +368,7 @@ public class WorkerNode {
                     Message message = Message.taskResult(config.getWorkerId(), execution.result);
                     message.masterSession = execution.result.masterSession; message.workerSession = session;
                     message.metrics = runtime.metrics(active.get());
-                    Message ack = SocketMessenger.sendAndReceive(config.getMasterHost(), config.getMasterPort(), message, 3000);
+                    Message ack = SocketMessenger.sendAndReceive(config.getMasterHost(), config.getMasterPort(), message, 30_000);
                     if (ack != null && ack.protocolVersion == Message.CURRENT_VERSION && ack.getType() == MessageType.RESULT_ACK) {
                         execution.acknowledged = true;
                         // Retain the deduplication key, but release large matrix results after ACK.
@@ -269,6 +388,7 @@ public class WorkerNode {
     }
     public synchronized void stop() {
         if (!running) return; running = false;
+        LocalActiveWorkerRegistry.unregister(config.getActiveWorkersDir(), config.getPort());
         if (ticker != null) ticker.cancel(false);
         if (ownsRuntime) runtime.close();
         registered = false;

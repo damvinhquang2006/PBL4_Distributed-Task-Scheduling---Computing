@@ -82,6 +82,10 @@ graph TD
 - Master phát hiện Worker ngắt kết nối nếu không nhận được Heartbeat quá 9 giây, tự động chuyển trạng thái Worker thành `OFFLINE`.
 - **Tự động phục hồi (Failover)**: Khi Worker bị ngắt kết nối, các tác vụ dở dang của nó sẽ được Master tự động thu hồi (re-queue) và chuyển giao cho Worker còn sống khác mà không làm gián đoạn bài toán tổng thể.
 
+### C. Phân chia Tác vụ Tối ưu có Cận trên & Truyền Descriptor gọn (Anti-Bottleneck)
+- **Không chia dàn trải theo số Worker logic**: `AdaptivePartitionPlanner` tự động tính số tác vụ vừa phải dựa trên số luồng tính toán thực (`effectiveParallelism`), số máy hoạt động và độ phức tạp từng phép toán (trần tự động: `x` tối đa 24, `+`/`-`/`%`/`scalar`/`t` tối đa 20, `inv` tối đa 16, `det` tối đa 24, `rank` tối đa 12, `graph` tối đa 16; giới hạn thủ công tối đa 128).
+- **Zero-Copy Exact Generator (`>= 256×256`)**: Với ma trận lớn sinh từ bộ sinh xác định, Master không cấp phát hay tuần tự hóa hàng trăm MB ma trận đầu vào mà chỉ gửi descriptor gọn (~300 bytes/task); Worker tự sinh chính xác lát cắt được giao (có cache ma trận dùng chung theo `SoftReference`) và Master gộp song song các lát cắt kết quả mà không khóa luồng điều phối khi ghi đĩa.
+
 ---
 
 ## 4. Hướng Dẫn Biên Dịch & Chạy Hệ Thống
@@ -95,67 +99,69 @@ graph TD
 mvn clean package
 ```
 
-### Cách 1: Chạy tự động toàn bộ cụm (1-Click Demo)
-Chạy script hoặc lệnh trực tiếp để khởi động đồng thời 1 Master và 3 Workers trên localhost và thực thi toàn bộ kịch bản kiểm thử:
+### Cách 1 (Khuyên dùng): Khởi động trọn gói trong 1 PowerShell (hoạt động trên cả máy A và máy B)
+
+Không cần mở nhiều cửa sổ PowerShell thủ công cho Master, Worker và Web UI nữa. Trên **cả máy A và máy B**, chỉ cần chạy **1 câu lệnh duy nhất trong 1 PowerShell**:
+
+```powershell
+.\scripts\run-all.ps1
+```
+
+Lệnh này tự động:
+1. Khởi động **Master Server** ở chế độ nền (`TCP :5000`, `REST API :8080`, bind `0.0.0.0`, chính sách mặc định `ROUND_ROBIN`).
+2. Khởi động cụm **Workers cục bộ** của chính máy đó (mặc định `3` Worker, cổng `5101–5103`, `machineId` tự động tách biệt theo từng máy) và đợi đăng ký xong (`REGISTERED`).
+3. Khởi động **Web UI** (`http://localhost:5173`, bind `0.0.0.0`) và **tự động mở thẳng trình duyệt vào `http://localhost:5173`** để chạy demo ngay trên localhost.
+
+Tùy chỉnh nhanh (nếu cần):
+```powershell
+# Khởi động với 10 Workers hoặc build lại JAR trước khi chạy
+.\scripts\run-all.ps1 -WorkerCount 10
+.\scripts\run-all.ps1 -Build
+```
+
+### Kết nối 1 lượt toàn bộ Worker giữa máy A và máy B (hai chiều) bằng 1 câu lệnh
+
+Sau khi cả máy A và máy B đều đã chạy `.\scripts\run-all.ps1` (và đã nối cùng mạng Radmin VPN / LAN):
+
+- **Chiều máy B → Master máy A** (chạy trên **máy B** để nối 1 lượt toàn bộ Worker đang hoạt động của B vào Master A):
+  ```powershell
+  .\scripts\connect-workers.ps1 -ToMaster <IP_MAY_A>
+  ```
+  *(Thêm `-OpenUI` nếu muốn tự mở luôn giao diện chung `http://<IP_MAY_A>:5173` trên máy B).*
+
+- **Chiều ngược lại: từ Master A → các Worker ở máy B** (chạy trên **máy A** để Master A chủ động kéo 1 lượt toàn bộ Worker đang hoạt động của máy B về cụm A):
+  ```powershell
+  .\scripts\connect-workers.ps1 -FromPeer <IP_MAY_B>
+  ```
+
+- **Đảo vai trò (Master B ↔ Worker máy A)** dùng cùng cú pháp tương ứng trên hai máy, hoặc đưa toàn bộ Worker của máy hiện tại quay lại Master cục bộ (`localhost`):
+  ```powershell
+  .\scripts\connect-workers.ps1 -Local
+  ```
+
+> Bạn cũng có thể thao tác hai chiều A ↔ B bằng **1 cú click** ngay trong Web UI tại tab **2. Quản lý Master–Worker → Kết nối Cụm 2 Máy 1 Lượt**.
+
+### Dừng toàn bộ hệ thống (Master, Workers & Web UI)
+```powershell
+.\scripts\stop-all.ps1
+```
+
+### Mở Firewall 2 chiều nhanh (chạy 1 lần bằng PowerShell Admin trên A và B nếu chạy 2 máy)
+```powershell
+.\scripts\setup-lan-firewall.ps1 -PeerAddress '<IP_MAY_DOI_TAC>'
+```
+
+### Cách 2 (Nâng cao / Thủ công): Chạy demo console hoặc từng thành phần riêng biệt
+Chạy kịch bản kiểm thử tự động trên console:
 ```powershell
 .\scripts\run-demo.ps1
 ```
-Hoặc dùng Maven:
+Hoặc chạy toàn bộ bài test Maven:
 ```powershell
 mvn test
 ```
 
-### Cách 2: Chạy từng Node trên các cửa sổ Terminal riêng biệt
-**1. Khởi động Master (Port 50)**:
-```powershell
-java -cp target/distributed-task-scheduling-1.0.0.jar com.pbl4.app.MasterApp --port 50
-```
-
-**2. Khởi động Worker 01 (Port 51)**:
-```powershell
-java -cp target/distributed-task-scheduling-1.0.0.jar com.pbl4.app.WorkerApp --id client01 --port 51 --masterPort 50
-```
-
-**3. Khởi động Worker 02 (Port 52)**:
-```powershell
-java -cp target/distributed-task-scheduling-1.0.0.jar com.pbl4.app.WorkerApp --id client02 --port 52 --masterPort 50
-```
-
-**4. Khởi động Worker 03 (Port 53)**:
-```powershell
-java -cp target/distributed-task-scheduling-1.0.0.jar com.pbl4.app.WorkerApp --id client03 --port 53 --masterPort 50
-```
-
-
-
-
-==================================================================
-Tren lap A:
-
-# Terminal 1: Chạy Master
-.\scripts\start-lan-master.ps1
-
-# Terminal 2: Chạy cụm Worker của máy A
-.\scripts\start-lan-workers.ps1 -MasterAddress 192.168.1.10 -WorkerAddress 192.168.1.10 -MachineId laptop-a -StartPort 5101
-
-# Terminal 3: Mở Web UI
-.\scripts\start-ui.ps1
-
-
-Tren Lap B:
-.\scripts\start-lan-workers.ps1 -MasterAddress 192.168.1.10 -WorkerAddress 192.168.1.20 -MachineId laptop-b -StartPort 5101
-```
-==================================================================
-
-
-
-
-
-
-Để dừng tất cả cụm và Web UI:
-```powershell
-.\scripts\stop-all.ps1
-```
+Để chạy thủ công từng terminal riêng biệt (Master / Workers / UI), xem chi tiết trong [LAN.md](LAN.md).
 
 ---
 

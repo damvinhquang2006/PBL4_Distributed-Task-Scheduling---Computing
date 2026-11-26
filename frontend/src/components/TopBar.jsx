@@ -73,7 +73,7 @@ export function TopBar({
           <strong className="mono">{effectiveParallelism} luồng</strong>
         </div>
         <div className="kpi-pill">
-          <span>Chính sách:</span>
+          <span>Thuật toán:</span>
           <strong className="mono">{policy}</strong>
         </div>
       </div>

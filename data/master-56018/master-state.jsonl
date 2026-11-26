@@ -1,0 +1,2 @@
+{"schemaVersion":1,"type":"CREATE","jobId":"async-mul-2d9137b3-3667-4002-880f-4773e789e21f","startedAt":1795624456078,"deadlineAt":1795624456328,"totalTasks":3,"inputArtifact":"inputs/async-mul-2d9137b3-3667-4002-880f-4773e789e21f.json","inputSha256":"fe3b841f0c5194a47a65b025f69300ea40ccf33310bb5e7184668b4f263b8767"}
+{"schemaVersion":1,"type":"STATE","jobId":"async-mul-2d9137b3-3667-4002-880f-4773e789e21f","state":"FAILED","error":"Hết thời gian chờ Worker hoàn thành tác vụ. Chưa có Worker đăng ký với Master."}

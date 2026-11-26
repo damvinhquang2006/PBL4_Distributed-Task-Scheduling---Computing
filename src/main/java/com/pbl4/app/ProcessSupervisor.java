@@ -62,7 +62,14 @@ public final class ProcessSupervisor {
     private static Process start(List<String> childArgs) throws Exception {
         String executable = Path.of(System.getProperty("java.home"), "bin",
             System.getProperty("os.name", "").toLowerCase(Locale.ROOT).contains("win") ? "java.exe" : "java").toString();
-        List<String> command = new ArrayList<>(List.of(executable, "-cp", System.getProperty("java.class.path")));
+        List<String> command = new ArrayList<>();
+        command.add(executable);
+        String activeWorkersDir = System.getProperty(com.pbl4.worker.LocalActiveWorkerRegistry.SYS_PROP_DIR);
+        if (activeWorkersDir != null && !activeWorkersDir.isBlank()) {
+            command.add("-D" + com.pbl4.worker.LocalActiveWorkerRegistry.SYS_PROP_DIR + "=" + activeWorkersDir);
+        }
+        command.add("-cp");
+        command.add(System.getProperty("java.class.path"));
         command.addAll(childArgs);
         return new ProcessBuilder(command).inheritIO().start();
     }

@@ -1,0 +1,2 @@
+{"schemaVersion":1,"type":"CREATE","jobId":"async-mul-d27c8678-3a6d-478d-ad63-28aca5f596c2","startedAt":1795620227079,"deadlineAt":1795620227779,"totalTasks":2,"inputArtifact":"inputs/async-mul-d27c8678-3a6d-478d-ad63-28aca5f596c2.json","inputSha256":"e987de1c223c2d67159d531eb60363c1dca6de8e92bdfd9d074abcf5c64c068d"}
+{"schemaVersion":1,"type":"STATE","jobId":"async-mul-d27c8678-3a6d-478d-ad63-28aca5f596c2","state":"FAILED","error":"Hết thời gian chờ Worker hoàn thành tác vụ. laptop-a-worker (127.0.0.1:55885): PAUSED; laptop-b-worker (127.0.0.1:55886): PAUSED"}

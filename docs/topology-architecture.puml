@@ -1,0 +1,109 @@
+@startuml PBL4_Topology_DataFlow
+!theme plain
+skinparam dpi 300
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 45
+
+skinparam rectangle {
+    BorderThickness 1.5
+}
+skinparam package {
+    BorderThickness 1.5
+    FontStyle bold
+}
+skinparam database {
+    BackgroundColor #FFF8E1
+    BorderColor #D97706
+}
+skinparam component {
+    BackgroundColor #FFFFFF
+    BorderColor #475569
+}
+skinparam arrow {
+    Color #334155
+    Thickness 1.3
+    FontSize 10
+}
+
+title **KIEN TRUC TONG THE (TOPOLOGY) & LUONG DU LIEU - PBL4 DISTRIBUTED COMPUTING**\n(Master-Worker Architecture | Multi-Machine LAN / Radmin VPN)
+
+top to bottom direction
+
+actor "Nguoi dung\n(Trinh duyet)" as User #E0F2FE
+
+package "Web UI Layer (React 18 + Vite | :5173)" as UILayer #F0F9FF {
+    component "Dashboard & Problem Solver\n(4 Tabs: Cum Worker | Giai Bai Toan | Benchmark | Theo doi Job)" as WebUI #FFFFFF
+}
+
+package "MAY A - MASTER HOST (Local / LAN / Radmin VPN)" as MachineA #F8FAFC {
+
+    package "Master Server & Scheduling Engine" as MasterCore #EFF6FF {
+        component "MasterHttpServer\n(REST API :8080)" as HttpServer #DBEAFE
+        component "MasterServer\n(TCP Socket Server :5000)" as MasterServer #DBEAFE
+        component "AdaptivePartitionPlanner\n(Chia tac vu toi uu co can tren)" as Planner #FFFFFF
+        component "TaskSplitter\n(Row Striping / Zero-copy Descriptor ~300B)" as Splitter #FFFFFF
+        component "JobDispatcher\n(In-Memory Queue + Retry/Failover + Cancel)" as Dispatcher #E0E7FF
+        component "TaskScheduler\n(ROUND_ROBIN / LEAST_LOADED / RESOURCE_AWARE)" as Scheduler #E0E7FF
+        component "WorkerRegistry\n(Heartbeat 3s / Timeout 9s)" as Registry #FFFFFF
+        component "ResultAggregator\n(Gop ket qua song song)" as Aggregator #FFFFFF
+        component "ClusterLinkService\n(Ket noi Worker 2 chieu)" as LinkService #FFFFFF
+    }
+
+    database "MasterStateStore (WAL & Artifacts)\n- data/master-<port>/master-state.jsonl\n- artifacts/inputs & results (.json)\n- SHA-256 Checksum & FileLock" as StateStore
+
+    package "Cum Worker May A (Ports 5101-5103+)" as WorkersA #ECFDF5 {
+        component "WorkerNode A-01..N\n(TaskExecutor + MatrixGenerators\n+ ResourceSampler)" as WorkerA #D1FAE5
+    }
+}
+
+package "MAY B - PEER HOST (LAN / Radmin VPN)" as MachineB #FFF7ED {
+    component "May B HTTP/CLI\n(connect-workers.ps1)" as PeerHttp #FFEDD5
+    package "Cum Worker May B (Ports 5101-5103+)" as WorkersB #FEF3C7 {
+        component "WorkerNode B-01..N\n(TaskExecutor + MatrixGenerators\n+ ResourceSampler)" as WorkerB #FDE68A
+    }
+}
+
+' === 1. User & Web UI ===
+User --> WebUI : "1. Thao tac giao dien\nhttp://localhost:5173"
+WebUI --> HttpServer : "2. REST JSON (:8080)\n/api/compute, /api/cluster,\n/api/benchmark, /api/jobs"
+HttpServer --> MasterServer : "3. Submit Job /\nQuery Progress & Page"
+
+' === 2. Master Internal Pipeline ===
+MasterServer --> Planner : "4. Tinh so task toi uu"
+Planner --> Splitter : "5. Tao danh sach Task"
+Splitter --> Dispatcher : "6. Enqueue Task"
+Dispatcher <--> Scheduler : "7. Chon Worker dat chuan\n(Reserve / Release)"
+Scheduler <--> Registry : "Trang thai & CPU/RAM/Heap"
+Dispatcher <--> StateStore : "8. Ghi CREATE, ATTEMPT,\nRESULT, COMPLETE + SHA-256"
+
+' === 3. Multi-Machine Linking ===
+LinkService <--> PeerHttp : "RETARGET_MASTER /\nRETARGET_ACK"
+
+' === 4. Master <-> Workers A & B (TCP Protocol v4) ===
+Dispatcher -[#1D4ED8]-> WorkerA : "9a. TCP JSON v4 (:5000 -> :5101+)\nASSIGN_TASK / CANCEL_TASK"
+WorkerA -[#047857]-> MasterServer : "10a. REGISTER / HEARTBEAT /\nTASK_PROGRESS / TASK_RESULT"
+
+Dispatcher -[#B45309]-> WorkerB : "9b. TCP JSON v4 (LAN/VPN)\nASSIGN_TASK / CANCEL_TASK"
+WorkerB -[#B45309]-> MasterServer : "10b. REGISTER / HEARTBEAT /\nTASK_PROGRESS / TASK_RESULT"
+
+' === 5. Aggregation & Response ===
+Dispatcher --> Aggregator : "11. Du TaskResult"
+Aggregator --> MasterServer : "12. Ket qua hoan chinh\n& Thong ke"
+MasterServer --> HttpServer : "13. JSON Summary /\nPhan trang ket qua"
+
+legend right
+  |= Mau / Ky hieu |= Y nghia |
+  | <#DBEAFE> | Cong giao tiep HTTP (:8080) & TCP (:5000) |
+  | <#E0E7FF> | Hang doi & Bo dieu phoi/Can bang tai (Queue + Scheduler) |
+  | <#FFF8E1> | Luu tru ben vung WAL JSONL + Artifacts + SHA-256 |
+  | <#D1FAE5> | Cum Worker cuc bo tren May A |
+  | <#FDE68A> | Cum Worker tren May B ket noi qua LAN / Radmin VPN |
+endlegend
+
+@enduml

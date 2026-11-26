@@ -176,7 +176,6 @@ public final class LocalWorkerManager implements AutoCloseable {
             expectedWorkerIds.add(String.format("%s-worker-%02d", machineId, workerOffset + i + 1));
         }
 
-        int allocatedStartPort = findFreePortRange(preferredStartPort, req.count());
         String batchId = "batch-" + String.format("%03d", batchSequence.incrementAndGet());
 
         try {
@@ -187,66 +186,91 @@ public final class LocalWorkerManager implements AutoCloseable {
 
         Path lockPath = managedDir.resolve(batchId + ".lock");
         Path logPath = managedDir.resolve(batchId + ".log");
-        SupervisorLease lease;
-        try {
-            lease = SupervisorLease.acquire(lockPath);
-        } catch (IOException e) {
-            throw new BatchLaunchException("Cannot acquire supervisor lease for " + batchId + ": " + e.getMessage(), e);
-        }
 
-        Process process = null;
-        try {
-            String masterConnectHost = resolveMasterConnectHost();
-            List<String> command = buildLaunchCommand(
-                    req.count(), allocatedStartPort, masterConnectHost, masterServer.getActualPort(),
-                    capacity, machineId, machineName, hostParallelism, workerOffset, batchId,
-                    lockPath, lease, req.startPaused());
-
-            ProcessBuilder pb = new ProcessBuilder(command);
-            pb.redirectErrorStream(true);
-            pb.redirectOutput(ProcessBuilder.Redirect.appendTo(logPath.toFile()));
-            process = pb.start();
-
-            waitForRegistration(process, expectedWorkerIds, logPath);
-
-            if (normalizedPrefix != null) {
-                for (int i = 0; i < expectedWorkerIds.size(); i++) {
-                    String wid = expectedWorkerIds.get(i);
-                    String alias = String.format("%s-%02d", normalizedPrefix, i + 1);
-                    masterServer.renameWorker(wid, alias);
-                }
+        int searchFromPort = preferredStartPort;
+        int maxLaunchAttempts = 3;
+        for (int attempt = 1; attempt <= maxLaunchAttempts; attempt++) {
+            int allocatedStartPort = findFreePortRange(searchFromPort, req.count());
+            SupervisorLease lease;
+            try {
+                lease = SupervisorLease.acquire(lockPath);
+            } catch (IOException e) {
+                throw new BatchLaunchException("Cannot acquire supervisor lease for " + batchId + ": " + e.getMessage(), e);
             }
 
-            ManagedBatch batch = new ManagedBatch(
-                    batchId, machineId, machineName, allocatedStartPort, req.count(),
-                    expectedWorkerIds, System.currentTimeMillis(), req.startPaused(),
-                    lease, process, logPath, lockPath);
-            batches.put(batchId, batch);
-            pruneStoppedBatches();
+            Process process = null;
+            try {
+                if (attempt > 1) {
+                    Files.deleteIfExists(logPath);
+                }
+                String masterConnectHost = resolveMasterConnectHost();
+                List<String> command = buildLaunchCommand(
+                        req.count(), allocatedStartPort, masterConnectHost, masterServer.getActualPort(),
+                        capacity, machineId, machineName, hostParallelism, workerOffset, batchId,
+                        lockPath, lease, req.startPaused());
 
-            Set<String> idSet = new HashSet<>(expectedWorkerIds);
-            @SuppressWarnings("unchecked")
-            List<Map<String, Object>> allWorkers = (List<Map<String, Object>>) masterServer.getClusterSnapshot().get("workers");
-            List<Map<String, Object>> batchWorkers = allWorkers.stream()
-                    .filter(row -> idSet.contains(row.get("workerId")))
-                    .toList();
+                ProcessBuilder pb = new ProcessBuilder(command);
+                pb.redirectErrorStream(true);
+                pb.redirectOutput(ProcessBuilder.Redirect.appendTo(logPath.toFile()));
+                process = pb.start();
 
-            Map<String, Object> result = new LinkedHashMap<>();
-            result.put("success", true);
-            result.put("batch", batch.toMap());
-            result.put("workers", batchWorkers);
-            return result;
-        } catch (RuntimeException e) {
-            closeQuietly(lease);
-            destroyProcessQuietly(process);
-            masterServer.getRegistry().markWorkersOffline(expectedWorkerIds);
-            throw e;
-        } catch (Exception e) {
-            closeQuietly(lease);
-            destroyProcessQuietly(process);
-            masterServer.getRegistry().markWorkersOffline(expectedWorkerIds);
-            throw new BatchLaunchException("Failed to start local workers: " + e.getMessage(), e);
+                waitForRegistration(process, expectedWorkerIds, logPath);
+
+                if (normalizedPrefix != null) {
+                    for (int i = 0; i < expectedWorkerIds.size(); i++) {
+                        String wid = expectedWorkerIds.get(i);
+                        String alias = String.format("%s-%02d", normalizedPrefix, i + 1);
+                        masterServer.renameWorker(wid, alias);
+                    }
+                }
+
+                ManagedBatch batch = new ManagedBatch(
+                        batchId, machineId, machineName, allocatedStartPort, req.count(),
+                        expectedWorkerIds, System.currentTimeMillis(), req.startPaused(),
+                        lease, process, logPath, lockPath);
+                batches.put(batchId, batch);
+                pruneStoppedBatches();
+
+                Set<String> idSet = new HashSet<>(expectedWorkerIds);
+                @SuppressWarnings("unchecked")
+                List<Map<String, Object>> allWorkers = (List<Map<String, Object>>) masterServer.getClusterSnapshot().get("workers");
+                List<Map<String, Object>> batchWorkers = allWorkers.stream()
+                        .filter(row -> idSet.contains(row.get("workerId")))
+                        .toList();
+
+                Map<String, Object> result = new LinkedHashMap<>();
+                result.put("success", true);
+                result.put("batch", batch.toMap());
+                result.put("workers", batchWorkers);
+                return result;
+            } catch (BatchLaunchException e) {
+                closeQuietly(lease);
+                destroyProcessQuietly(process);
+                masterServer.getRegistry().markWorkersOffline(expectedWorkerIds);
+                boolean portBindRace = e.getMessage() != null && (
+                        e.getMessage().contains("Address already in use")
+                                || e.getMessage().contains("BIND FAILED"));
+                if (portBindRace && attempt < maxLaunchAttempts) {
+                    searchFromPort = allocatedStartPort + req.count();
+                    if (searchFromPort + req.count() - 1 > 65535) {
+                        searchFromPort = DEFAULT_START_PORT;
+                    }
+                    continue;
+                }
+                throw e;
+            } catch (RuntimeException e) {
+                closeQuietly(lease);
+                destroyProcessQuietly(process);
+                masterServer.getRegistry().markWorkersOffline(expectedWorkerIds);
+                throw e;
+            } catch (Exception e) {
+                closeQuietly(lease);
+                destroyProcessQuietly(process);
+                masterServer.getRegistry().markWorkersOffline(expectedWorkerIds);
+                throw new BatchLaunchException("Failed to start local workers: " + e.getMessage(), e);
+            }
         }
+        throw new BatchLaunchException("Failed to start local workers after " + maxLaunchAttempts + " port-allocation attempts");
     }
 
     public synchronized Map<String, Object> stopBatch(String batchId, boolean all) {
@@ -456,6 +480,7 @@ public final class LocalWorkerManager implements AutoCloseable {
                 System.getProperty("os.name", "").toLowerCase(Locale.ROOT).contains("win") ? "java.exe" : "java").toString();
         List<String> cmd = new ArrayList<>();
         cmd.add(javaExe);
+        cmd.add("-D" + com.pbl4.worker.LocalActiveWorkerRegistry.SYS_PROP_DIR + "=" + masterServer.getActiveWorkersDirectory());
         cmd.add("-cp");
         cmd.add(System.getProperty("java.class.path"));
         cmd.add(WorkerClusterLauncher.class.getName());

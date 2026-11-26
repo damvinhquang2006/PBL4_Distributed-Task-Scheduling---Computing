@@ -68,4 +68,48 @@ public class TaskSplitter {
         return chunks(job, TaskType.GRAPH_SHORTEST_PATH, graph.getVertices(), count, (start,end) -> new HashMap<>(Map.of(
             "graph", graph, "sourceVertices", java.util.stream.IntStream.range(start,end).boxed().toList())));
     }
+
+    /**
+     * Zero-copy exact generator task splitting: avoids allocating/serializing multi-hundred-MB input matrices
+     * on the Master by sending compact deterministic generator descriptors (~300 bytes per task).
+     */
+    public static List<Task> splitExactGeneratorMatrix(String job, String operation,
+                                                       int rowsA, int colsA, int rowsB, int colsB,
+                                                       Map<String, Object> genA, Map<String, Object> genB,
+                                                       double scalar, int count) {
+        TaskType type = switch (operation) {
+            case "+" -> TaskType.MATRIX_ADD;
+            case "-" -> TaskType.MATRIX_SUB;
+            case "%" -> TaskType.MATRIX_MOD;
+            case "x" -> TaskType.MATRIX_MULTIPLY;
+            case "scalar" -> TaskType.MATRIX_SCALAR_MUL;
+            case "t" -> TaskType.MATRIX_TRANSPOSE;
+            case "inv" -> TaskType.MATRIX_INVERSE;
+            case "det" -> TaskType.MATRIX_DETERMINANT;
+            case "rank" -> TaskType.MATRIX_RANK;
+            default -> throw new IllegalArgumentException("Unsupported operation: " + operation);
+        };
+        int units = "det".equals(operation) ? colsA : rowsA;
+        return chunks(job, type, units, count, (start, end) -> {
+            Map<String, Object> payload = new HashMap<>();
+            payload.put("exactGenerator", true);
+            payload.put("operation", operation);
+            payload.put("rowsA", rowsA);
+            payload.put("colsA", colsA);
+            payload.put("rowsB", rowsB);
+            payload.put("colsB", colsB);
+            payload.put("genA", genA);
+            if (genB != null) {
+                payload.put("genB", genB);
+            }
+            payload.put("scalar", scalar);
+            if ("det".equals(operation)) {
+                payload.put("assignedColumns", java.util.stream.IntStream.range(start, end).boxed().toList());
+            } else {
+                payload.put("startRow", start);
+                payload.put("endRow", end);
+            }
+            return payload;
+        });
+    }
 }

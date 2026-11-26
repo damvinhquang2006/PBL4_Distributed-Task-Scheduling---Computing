@@ -1,4 +1,5 @@
-export const MAX_MATRIX_CELLS = 50_000_000;
+export const MAX_MATRIX_DIM = 5000;
+export const MAX_MATRIX_CELLS = 25_000_000;
 
 export const MATRIX_OPERATIONS = [
   { id: '+', label: 'Cộng (+)', unary: false },
@@ -29,8 +30,8 @@ export function validateMatrixDimensions(operation, rowsA, colsA, rowsB = 1, col
   if (!Number.isInteger(rowsA) || !Number.isInteger(colsA) || rowsA <= 0 || colsA <= 0) {
     return 'Kích thước Ma trận A phải là số nguyên dương lớn hơn 0.';
   }
-  if (rowsA * colsA > MAX_MATRIX_CELLS) {
-    return 'Ma trận A vượt quá giới hạn tối đa 50.000.000 phần tử.';
+  if (rowsA > MAX_MATRIX_DIM || colsA > MAX_MATRIX_DIM || rowsA * colsA > MAX_MATRIX_CELLS) {
+    return 'Ma trận A vượt quá giới hạn tối đa 5000 × 5000 (25.000.000 phần tử).';
   }
 
   if (op === 'scalar' && !Number.isFinite(Number(scalar))) {
@@ -45,15 +46,15 @@ export function validateMatrixDimensions(operation, rowsA, colsA, rowsB = 1, col
     if (!Number.isInteger(rowsB) || !Number.isInteger(colsB) || rowsB <= 0 || colsB <= 0) {
       return 'Kích thước Ma trận B phải là số nguyên dương lớn hơn 0.';
     }
-    if (rowsB * colsB > MAX_MATRIX_CELLS) {
-      return 'Ma trận B vượt quá giới hạn tối đa 50.000.000 phần tử.';
+    if (rowsB > MAX_MATRIX_DIM || colsB > MAX_MATRIX_DIM || rowsB * colsB > MAX_MATRIX_CELLS) {
+      return 'Ma trận B vượt quá giới hạn tối đa 5000 × 5000 (25.000.000 phần tử).';
     }
     if (op === 'x' || op === '*') {
       if (colsA !== rowsB) {
         return `Nhân ma trận (x) yêu cầu số cột của A (${colsA}) phải bằng số dòng của B (${rowsB}).`;
       }
-      if (rowsA * colsB > MAX_MATRIX_CELLS) {
-        return 'Ma trận kết quả (rowsA × colsB) vượt quá giới hạn tối đa 50.000.000 phần tử.';
+      if (rowsA > MAX_MATRIX_DIM || colsB > MAX_MATRIX_DIM || rowsA * colsB > MAX_MATRIX_CELLS) {
+        return 'Ma trận kết quả (rowsA × colsB) vượt quá giới hạn tối đa 5000 × 5000 (25.000.000 phần tử).';
       }
     } else if (rowsA !== rowsB || colsA !== colsB) {
       return `Phép toán '${operation}' yêu cầu Ma trận A ([${rowsA}×${colsA}]) và B ([${rowsB}×${colsB}]) có cùng kích thước.`;
@@ -135,8 +136,8 @@ export function parseMatrixText(text) {
     parsed.push(row);
   }
 
-  if (parsed.length * expectedCols > MAX_MATRIX_CELLS) {
-    return { error: 'Ma trận vượt quá giới hạn 1.000.000 phần tử.', matrix: null };
+  if (parsed.length > MAX_MATRIX_DIM || expectedCols > MAX_MATRIX_DIM || parsed.length * expectedCols > MAX_MATRIX_CELLS) {
+    return { error: 'Ma trận vượt quá giới hạn tối đa 5000 × 5000 (25.000.000 phần tử).', matrix: null };
   }
 
   return { error: null, matrix: parsed };

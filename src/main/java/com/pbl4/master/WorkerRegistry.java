@@ -46,6 +46,9 @@ public class WorkerRegistry {
 
         WorkerInfo old = workers.get(info.getWorkerId());
         if (old != null && Objects.equals(old.sessionId, info.sessionId)) {
+            old.setHost(info.getHost());
+            old.setPort(info.getPort());
+            old.machineName = info.machineName;
             old.setLastHeartbeatTime(System.currentTimeMillis());
             old.setStatus(WorkerStatus.ONLINE);
             old.metrics = info.metrics;

@@ -132,4 +132,36 @@ describe('masterApi', () => {
     expect(fetchMock.mock.calls[2][1].method).toBe('POST');
     expect(JSON.parse(fetchMock.mock.calls[2][1].body)).toEqual({ batchId: 'batch-1' });
   });
+
+  it('calls network-info, workers/retarget, and peer/connect endpoints for 2-machine linking', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      headers: { get: () => 'application/json' },
+      json: async () => ({ success: true, connectedCount: 3 }),
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    const api = createMasterApi(8080);
+    await api.getNetworkInfo();
+    expect(fetchMock.mock.calls[0][0]).toContain('/api/network-info');
+    expect(fetchMock.mock.calls[0][1].method).toBe('GET');
+
+    await api.retargetLocalWorkers({ masterHost: '26.1.2.3', masterPort: 5000, workerHost: 'auto' });
+    expect(fetchMock.mock.calls[1][0]).toContain('/api/workers/retarget');
+    expect(fetchMock.mock.calls[1][1].method).toBe('POST');
+    expect(JSON.parse(fetchMock.mock.calls[1][1].body)).toEqual({
+      masterHost: '26.1.2.3',
+      masterPort: 5000,
+      workerHost: 'auto',
+    });
+
+    await api.connectPeerWorkers({ peerHost: '26.1.2.4', peerHttpPort: 8080, masterHost: 'auto' });
+    expect(fetchMock.mock.calls[2][0]).toContain('/api/peer/connect');
+    expect(fetchMock.mock.calls[2][1].method).toBe('POST');
+    expect(JSON.parse(fetchMock.mock.calls[2][1].body)).toEqual({
+      peerHost: '26.1.2.4',
+      peerHttpPort: 8080,
+      masterHost: 'auto',
+    });
+  });
 });

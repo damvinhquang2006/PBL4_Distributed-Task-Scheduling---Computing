@@ -80,6 +80,18 @@ public class Message {
         return msg;
     }
 
+    public static Message retargetMaster(String masterHost, int masterPort, String workerHost) {
+        Message msg = new Message(MessageType.RETARGET_MASTER, "CLUSTER_LINK");
+        java.util.Map<String, Object> payload = new java.util.LinkedHashMap<>();
+        payload.put("masterHost", masterHost);
+        payload.put("masterPort", masterPort);
+        if (workerHost != null && !workerHost.isBlank()) {
+            payload.put("workerHost", workerHost.strip());
+        }
+        msg.setContent(com.pbl4.core.network.JsonUtils.toJson(payload));
+        return msg;
+    }
+
     public String getId() {
         return id;
     }

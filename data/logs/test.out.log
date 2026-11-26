@@ -1,0 +1,7 @@
+===============================================================
+   HE THONG TINH TOAN PHAN TAN VA CAN BANG TAI (MASTER - WORKER)   
+===============================================================
+[MasterApp] Storage engine: configured=DUAL active=DUAL
+[Master] Listening 0.0.0.0:5000
+[MasterHttpServer] REST API Server san sang tai: http://localhost:8080/api/
+[MasterApp] Che do nen (headless) da san sang. Chay .\scripts\stop-all.ps1 hoac Ctrl+C de dung.

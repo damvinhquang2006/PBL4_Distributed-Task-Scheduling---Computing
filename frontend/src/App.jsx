@@ -125,8 +125,9 @@ export default function App() {
               <div>
                 <strong>Master đã sẵn sàng nhưng chưa có Worker nào kết nối (0 Worker online).</strong>{' '}
                 <span>
-                  Trên laptop Master hoặc máy trạm LAN/Radmin, hãy chạy <code>scripts/start-lan-workers.ps1</code> để đăng
-                  ký đội Worker trước khi gửi bài toán.
+                  Chạy <code>.\scripts\run-all.ps1</code> để khởi động trọn gói, hoặc dùng tab{' '}
+                  <strong>2. Quản lý Master–Worker</strong> / lệnh <code>.\scripts\connect-workers.ps1</code> để kết nối
+                  toàn bộ Worker cục bộ hoặc từ máy đối tác.
                 </span>
               </div>
             </div>

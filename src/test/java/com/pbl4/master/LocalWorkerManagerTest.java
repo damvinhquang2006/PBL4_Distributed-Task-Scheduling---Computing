@@ -90,7 +90,7 @@ class LocalWorkerManagerTest {
             existing.start();
             await(() -> master.getRegistry().getAvailableWorkers().size() == 1, 8_000);
 
-            int busyPort = freePort();
+            int busyPort = freeNonEphemeralRange(4);
             try (ServerSocket occupied = new ServerSocket()) {
                 occupied.bind(new InetSocketAddress("127.0.0.1", busyPort));
 
@@ -156,7 +156,7 @@ class LocalWorkerManagerTest {
             // Start second batch and verify MasterServer.stop() cleans up lease and child process
             HttpResponse<String> second = request(client, api + "/local-workers/start", "POST", Map.of(
                     "count", 1,
-                    "startPort", freePort(),
+                    "startPort", freeNonEphemeralRange(2),
                     "machineId", "local-ui",
                     "startPaused", false
             ));
@@ -192,6 +192,29 @@ class LocalWorkerManagerTest {
     private static int freePort() {
         try (ServerSocket socket = new ServerSocket(0)) { return socket.getLocalPort(); }
         catch (Exception e) { throw new IllegalStateException(e); }
+    }
+
+    private static int freeNonEphemeralRange(int count) {
+        for (int base = 26000; base + count < 45000; base += count + 1) {
+            java.util.List<ServerSocket> probes = new java.util.ArrayList<>();
+            boolean allFree = true;
+            try {
+                for (int i = 0; i < count; i++) {
+                    ServerSocket s = new ServerSocket();
+                    s.setReuseAddress(false);
+                    s.bind(new InetSocketAddress("0.0.0.0", base + i));
+                    probes.add(s);
+                }
+            } catch (Exception ignored) {
+                allFree = false;
+            } finally {
+                for (ServerSocket s : probes) {
+                    try { s.close(); } catch (Exception ignored) {}
+                }
+            }
+            if (allFree) return base;
+        }
+        throw new IllegalStateException("No free non-ephemeral port range of size " + count);
     }
 
     private static void await(BooleanSupplier condition, long timeoutMs) throws InterruptedException {

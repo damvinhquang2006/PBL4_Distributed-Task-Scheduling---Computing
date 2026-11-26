@@ -166,6 +166,26 @@ export function createMasterApi(getPort = getStoredApiPort) {
         apiPort: resolvePort(),
       }),
 
+    getNetworkInfo: (opts) => request('/network-info', { ...opts, apiPort: resolvePort() }),
+
+    retargetLocalWorkers: (payload, opts) =>
+      request('/workers/retarget', {
+        method: 'POST',
+        body: payload,
+        timeoutMs: 20000,
+        ...opts,
+        apiPort: resolvePort(),
+      }),
+
+    connectPeerWorkers: (payload, opts) =>
+      request('/peer/connect', {
+        method: 'POST',
+        body: payload,
+        timeoutMs: 25000,
+        ...opts,
+        apiPort: resolvePort(),
+      }),
+
     setPolicy: (policy, opts) =>
       request('/policy', { method: 'POST', body: { policy }, ...opts, apiPort: resolvePort() }),
 

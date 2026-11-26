@@ -27,12 +27,15 @@ public class MasterApp {
         int port = 50;
         int httpPort = 8080;
         boolean autoDemo = false;
+        boolean headless = false;
         String bindHost = "0.0.0.0";
         long timeoutMs = 300_000;
         long attemptTimeoutMs = 60_000;
         long attemptHardTimeoutMs = 180_000;
         long quarantineRestartAfterMs = 10_000;
         String dataDirectory = null;
+        String storageArg = System.getProperty("pbl4.storage.mode", "dual");
+        String sqlitePathArg = System.getProperty("pbl4.sqlite.path");
         String supervisorLock = null, supervisorToken = null;
         long supervisorPid = -1;
         LoadBalancingPolicy policy = LoadBalancingPolicy.ROUND_ROBIN;
@@ -46,6 +49,8 @@ public class MasterApp {
             } else if ("--attemptHardTimeoutSeconds".equals(args[i]) && i + 1 < args.length) { attemptHardTimeoutMs = Long.parseLong(args[++i]) * 1000;
             } else if ("--quarantineRestartSeconds".equals(args[i]) && i + 1 < args.length) { quarantineRestartAfterMs = Long.parseLong(args[++i]) * 1000;
             } else if ("--dataDir".equals(args[i]) && i + 1 < args.length) { dataDirectory = args[++i];
+            } else if ("--storage".equals(args[i]) && i + 1 < args.length) { storageArg = args[++i];
+            } else if ("--sqlitePath".equals(args[i]) && i + 1 < args.length) { sqlitePathArg = args[++i];
             } else if ("--supervisorLock".equals(args[i]) && i + 1 < args.length) { supervisorLock = args[++i];
             } else if ("--supervisorPid".equals(args[i]) && i + 1 < args.length) { supervisorPid = Long.parseLong(args[++i]);
             } else if ("--supervisorToken".equals(args[i]) && i + 1 < args.length) { supervisorToken = args[++i];
@@ -61,6 +66,8 @@ public class MasterApp {
                 httpPort = Integer.parseInt(args[++i]);
             } else if ("--demo".equals(args[i])) {
                 autoDemo = true;
+            } else if ("--headless".equals(args[i])) {
+                headless = true;
             }
         }
 
@@ -72,7 +79,12 @@ public class MasterApp {
             if (timeoutMs <= 0) throw new IllegalArgumentException("job timeout must be positive");
             var thresholds = new com.pbl4.master.scheduler.ResourceThresholds(cpuHigh,cpuLow,ramHigh,ramLow,heapHigh,heapLow);
             Path statePath = dataDirectory == null ? Path.of("data", "master-" + port) : Path.of(dataDirectory);
-            masterServer = new MasterServer(port, bindHost, statePath);
+            com.pbl4.master.store.StorageMode storageMode = com.pbl4.master.store.StorageMode.fromConfig(storageArg);
+            Path sqlitePath = (sqlitePathArg != null && !sqlitePathArg.isBlank()) ? Path.of(sqlitePathArg) : null;
+            masterServer = new MasterServer(port, bindHost, statePath, storageMode, sqlitePath);
+            System.out.printf("[MasterApp] Storage engine: configured=%s active=%s%n",
+                    masterServer.getStorageStatus().get("configuredMode"),
+                    masterServer.getStorageStatus().get("activeMode"));
             masterServer.setJobTimeoutMs(timeoutMs);
             masterServer.setAttemptTimeoutMs(attemptTimeoutMs);
             masterServer.setAttemptHardTimeoutMs(attemptHardTimeoutMs);
@@ -85,6 +97,10 @@ public class MasterApp {
                 httpServer.start();
             } catch (Exception e) {
                 System.err.printf("[MasterApp] Khong the khoi dong Web API tren port %d: %s%n", httpPort, e.getMessage());
+                if (headless) {
+                    masterServer.stop();
+                    System.exit(1);
+                }
             }
 
             Runtime.getRuntime().addShutdownHook(new Thread(() -> {
@@ -118,6 +134,8 @@ public class MasterApp {
             if (autoDemo) {
                 runAutomatedDemo();
                 System.exit(0);
+            } else if (headless) {
+                runHeadlessLoop();
             } else {
                 runInteractiveConsole();
             }
@@ -125,6 +143,21 @@ public class MasterApp {
         } catch (IOException e) {
             System.err.printf("Loi khong the mo Server tren port %d: %s%n", port, e.getMessage());
             System.err.println("Goi y: Neu port 50 bi gioi han tren he thong cua ban, co the chay voi tham so: --port 5000");
+            if (headless) {
+                System.exit(1);
+            }
+        }
+    }
+
+    public static void runHeadlessLoop() {
+        System.out.println("[MasterApp] Che do nen (headless) da san sang. Chay .\\scripts\\stop-all.ps1 hoac Ctrl+C de dung.");
+        while (masterServer != null && masterServer.isRunning()) {
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                break;
+            }
         }
     }
 
@@ -166,6 +199,11 @@ public class MasterApp {
             System.out.println("---------------------------------------------------------------------");
             System.out.print("Vui long chon chuc nang (0-5): ");
 
+            if (!scanner.hasNextLine()) {
+                System.out.println("\n[MasterApp] Khong phat hien console tuong tac (stdin EOF); chuyen sang che do nen (headless).");
+                runHeadlessLoop();
+                return;
+            }
             String choice = scanner.nextLine().trim();
             switch (choice) {
                 case "1":

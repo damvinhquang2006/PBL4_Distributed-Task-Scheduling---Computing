@@ -103,11 +103,12 @@ describe('App Navigation & Theme', () => {
     expect(screen.getByRole('tab', { name: /3\. Benchmark \(1 vs N\)/i })).toBeInTheDocument();
     expect(screen.getByRole('tab', { name: /4\. Job, Kết quả & Failover/i })).toBeInTheDocument();
 
-    // Default tab 1 content + 30x30 preset + Starter diagram reflects selected topOp
+    // Default tab 1 content + 30x30 preset + no Starter mode
     expect(screen.getByText(/1\. Cấu hình & Dữ liệu đầu vào/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Tính toán trên ma trận cỡ nhỏ & vừa/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Tính toán trên ma trận cỡ lớn/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '30×30' })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /Biểu Thức Số Học Song Song/i }));
-    expect(screen.getByText('Master gộp (*)')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Biểu Thức Số Học Song Song/i })).not.toBeInTheDocument();
 
     // Switch to Tab 2 (Cluster Management) and verify null-safe metrics + empty filter state
     fireEvent.click(screen.getByRole('tab', { name: /2\. Quản lý Master–Worker/i }));
@@ -250,9 +251,11 @@ describe('Worker Management, Safe Rename & Live DisplayName Sync', () => {
     expect(within(clusterPanel).getByText('job1-task-01')).toBeInTheDocument();
     expect(within(clusterPanel).getByText('job1-task-02')).toBeInTheDocument();
 
-    // Panel 1: start 5 local workers in Warm Standby
+    // Panel 1: start 5 local workers in Warm Standby (no displayNamePrefix or CPU warning)
+    expect(within(clusterPanel).queryByLabelText(/Tiền tố tên/i)).not.toBeInTheDocument();
+    expect(within(clusterPanel).queryByText(/Cảnh báo CPU dùng chung/i)).not.toBeInTheDocument();
+    expect(within(clusterPanel).queryByText(/Kết nối Cụm 2 Máy 1 Lượt/i)).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: '+5' }));
-    fireEvent.change(screen.getByLabelText(/Tiền tố tên/i), { target: { value: 'DemoNode' } });
     fireEvent.click(screen.getByLabelText(/Khởi động ở trạng thái Tạm dừng/i));
     fireEvent.click(screen.getByRole('button', { name: /Khởi động 5 Worker cục bộ/i }));
 
@@ -263,7 +266,6 @@ describe('Worker Management, Safe Rename & Live DisplayName Sync', () => {
         count: 5,
         machineId: 'demo-a',
         startPaused: true,
-        displayNamePrefix: 'DemoNode',
       });
     });
 
@@ -563,9 +565,12 @@ describe('Worker Management, Safe Rename & Live DisplayName Sync', () => {
     render(<App />);
 
     // Switch to Async large-scale mode on Tab 1 and submit a large matrix job
-    fireEvent.click(screen.getByRole('button', { name: /Quy mô lớn \(tới 50\.000\.000 phần tử/i }));
-    fireEvent.click(screen.getByRole('button', { name: '7071×7071' }));
-    expect(screen.getByLabelText('Dòng A').value).toBe('7071');
+    fireEvent.click(screen.getByRole('button', { name: /Tính toán trên ma trận cỡ lớn/i }));
+    fireEvent.click(screen.getByRole('button', { name: '5000×5000' }));
+    expect(screen.getByLabelText('Dòng A').value).toBe('5000');
+    expect(screen.getByLabelText('Cột A').value).toBe('5000');
+    expect(screen.getByLabelText('Dòng B').value).toBe('5000');
+    expect(screen.getByLabelText('Cột B').value).toBe('5000');
 
     fireEvent.click(screen.getByRole('button', { name: '100×100' }));
     fireEvent.click(screen.getByRole('button', { name: /Gửi Job Bất đồng bộ/i }));
@@ -578,9 +583,10 @@ describe('Worker Management, Safe Rename & Live DisplayName Sync', () => {
     expect(screen.queryByText('Min (mẫu)')).not.toBeInTheDocument();
     expect(screen.queryByText('Max (mẫu)')).not.toBeInTheDocument();
 
-    // Switch to Tab 2 and Tab 3, then return to Tab 1 -> state and results must remain intact
+    // Switch to Tab 2 and Tab 3 (verify Chạy 1 mốc tùy chọn is removed), then return to Tab 1 -> state and results must remain intact
     fireEvent.click(screen.getByRole('tab', { name: /2\. Quản lý Master–Worker/i }));
     fireEvent.click(screen.getByRole('tab', { name: /3\. Benchmark \(1 vs N\)/i }));
+    expect(screen.queryByRole('button', { name: /Chạy 1 mốc tùy chọn/i })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('tab', { name: /1\. Giải bài toán/i }));
 
     expect(screen.getByLabelText('Dòng A').value).toBe('100');

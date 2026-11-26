@@ -1,18 +1,17 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Download, Gauge, Play, RotateCcw, Square, Trash2 } from 'lucide-react';
+import { Gauge, Play, RotateCcw, Square, Trash2 } from 'lucide-react';
 import { ExecutionTimeBarChart, SpeedupEfficiencyChart } from '../components/SvgCharts';
 import { formatDurationMs, formatTimestamp, resolveWorkerLabel } from '../utils/formatters';
-import { downloadTextFile } from '../utils/matrixHelpers';
 
 const HISTORY_STORAGE_KEY = 'pbl4-benchmark-history';
 
 const PROBLEM_TYPES = [
-  { id: 'matrix_multiply', label: 'Nhân ma trận (matrix_multiply)', group: 'Ma trận', maxSize: 7071 },
-  { id: 'matrix_add', label: 'Cộng ma trận (matrix_add)', group: 'Ma trận', maxSize: 7071 },
-  { id: 'matrix_inverse', label: 'Nghịch đảo ma trận (matrix_inverse)', group: 'Ma trận', maxSize: 7071 },
-  { id: 'matrix_transpose', label: 'Chuyển vị ma trận (matrix_transpose)', group: 'Ma trận', maxSize: 7071 },
-  { id: 'matrix_det', label: 'Định thức ma trận (matrix_det)', group: 'Ma trận', maxSize: 7071 },
-  { id: 'matrix_rank', label: 'Hạng ma trận (matrix_rank)', group: 'Ma trận', maxSize: 7071 },
+  { id: 'matrix_multiply', label: 'Nhân ma trận (matrix_multiply)', group: 'Ma trận', maxSize: 5000 },
+  { id: 'matrix_add', label: 'Cộng ma trận (matrix_add)', group: 'Ma trận', maxSize: 5000 },
+  { id: 'matrix_inverse', label: 'Nghịch đảo ma trận (matrix_inverse)', group: 'Ma trận', maxSize: 5000 },
+  { id: 'matrix_transpose', label: 'Chuyển vị ma trận (matrix_transpose)', group: 'Ma trận', maxSize: 5000 },
+  { id: 'matrix_det', label: 'Định thức ma trận (matrix_det)', group: 'Ma trận', maxSize: 5000 },
+  { id: 'matrix_rank', label: 'Hạng ma trận (matrix_rank)', group: 'Ma trận', maxSize: 5000 },
   { id: 'graph_dijkstra', label: 'Đồ thị All-Pairs Dijkstra (graph_dijkstra)', group: 'Đồ thị', maxSize: 800 },
 ];
 
@@ -29,9 +28,7 @@ function loadHistory() {
 export function BenchmarkPage({ cluster, api, onRefresh, onNotify }) {
   const [problemType, setProblemType] = useState('matrix_multiply');
   const [size, setSize] = useState(150);
-  const [benchMode, setBenchMode] = useState('compare'); // 'compare' | 'single'
   const [selectedMilestones, setSelectedMilestones] = useState([1, 0]); // 0 = all online
-  const [singleWorkerCount, setSingleWorkerCount] = useState(0);
   const [compareSequential, setCompareSequential] = useState(true);
 
   const [running, setRunning] = useState(false);
@@ -100,17 +97,14 @@ export function BenchmarkPage({ cluster, api, onRefresh, onNotify }) {
     if (problemType === 'graph_dijkstra' && num > 800) {
       return 'Bài toán đồ thị Dijkstra hỗ trợ tối đa 800 đỉnh để đảm bảo hiệu năng.';
     }
-    if (problemType !== 'graph_dijkstra' && num * num > 50_000_000) {
-      return 'Kích thước ma trận tối đa 50.000.000 phần tử (tối đa 7071 × 7071).';
+    if (problemType !== 'graph_dijkstra' && (num > 5000 || num * num > 25_000_000)) {
+      return 'Kích thước ma trận tối đa 5000 × 5000 (25.000.000 phần tử mỗi ma trận).';
     }
     return null;
   }, [problemType, size]);
 
   // Compute deduplicated list of worker counts to execute in compare mode
   const effectiveSteps = useMemo(() => {
-    if (benchMode === 'single') {
-      return [Number(singleWorkerCount) || 0];
-    }
     const maxW = Math.max(1, onlineWorkers);
     const resolved = new Set();
     for (const m of selectedMilestones) {
@@ -122,7 +116,7 @@ export function BenchmarkPage({ cluster, api, onRefresh, onNotify }) {
     }
     if (resolved.size === 0) resolved.add(1);
     return Array.from(resolved).sort((a, b) => a - b);
-  }, [benchMode, selectedMilestones, singleWorkerCount, onlineWorkers]);
+  }, [selectedMilestones, onlineWorkers]);
 
   const toggleMilestone = (val) => {
     setSelectedMilestones((prev) => {
@@ -232,33 +226,6 @@ export function BenchmarkPage({ cluster, api, onRefresh, onNotify }) {
     return items;
   }, [currentRunResults]);
 
-  const exportCsv = () => {
-    if (history.length === 0) return;
-    const header = 'timestamp,problemType,size,workerCount,sequentialTimeMs,distributedTimeMs,speedup,efficiency';
-    const rows = history.map((h) =>
-      [
-        h.timestamp || '',
-        h.problemType,
-        h.size,
-        h.workerCount,
-        h.sequentialTimeMs ?? '',
-        h.distributedTimeMs,
-        h.speedup ?? '',
-        h.efficiency ?? '',
-      ].join(',')
-    );
-    downloadTextFile(`benchmark-history-${Date.now()}.csv`, [header, ...rows].join('\n'));
-  };
-
-  const exportJson = () => {
-    if (history.length === 0) return;
-    downloadTextFile(
-      `benchmark-history-${Date.now()}.json`,
-      JSON.stringify(history, null, 2),
-      'application/json;charset=utf-8;'
-    );
-  };
-
   return (
     <div className="grid-2">
       {/* Left Column: Setup */}
@@ -320,76 +287,35 @@ export function BenchmarkPage({ cluster, api, onRefresh, onNotify }) {
         </div>
 
         <div className="form-group">
-          <span className="form-label">3. Chế độ Benchmark</span>
-          <div className="segmented" style={{ width: '100%' }}>
+          <span className="form-label">
+            <span>3. Chế độ Benchmark — Tự động 1 vs N Worker ({onlineWorkers} online)</span>
+            <span className="mono">{effectiveSteps.length} bước</span>
+          </span>
+          <div className="chip-row">
+            {milestoneOptions.map((cnt) => (
+              <button
+                key={cnt}
+                type="button"
+                className={`chip ${selectedMilestones.includes(cnt) ? 'active' : ''}`}
+                disabled={running || (onlineWorkers > 0 && cnt > onlineWorkers)}
+                onClick={() => toggleMilestone(cnt)}
+              >
+                {cnt} Worker
+              </button>
+            ))}
             <button
               type="button"
-              className={`segmented-btn ${benchMode === 'compare' ? 'active' : ''}`}
-              style={{ flex: 1, justifyContent: 'center' }}
+              className={`chip ${selectedMilestones.includes(0) ? 'active' : ''}`}
               disabled={running}
-              onClick={() => setBenchMode('compare')}
+              onClick={() => toggleMilestone(0)}
             >
-              Tự động 1 vs N Worker
+              Tất cả online ({onlineWorkers})
             </button>
-            <button
-              type="button"
-              className={`segmented-btn ${benchMode === 'single' ? 'active' : ''}`}
-              style={{ flex: 1, justifyContent: 'center' }}
-              disabled={running}
-              onClick={() => setBenchMode('single')}
-            >
-              Chạy 1 mốc tùy chọn
-            </button>
+          </div>
+          <div className="muted" style={{ fontSize: 11 }}>
+            Sẽ chạy tuần tự qua các mốc: <strong className="mono">{effectiveSteps.join(', ')}</strong> Worker.
           </div>
         </div>
-
-        {benchMode === 'compare' ? (
-          <div className="form-group">
-            <span className="form-label">
-              <span>Các mốc số lượng Worker ({onlineWorkers} online)</span>
-              <span className="mono">{effectiveSteps.length} bước</span>
-            </span>
-            <div className="chip-row">
-              {milestoneOptions.map((cnt) => (
-                <button
-                  key={cnt}
-                  type="button"
-                  className={`chip ${selectedMilestones.includes(cnt) ? 'active' : ''}`}
-                  disabled={running || (onlineWorkers > 0 && cnt > onlineWorkers)}
-                  onClick={() => toggleMilestone(cnt)}
-                >
-                  {cnt} Worker
-                </button>
-              ))}
-              <button
-                type="button"
-                className={`chip ${selectedMilestones.includes(0) ? 'active' : ''}`}
-                disabled={running}
-                onClick={() => toggleMilestone(0)}
-              >
-                Tất cả online ({onlineWorkers})
-              </button>
-            </div>
-            <div className="muted" style={{ fontSize: 11 }}>
-              Sẽ chạy tuần tự qua các mốc: <strong className="mono">{effectiveSteps.join(', ')}</strong> Worker.
-            </div>
-          </div>
-        ) : (
-          <div className="form-group">
-            <label className="form-label" htmlFor="bench-single-workers">
-              Số lượng Worker tham gia (0 = toàn bộ online)
-            </label>
-            <input
-              id="bench-single-workers"
-              type="number"
-              min={0}
-              className="input"
-              value={singleWorkerCount}
-              onChange={(e) => setSingleWorkerCount(Number(e.target.value))}
-              disabled={running}
-            />
-          </div>
-        )}
 
         <label className="inline-control" style={{ marginBottom: 14, cursor: 'pointer' }}>
           <input
@@ -534,12 +460,6 @@ export function BenchmarkPage({ cluster, api, onRefresh, onNotify }) {
               <p className="card-subtitle">Lưu tự động trên trình duyệt (localStorage)</p>
             </div>
             <div className="chip-row">
-              <button type="button" className="btn btn-sm" disabled={history.length === 0} onClick={exportCsv}>
-                <Download size={13} /> Xuất CSV
-              </button>
-              <button type="button" className="btn btn-sm" disabled={history.length === 0} onClick={exportJson}>
-                <Download size={13} /> Xuất JSON
-              </button>
               <button
                 type="button"
                 className="btn btn-sm btn-danger"

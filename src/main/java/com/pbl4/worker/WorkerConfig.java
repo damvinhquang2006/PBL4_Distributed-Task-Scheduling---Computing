@@ -1,5 +1,8 @@
 package com.pbl4.worker;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import java.nio.file.Path;
+
 /**
  * Cấu hình kết nối và tài nguyên cho một Worker Node.
  */
@@ -48,12 +51,19 @@ public class WorkerConfig {
     public void setDemoDelay(boolean value) { demoDelay = value; }
     public boolean isStartPaused() { return startPaused; }
     public void setStartPaused(boolean value) { startPaused = value; }
-    private String host = "127.0.0.1";
+    private volatile String host = "127.0.0.1";
     private int port;
-    private String masterHost = "127.0.0.1";
-    private int masterPort = 50;
+    private volatile String masterHost = "127.0.0.1";
+    private volatile int masterPort = 50;
     private int capacity = 1;
     private int heartbeatIntervalSeconds = 3;
+    @JsonIgnore
+    private Path activeWorkersDir;
+
+    @JsonIgnore
+    public Path getActiveWorkersDir() { return activeWorkersDir; }
+    @JsonIgnore
+    public void setActiveWorkersDir(Path value) { activeWorkersDir = value; }
 
     public WorkerConfig() {
     }

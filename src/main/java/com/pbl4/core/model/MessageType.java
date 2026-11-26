@@ -27,5 +27,8 @@ public enum MessageType {
     SET_WORKER_STATE,
     
     /** Lenh dung Worker */
-    SHUTDOWN, CANCEL_TASK, CANCEL_ACK, TASK_PROGRESS, RESTART_PROCESS_GROUP, RESTART_ACK
+    SHUTDOWN, CANCEL_TASK, CANCEL_ACK, TASK_PROGRESS, RESTART_PROCESS_GROUP, RESTART_ACK,
+
+    /** Chuyen huong Worker sang Master moi trong luc dang chay */
+    RETARGET_MASTER, RETARGET_ACK
 }

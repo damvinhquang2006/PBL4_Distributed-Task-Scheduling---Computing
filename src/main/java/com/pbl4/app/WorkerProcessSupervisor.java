@@ -84,8 +84,15 @@ public final class WorkerProcessSupervisor {
                                  Path ownershipFile, SupervisorLease lease, boolean startPaused) throws Exception {
         String java = Path.of(System.getProperty("java.home"), "bin",
             System.getProperty("os.name", "").toLowerCase(Locale.ROOT).contains("win") ? "java.exe" : "java").toString();
-        List<String> command = new ArrayList<>(List.of(java, "-cp", System.getProperty("java.class.path"),
-            WorkerClusterLauncher.class.getName()));
+        List<String> command = new ArrayList<>();
+        command.add(java);
+        String activeWorkersDir = System.getProperty(com.pbl4.worker.LocalActiveWorkerRegistry.SYS_PROP_DIR);
+        if (activeWorkersDir != null && !activeWorkersDir.isBlank()) {
+            command.add("-D" + com.pbl4.worker.LocalActiveWorkerRegistry.SYS_PROP_DIR + "=" + activeWorkersDir);
+        }
+        command.add("-cp");
+        command.add(System.getProperty("java.class.path"));
+        command.add(WorkerClusterLauncher.class.getName());
         add(command, "--count", group.count()); add(command, "--startPort", group.firstPort());
         add(command, "--host", host); add(command, "--bindHost", bindHost);
         add(command, "--masterHost", masterHost); add(command, "--masterPort", masterPort);
