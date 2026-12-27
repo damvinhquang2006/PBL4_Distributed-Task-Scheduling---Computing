@@ -1,13 +1,13 @@
 package com.pbl4.worker.executor;
 
-import com.pbl4.computing.graph.Graph;
-import com.pbl4.computing.graph.ShortestPathAlgorithms;
-import com.pbl4.computing.matrix.Matrix;
-import com.pbl4.computing.matrix.MatrixGenerators;
-import com.pbl4.computing.matrix.MatrixOperations;
-import com.pbl4.core.model.Task;
-import com.pbl4.core.model.TaskResult;
-import com.pbl4.core.network.JsonUtils;
+import com.pbl4.algorithm.graph.Graph;
+import com.pbl4.algorithm.graph.ShortestPathAlgorithms;
+import com.pbl4.algorithm.matrix.Matrix;
+import com.pbl4.algorithm.matrix.MatrixGenerators;
+import com.pbl4.algorithm.matrix.MatrixOperations;
+import com.pbl4.model.entity.Task;
+import com.pbl4.model.entity.TaskResult;
+import com.pbl4.common.util.JsonUtils;
 
 import java.util.List;
 import java.util.Map;
@@ -750,15 +750,15 @@ public class TaskExecutor {
             int r = startRow + i;
             if (i < partialResult.length) {
                 for (int j = 0; j < sampleCols; j++) {
-                    double a = com.pbl4.master.http.MasterHttpServer.generateCellValue(typeA, seedA, r, j, minA, maxA, valA);
-                    double b = com.pbl4.master.http.MasterHttpServer.generateCellValue(typeB, seedB, r, j, minB, maxB, valB);
+                    double a = MatrixGenerators.generateCellValue(typeA, seedA, r, j, minA, maxA, valA);
+                    double b = MatrixGenerators.generateCellValue(typeB, seedB, r, j, minB, maxB, valB);
                     double res = switch (op.toLowerCase()) {
                         case "+" -> a + b;
                         case "-" -> a - b;
                         case "%" -> b != 0 ? a % b : 0;
                         case "x", "*" -> a * b;
                         case "scalar" -> a * scalar;
-                        case "t" -> com.pbl4.master.http.MasterHttpServer.generateCellValue(typeA, seedA, j, r, minA, maxA, valA);
+                        case "t" -> MatrixGenerators.generateCellValue(typeA, seedA, j, r, minA, maxA, valA);
                         case "inv" -> (r == j) ? (1.0 / Math.max(1.0, a)) : 0.0;
                         case "det" -> "identity".equalsIgnoreCase(typeA) ? 1.0 : 0.0;
                         case "rank" -> Math.min(rowsA, colsA);

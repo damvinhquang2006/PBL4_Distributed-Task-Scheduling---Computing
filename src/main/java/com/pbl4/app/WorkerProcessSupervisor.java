@@ -1,5 +1,7 @@
 package com.pbl4.app;
 
+import com.pbl4.common.process.SupervisorLease;
+
 import java.nio.file.Path;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
@@ -86,9 +88,9 @@ public final class WorkerProcessSupervisor {
             System.getProperty("os.name", "").toLowerCase(Locale.ROOT).contains("win") ? "java.exe" : "java").toString();
         List<String> command = new ArrayList<>();
         command.add(java);
-        String activeWorkersDir = System.getProperty(com.pbl4.worker.LocalActiveWorkerRegistry.SYS_PROP_DIR);
+        String activeWorkersDir = System.getProperty(com.pbl4.worker.registry.LocalActiveWorkerRegistry.SYS_PROP_DIR);
         if (activeWorkersDir != null && !activeWorkersDir.isBlank()) {
-            command.add("-D" + com.pbl4.worker.LocalActiveWorkerRegistry.SYS_PROP_DIR + "=" + activeWorkersDir);
+            command.add("-D" + com.pbl4.worker.registry.LocalActiveWorkerRegistry.SYS_PROP_DIR + "=" + activeWorkersDir);
         }
         command.add("-cp");
         command.add(System.getProperty("java.class.path"));

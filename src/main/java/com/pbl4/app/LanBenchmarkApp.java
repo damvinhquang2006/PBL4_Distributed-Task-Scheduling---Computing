@@ -1,8 +1,10 @@
 package com.pbl4.app;
 
-import com.pbl4.computing.matrix.*;
-import com.pbl4.core.model.LoadBalancingPolicy;
-import com.pbl4.master.MasterServer;
+import com.pbl4.algorithm.matrix.Matrix;
+import com.pbl4.algorithm.matrix.MatrixOperations;
+
+import com.pbl4.model.enums.LoadBalancingPolicy;
+import com.pbl4.master.controller.MasterServer;
 import java.util.*;
 
 /** Run on laptop A instead of MasterApp; repeat with A-only, B-only and A+B Workers. */

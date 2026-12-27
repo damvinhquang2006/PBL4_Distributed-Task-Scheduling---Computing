@@ -12,7 +12,7 @@ import { MetricBar } from '../components/MetricBar';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { formatDurationMs, formatNumber, formatTimestamp, resolveWorkerLabel, shortHash } from '../utils/formatters';
 
-const JOB_STATUSES = ['ALL', 'RUNNING', 'RECOVERING', 'COMPLETED', 'FAILED', 'CANCELLED'];
+const JOB_STATUSES = ['ALL', 'RUNNING', 'COMPLETED', 'FAILED', 'CANCELLED'];
 
 export function JobsTelemetryPage({
   cluster,
@@ -261,6 +261,15 @@ export function JobsTelemetryPage({
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                   <StatusBadge status={jobProgress.status} />
+                  {jobProgress.status === 'RUNNING' && (
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-danger"
+                      onClick={() => setCancelTarget(jobProgress)}
+                    >
+                      <XCircle size={13} /> Hủy Job
+                    </button>
+                  )}
                   <button type="button" className="btn btn-sm" onClick={fetchProgress} title="Làm mới tiến độ">
                     <RefreshCw size={13} />
                   </button>
@@ -389,7 +398,6 @@ export function JobsTelemetryPage({
                               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                                 <MetricBar label="CPU" value={w.metrics?.cpu} compact />
                                 <MetricBar label="RAM" value={w.metrics?.ram} compact />
-                                <MetricBar label="Heap" value={w.metrics?.heap} compact />
                               </div>
                             </td>
                           </tr>
@@ -404,7 +412,7 @@ export function JobsTelemetryPage({
             {/* 3. Failover Events */}
             <div className="card">
               <div className="card-header">
-                <h2 className="card-title">Nhật ký Failover ({sortedFailoverEvents.length})</h2>
+                <h2 className="card-title">Lịch sử Failover &amp; Giao lại Task ({sortedFailoverEvents.length})</h2>
               </div>
 
               {sortedFailoverEvents.length === 0 ? (

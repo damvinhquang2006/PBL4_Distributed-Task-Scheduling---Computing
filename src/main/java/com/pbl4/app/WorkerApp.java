@@ -1,7 +1,7 @@
 package com.pbl4.app;
 
-import com.pbl4.worker.WorkerConfig;
-import com.pbl4.worker.WorkerNode;
+import com.pbl4.common.config.WorkerConfig;
+import com.pbl4.worker.runtime.WorkerNode;
 
 import java.io.IOException;
 

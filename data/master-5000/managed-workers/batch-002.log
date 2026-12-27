@@ -568,3 +568,20 @@
 [Worker] REGISTERED desktop-qbgbflp-worker-11 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5203 -> Master 127.0.0.1:5000
 [Worker] REGISTERED desktop-qbgbflp-worker-09 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5201 -> Master 127.0.0.1:5000
 [WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 3/3 | opened 3/3
+[WorkerCluster] laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | opened=3/3 | ports=5208-5210 | compute limit=15 | Master=127.0.0.1:5000
+[WorkerCluster] Waiting for REGISTER_ACK; opened ports are not confirmed registrations.
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 0/3 | opened 3/3
+[Worker] REGISTERED desktop-qbgbflp-worker-12 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5209 -> Master 127.0.0.1:5000
+[Worker] REGISTERED desktop-qbgbflp-worker-11 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5208 -> Master 127.0.0.1:5000
+[Worker] REGISTERED desktop-qbgbflp-worker-13 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5210 -> Master 127.0.0.1:5000
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 3/3 | opened 3/3
+[desktop-qbgbflp-worker-11]  |-- [Buoc 1/5] Nhan lat cat A [12 x 100] (startRow=88) va ma tran B [100 x 100]... OK
+[desktop-qbgbflp-worker-11]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [12 x 100]... OK
+[desktop-qbgbflp-worker-11]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
+[desktop-qbgbflp-worker-11]  |    |-- Tien do: [----------]   8% (Dong 1/12 hoan tat)
+[desktop-qbgbflp-worker-11]  |    |-- Tien do: [===-------]  33% (Dong 4/12 hoan tat)
+[desktop-qbgbflp-worker-11]  |    |-- Tien do: [=====-----]  58% (Dong 7/12 hoan tat)
+[desktop-qbgbflp-worker-11]  |    |-- Tien do: [========--]  83% (Dong 10/12 hoan tat)
+[desktop-qbgbflp-worker-11]  |    |-- Tien do: [==========] 100% (Dong 12/12 hoan tat)
+[desktop-qbgbflp-worker-11]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 12 dong!... OK
+[desktop-qbgbflp-worker-11]  |-- [Buoc 5/5] Dong goi lat cat C_slice [12 x 100] vao TaskResult... OK

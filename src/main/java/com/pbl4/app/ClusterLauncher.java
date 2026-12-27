@@ -1,9 +1,9 @@
 package com.pbl4.app;
 
-import com.pbl4.master.MasterServer;
-import com.pbl4.worker.WorkerConfig;
-import com.pbl4.worker.WorkerNode;
-import com.pbl4.worker.WorkerRuntime;
+import com.pbl4.master.controller.MasterServer;
+import com.pbl4.common.config.WorkerConfig;
+import com.pbl4.worker.runtime.WorkerNode;
+import com.pbl4.worker.runtime.WorkerRuntime;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -2,119 +2,57 @@
 [WorkerCluster] laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | opened=3/3 | ports=5101-5103 | compute limit=15 | Master=127.0.0.1:5000
 [WorkerCluster] Waiting for REGISTER_ACK; opened ports are not confirmed registrations.
 [WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 0/3 | opened 3/3
-[Worker] REGISTERED desktop-qbgbflp-worker-03 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5103 -> Master 127.0.0.1:5000
 [Worker] REGISTERED desktop-qbgbflp-worker-01 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5101 -> Master 127.0.0.1:5000
 [Worker] REGISTERED desktop-qbgbflp-worker-02 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5102 -> Master 127.0.0.1:5000
+[Worker] REGISTERED desktop-qbgbflp-worker-03 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5103 -> Master 127.0.0.1:5000
 [WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 3/3 | opened 3/3
-[desktop-qbgbflp-worker-01]  |-- [Zero-Copy] Hoan thanh X [0..84)/500 dong
-[desktop-qbgbflp-worker-03]  |-- [Zero-Copy] Hoan thanh X [168..251)/500 dong
-[desktop-qbgbflp-worker-02]  |-- [Zero-Copy] Hoan thanh X [84..168)/500 dong
-[desktop-qbgbflp-worker-02]  |-- [Zero-Copy] Hoan thanh X [334..417)/500 dong
-[desktop-qbgbflp-worker-01]  |-- [Zero-Copy] Hoan thanh X [251..334)/500 dong
-[desktop-qbgbflp-worker-03]  |-- [Zero-Copy] Hoan thanh X [417..500)/500 dong
-[desktop-qbgbflp-worker-01]  |-- [Buoc 1/5] Nhan lat cat A [150 x 300] (startRow=0) va ma tran B [300 x 300]... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [150 x 300]... OK
+[desktop-qbgbflp-worker-03]  |-- [Buoc 1/5] Nhan lat cat A [3 x 20] (startRow=8) va ma tran B [20 x 20]... OK
+[desktop-qbgbflp-worker-02]  |-- [Buoc 1/5] Nhan lat cat A [4 x 20] (startRow=4) va ma tran B [20 x 20]... OK
+[desktop-qbgbflp-worker-02]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [4 x 20]... OK
+[desktop-qbgbflp-worker-01]  |-- [Buoc 1/5] Nhan lat cat A [4 x 20] (startRow=0) va ma tran B [20 x 20]... OK
+[desktop-qbgbflp-worker-01]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [4 x 20]... OK
 [desktop-qbgbflp-worker-01]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
-[desktop-qbgbflp-worker-01]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 150 dong!... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 5/5] Dong goi lat cat C_slice [150 x 300] vao TaskResult... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 1/5] Nhan lat cat A [150 x 300] (startRow=150) va ma tran B [300 x 300]... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [150 x 300]... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
-[desktop-qbgbflp-worker-01]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 150 dong!... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 5/5] Dong goi lat cat C_slice [150 x 300] vao TaskResult... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 1/5] Nhan lat cat A [50 x 300] (startRow=100) va ma tran B [300 x 300]... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [50 x 300]... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
-[desktop-qbgbflp-worker-03]  |-- [Buoc 1/5] Nhan lat cat A [50 x 300] (startRow=50) va ma tran B [300 x 300]... OK
-[desktop-qbgbflp-worker-03]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [50 x 300]... OK
-[desktop-qbgbflp-worker-02]  |-- [Buoc 1/5] Nhan lat cat A [50 x 300] (startRow=0) va ma tran B [300 x 300]... OK
-[desktop-qbgbflp-worker-02]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [50 x 300]... OK
-[desktop-qbgbflp-worker-02]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
+[desktop-qbgbflp-worker-03]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [3 x 20]... OK
 [desktop-qbgbflp-worker-03]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
-[desktop-qbgbflp-worker-01]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 50 dong!... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 5/5] Dong goi lat cat C_slice [50 x 300] vao TaskResult... OK
-[desktop-qbgbflp-worker-03]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 50 dong!... OK
-[desktop-qbgbflp-worker-02]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 50 dong!... OK
-[desktop-qbgbflp-worker-02]  |-- [Buoc 5/5] Dong goi lat cat C_slice [50 x 300] vao TaskResult... OK
-[desktop-qbgbflp-worker-03]  |-- [Buoc 5/5] Dong goi lat cat C_slice [50 x 300] vao TaskResult... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 1/5] Nhan lat cat A [50 x 300] (startRow=200) va ma tran B [300 x 300]... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [50 x 300]... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
-[desktop-qbgbflp-worker-02]  |-- [Buoc 1/5] Nhan lat cat A [50 x 300] (startRow=150) va ma tran B [300 x 300]... OK
-[desktop-qbgbflp-worker-02]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [50 x 300]... OK
 [desktop-qbgbflp-worker-02]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
-[desktop-qbgbflp-worker-03]  |-- [Buoc 1/5] Nhan lat cat A [50 x 300] (startRow=250) va ma tran B [300 x 300]... OK
-[desktop-qbgbflp-worker-03]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [50 x 300]... OK
+[desktop-qbgbflp-worker-01]  |    |-- Tien do: [==--------]  25% (Dong 1/4 hoan tat)
+[desktop-qbgbflp-worker-03]  |    |-- Tien do: [===-------]  33% (Dong 1/3 hoan tat)
+[desktop-qbgbflp-worker-02]  |    |-- Tien do: [==--------]  25% (Dong 1/4 hoan tat)
+[desktop-qbgbflp-worker-01]  |    |-- Tien do: [=====-----]  50% (Dong 2/4 hoan tat)
+[desktop-qbgbflp-worker-03]  |    |-- Tien do: [======----]  67% (Dong 2/3 hoan tat)
+[desktop-qbgbflp-worker-02]  |    |-- Tien do: [=====-----]  50% (Dong 2/4 hoan tat)
+[desktop-qbgbflp-worker-01]  |    |-- Tien do: [=======---]  75% (Dong 3/4 hoan tat)
+[desktop-qbgbflp-worker-03]  |    |-- Tien do: [==========] 100% (Dong 3/3 hoan tat)
+[desktop-qbgbflp-worker-02]  |    |-- Tien do: [=======---]  75% (Dong 3/4 hoan tat)
+[desktop-qbgbflp-worker-01]  |    |-- Tien do: [==========] 100% (Dong 4/4 hoan tat)
+[desktop-qbgbflp-worker-01]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 4 dong!... OK
+[desktop-qbgbflp-worker-03]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 3 dong!... OK
+[desktop-qbgbflp-worker-03]  |-- [Buoc 5/5] Dong goi lat cat C_slice [3 x 20] vao TaskResult... OK
+[desktop-qbgbflp-worker-02]  |    |-- Tien do: [==========] 100% (Dong 4/4 hoan tat)
+[desktop-qbgbflp-worker-02]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 4 dong!... OK
+[desktop-qbgbflp-worker-01]  |-- [Buoc 5/5] Dong goi lat cat C_slice [4 x 20] vao TaskResult... OK
+[desktop-qbgbflp-worker-02]  |-- [Buoc 5/5] Dong goi lat cat C_slice [4 x 20] vao TaskResult... OK
+[desktop-qbgbflp-worker-03]  |-- [Buoc 1/5] Nhan lat cat A [3 x 20] (startRow=17) va ma tran B [20 x 20]... OK
+[desktop-qbgbflp-worker-03]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [3 x 20]... OK
 [desktop-qbgbflp-worker-03]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
-[desktop-qbgbflp-worker-01]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 50 dong!... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 5/5] Dong goi lat cat C_slice [50 x 300] vao TaskResult... OK
-[desktop-qbgbflp-worker-02]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 50 dong!... OK
-[desktop-qbgbflp-worker-02]  |-- [Buoc 5/5] Dong goi lat cat C_slice [50 x 300] vao TaskResult... OK
-[desktop-qbgbflp-worker-03]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 50 dong!... OK
-[desktop-qbgbflp-worker-03]  |-- [Buoc 5/5] Dong goi lat cat C_slice [50 x 300] vao TaskResult... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 1/5] Nhan lat cat A [250 x 500] (startRow=0) va ma tran B [500 x 500]... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [250 x 500]... OK
+[desktop-qbgbflp-worker-02]  |-- [Buoc 1/5] Nhan lat cat A [3 x 20] (startRow=14) va ma tran B [20 x 20]... OK
+[desktop-qbgbflp-worker-01]  |-- [Buoc 1/5] Nhan lat cat A [3 x 20] (startRow=11) va ma tran B [20 x 20]... OK
+[desktop-qbgbflp-worker-01]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [3 x 20]... OK
 [desktop-qbgbflp-worker-01]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
-[desktop-qbgbflp-worker-01]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 250 dong!... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 5/5] Dong goi lat cat C_slice [250 x 500] vao TaskResult... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 1/5] Nhan lat cat A [250 x 500] (startRow=250) va ma tran B [500 x 500]... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [250 x 500]... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
-[desktop-qbgbflp-worker-01]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 250 dong!... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 5/5] Dong goi lat cat C_slice [250 x 500] vao TaskResult... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 1/5] Nhan lat cat A [125 x 500] (startRow=125) va ma tran B [500 x 500]... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [125 x 500]... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
-[desktop-qbgbflp-worker-02]  |-- [Buoc 1/5] Nhan lat cat A [125 x 500] (startRow=0) va ma tran B [500 x 500]... OK
-[desktop-qbgbflp-worker-02]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [125 x 500]... OK
+[desktop-qbgbflp-worker-03]  |    |-- Tien do: [===-------]  33% (Dong 1/3 hoan tat)
+[desktop-qbgbflp-worker-02]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [3 x 20]... OK
 [desktop-qbgbflp-worker-02]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
-[desktop-qbgbflp-worker-01]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 125 dong!... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 5/5] Dong goi lat cat C_slice [125 x 500] vao TaskResult... OK
-[desktop-qbgbflp-worker-02]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 125 dong!... OK
-[desktop-qbgbflp-worker-02]  |-- [Buoc 5/5] Dong goi lat cat C_slice [125 x 500] vao TaskResult... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 1/5] Nhan lat cat A [125 x 500] (startRow=250) va ma tran B [500 x 500]... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [125 x 500]... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
-[desktop-qbgbflp-worker-02]  |-- [Buoc 1/5] Nhan lat cat A [125 x 500] (startRow=375) va ma tran B [500 x 500]... OK
-[desktop-qbgbflp-worker-02]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [125 x 500]... OK
-[desktop-qbgbflp-worker-02]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
-[desktop-qbgbflp-worker-01]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 125 dong!... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 5/5] Dong goi lat cat C_slice [125 x 500] vao TaskResult... OK
-[desktop-qbgbflp-worker-02]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 125 dong!... OK
-[desktop-qbgbflp-worker-02]  |-- [Buoc 5/5] Dong goi lat cat C_slice [125 x 500] vao TaskResult... OK
-[desktop-qbgbflp-worker-03]  |-- [Buoc 1/5] Nhan lat cat A [84 x 500] (startRow=0) va ma tran B [500 x 500]... OK
-[desktop-qbgbflp-worker-03]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [84 x 500]... OK
-[desktop-qbgbflp-worker-03]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
-[desktop-qbgbflp-worker-01]  |-- [Buoc 1/5] Nhan lat cat A [84 x 500] (startRow=84) va ma tran B [500 x 500]... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [84 x 500]... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
-[desktop-qbgbflp-worker-02]  |-- [Buoc 1/5] Nhan lat cat A [83 x 500] (startRow=168) va ma tran B [500 x 500]... OK
-[desktop-qbgbflp-worker-02]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [83 x 500]... OK
-[desktop-qbgbflp-worker-02]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
-[desktop-qbgbflp-worker-03]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 84 dong!... OK
-[desktop-qbgbflp-worker-03]  |-- [Buoc 5/5] Dong goi lat cat C_slice [84 x 500] vao TaskResult... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 84 dong!... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 5/5] Dong goi lat cat C_slice [84 x 500] vao TaskResult... OK
-[desktop-qbgbflp-worker-02]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 83 dong!... OK
-[desktop-qbgbflp-worker-02]  |-- [Buoc 5/5] Dong goi lat cat C_slice [83 x 500] vao TaskResult... OK
-[desktop-qbgbflp-worker-03]  |-- [Buoc 1/5] Nhan lat cat A [83 x 500] (startRow=251) va ma tran B [500 x 500]... OK
-[desktop-qbgbflp-worker-03]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [83 x 500]... OK
-[desktop-qbgbflp-worker-03]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
-[desktop-qbgbflp-worker-01]  |-- [Buoc 1/5] Nhan lat cat A [83 x 500] (startRow=334) va ma tran B [500 x 500]... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [83 x 500]... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
-[desktop-qbgbflp-worker-02]  |-- [Buoc 1/5] Nhan lat cat A [83 x 500] (startRow=417) va ma tran B [500 x 500]... OK
-[desktop-qbgbflp-worker-02]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [83 x 500]... OK
-[desktop-qbgbflp-worker-02]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
-[desktop-qbgbflp-worker-03]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 83 dong!... OK
-[desktop-qbgbflp-worker-03]  |-- [Buoc 5/5] Dong goi lat cat C_slice [83 x 500] vao TaskResult... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 83 dong!... OK
-[desktop-qbgbflp-worker-01]  |-- [Buoc 5/5] Dong goi lat cat C_slice [83 x 500] vao TaskResult... OK
-[desktop-qbgbflp-worker-02]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 83 dong!... OK
-[desktop-qbgbflp-worker-02]  |-- [Buoc 5/5] Dong goi lat cat C_slice [83 x 500] vao TaskResult... OK
-[desktop-qbgbflp-worker-03]  |-- [Zero-Copy] Hoan thanh X [0..167)/1000 dong
-[desktop-qbgbflp-worker-01]  |-- [Zero-Copy] Hoan thanh X [167..334)/1000 dong
-[desktop-qbgbflp-worker-02]  |-- [Zero-Copy] Hoan thanh X [334..501)/1000 dong
-[desktop-qbgbflp-worker-03]  |-- [Zero-Copy] Hoan thanh X [501..668)/1000 dong
-[desktop-qbgbflp-worker-01]  |-- [Zero-Copy] Hoan thanh X [668..834)/1000 dong
-[desktop-qbgbflp-worker-02]  |-- [Zero-Copy] Hoan thanh X [834..1000)/1000 dong
+[desktop-qbgbflp-worker-01]  |    |-- Tien do: [===-------]  33% (Dong 1/3 hoan tat)
+[desktop-qbgbflp-worker-03]  |    |-- Tien do: [======----]  67% (Dong 2/3 hoan tat)
+[desktop-qbgbflp-worker-02]  |    |-- Tien do: [===-------]  33% (Dong 1/3 hoan tat)
+[desktop-qbgbflp-worker-01]  |    |-- Tien do: [======----]  67% (Dong 2/3 hoan tat)
+[desktop-qbgbflp-worker-03]  |    |-- Tien do: [==========] 100% (Dong 3/3 hoan tat)
+[desktop-qbgbflp-worker-03]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 3 dong!... OK
+[desktop-qbgbflp-worker-03]  |-- [Buoc 5/5] Dong goi lat cat C_slice [3 x 20] vao TaskResult... OK
+[desktop-qbgbflp-worker-02]  |    |-- Tien do: [======----]  67% (Dong 2/3 hoan tat)
+[desktop-qbgbflp-worker-01]  |    |-- Tien do: [==========] 100% (Dong 3/3 hoan tat)
+[desktop-qbgbflp-worker-01]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 3 dong!... OK
+[desktop-qbgbflp-worker-01]  |-- [Buoc 5/5] Dong goi lat cat C_slice [3 x 20] vao TaskResult... OK
+[desktop-qbgbflp-worker-02]  |    |-- Tien do: [==========] 100% (Dong 3/3 hoan tat)
+[desktop-qbgbflp-worker-02]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 3 dong!... OK
+[desktop-qbgbflp-worker-02]  |-- [Buoc 5/5] Dong goi lat cat C_slice [3 x 20] vao TaskResult... OK

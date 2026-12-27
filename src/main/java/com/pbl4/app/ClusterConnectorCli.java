@@ -1,10 +1,10 @@
 package com.pbl4.app;
 
 import com.fasterxml.jackson.core.type.TypeReference;
-import com.pbl4.core.network.JsonUtils;
-import com.pbl4.core.network.NetworkUtils;
-import com.pbl4.master.ClusterLinkService;
-import com.pbl4.worker.LocalActiveWorkerRegistry;
+import com.pbl4.common.util.JsonUtils;
+import com.pbl4.common.network.NetworkUtils;
+import com.pbl4.master.service.cluster.ClusterLinkService;
+import com.pbl4.worker.registry.LocalActiveWorkerRegistry;
 
 import java.net.URI;
 import java.net.http.HttpClient;

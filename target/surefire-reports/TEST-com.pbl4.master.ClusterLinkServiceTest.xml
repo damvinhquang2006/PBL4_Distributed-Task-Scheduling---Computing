@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.pbl4.master.ClusterLinkServiceTest" time="0.737" tests="2" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.pbl4.master.ClusterLinkServiceTest" time="0.602" tests="2" errors="0" skipped="0" failures="0">
   <properties>
     <property name="java.specification.version" value="25"/>
     <property name="sun.cpu.isalist" value="amd64"/>
@@ -15,7 +15,7 @@
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="user.country" value="US"/>
     <property name="sun.boot.library.path" value="C:\Program Files\Java\jdk-25.0.2\bin"/>
-    <property name="sun.java.command" value="C:\Users\VINH_QUANG\AppData\Local\Temp\surefire11994724749920583268\surefirebooter-20261126111622951_3.jar C:\Users\VINH_QUANG\AppData\Local\Temp\surefire11994724749920583268 2026-11-26T11-16-22_673-jvmRun1 surefire-20261126111622951_1tmp surefire_0-20261126111622951_2tmp"/>
+    <property name="sun.java.command" value="C:\Users\VINH_QUANG\AppData\Local\Temp\surefire2559742535446210975\surefirebooter-20261227224935059_3.jar C:\Users\VINH_QUANG\AppData\Local\Temp\surefire2559742535446210975 2026-12-27T22-49-34_813-jvmRun1 surefire-20261227224935059_1tmp surefire_0-20261227224935059_2tmp"/>
     <property name="jdk.debug" value="release"/>
     <property name="surefire.test.class.path" value="D:\New folder (2)\PBL4_Distributed Task Scheduling &amp; Computing\target\test-classes;D:\New folder (2)\PBL4_Distributed Task Scheduling &amp; Computing\target\classes;C:\Users\VINH_QUANG\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.17.0\jackson-databind-2.17.0.jar;C:\Users\VINH_QUANG\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.17.0\jackson-annotations-2.17.0.jar;C:\Users\VINH_QUANG\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.17.0\jackson-core-2.17.0.jar;C:\Users\VINH_QUANG\.m2\repository\net\bytebuddy\byte-buddy\1.14.9\byte-buddy-1.14.9.jar;C:\Users\VINH_QUANG\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.17.0\jackson-datatype-jsr310-2.17.0.jar;C:\Users\VINH_QUANG\.m2\repository\org\xerial\sqlite-jdbc\3.47.2.0\sqlite-jdbc-3.47.2.0.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.2\junit-jupiter-5.10.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.2\junit-jupiter-api-5.10.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\platform\junit-platform-commons\1.10.2\junit-platform-commons-1.10.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.2\junit-jupiter-params-5.10.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.2\junit-jupiter-engine-5.10.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\platform\junit-platform-engine\1.10.2\junit-platform-engine-1.10.2.jar;"/>
     <property name="sun.cpu.endian" value="little"/>
@@ -30,7 +30,7 @@
     <property name="line.separator" value="&#10;"/>
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
     <property name="java.specification.name" value="Java Platform API Specification"/>
-    <property name="surefire.real.class.path" value="C:\Users\VINH_QUANG\AppData\Local\Temp\surefire11994724749920583268\surefirebooter-20261126111622951_3.jar"/>
+    <property name="surefire.real.class.path" value="C:\Users\VINH_QUANG\AppData\Local\Temp\surefire2559742535446210975\surefirebooter-20261227224935059_3.jar"/>
     <property name="user.script" value=""/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="java.runtime.version" value="25.0.2+10-LTS-69"/>
@@ -50,7 +50,7 @@
     <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
     <property name="sun.os.patch.level" value=""/>
     <property name="native.encoding" value="Cp1252"/>
-    <property name="java.library.path" value="C:\Program Files\Java\jdk-25.0.2\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files (x86)\VMware\VMware Workstation\bin\;C:\Program Files\Java\jdk-25.0.2\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Git\cmd;D:\nodejs;D:\DBeaver;C:\Program Files\apache-maven-3.9.15\bin;C:\MinGW\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files\dotnet\;C:\Program Files\GitHub CLI\;C:\Program Files (x86)\cloudflared\;C:\Program Files\Cloudflare\Cloudflare WARP\;D:\flutter\bin;C:\Users\VINH_QUANG\.local\bin;C:\Users\VINH_QUANG\AppData\Local\agy\bin;C:\Program Files\Java\jdk-25.0.2\bin;C:\Users\VINH_QUANG\AppData\Local\Programs\Python\Launcher\;C:\Users\VINH_QUANG\AppData\Local\Microsoft\WindowsApps;C:\Users\VINH_QUANG\AppData\Local\Programs\Antigravity\bin;C:\Program Files\JetBrains\IntelliJ IDEA 2026.1.1\bin;C:\Users\VINH_QUANG\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\VINH_QUANG\.bun\bin;C:\Users\VINH_QUANG\.dotnet\tools;C:\Users\VINH_QUANG\AppData\Local\Programs\Zed\bin;C:\Users\VINH_QUANG\AppData\Local\Microsoft\WinGet\Packages\Ngrok.Ngrok_Microsoft.Winget.Source_8wekyb3d8bbwe;C:\Users\VINH_QUANG\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim;D:\UnityCLI\bin;C:\Users\VINH_QUANG\AppData\Local\Microsoft\WinGet\Packages\SQLite.SQLite_Microsoft.Winget.Source_8wekyb3d8bbwe;;c:\Users\VINH_QUANG\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand;C:\Users\VINH_QUANG\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim;."/>
+    <property name="java.library.path" value="C:\Program Files\Java\jdk-25.0.2\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:/Users/VINH_QUANG/.gemini/antigravity/bin;C:\Users\VINH_QUANG\AppData\Roaming\Antigravity\bin;C:\Program Files (x86)\VMware\VMware Workstation\bin\;C:\Program Files\Java\jdk-25.0.2\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Git\cmd;D:\nodejs;D:\DBeaver;C:\Program Files\apache-maven-3.9.15\bin;C:\MinGW\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files\dotnet\;C:\Program Files\GitHub CLI\;C:\Program Files (x86)\cloudflared\;D:\flutter\bin;C:\Program Files\Cloudflare\Cloudflare WARP\;C:\Users\VINH_QUANG\.local\bin;C:\Users\VINH_QUANG\AppData\Local\agy\bin;C:\Program Files\Java\jdk-25.0.2\bin;C:\Users\VINH_QUANG\AppData\Local\Programs\Python\Launcher\;C:\Users\VINH_QUANG\AppData\Local\Microsoft\WindowsApps;C:\Users\VINH_QUANG\AppData\Local\Programs\Antigravity\bin;C:\Program Files\JetBrains\IntelliJ IDEA 2026.1.1\bin;C:\Users\VINH_QUANG\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\VINH_QUANG\.bun\bin;C:\Users\VINH_QUANG\.dotnet\tools;C:\Users\VINH_QUANG\AppData\Local\Programs\Zed\bin;C:\Users\VINH_QUANG\AppData\Local\Microsoft\WinGet\Packages\Ngrok.Ngrok_Microsoft.Winget.Source_8wekyb3d8bbwe;C:\Users\VINH_QUANG\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim;D:\UnityCLI\bin;C:\Users\VINH_QUANG\AppData\Local\Microsoft\WinGet\Packages\SQLite.SQLite_Microsoft.Winget.Source_8wekyb3d8bbwe;;C:\Users\VINH_QUANG\AppData\Local\Programs\Ollama;."/>
     <property name="java.vm.info" value="mixed mode, sharing"/>
     <property name="stderr.encoding" value="Cp1252"/>
     <property name="java.vendor" value="Oracle Corporation"/>
@@ -59,31 +59,31 @@
     <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
     <property name="java.class.version" value="69.0"/>
   </properties>
-  <testcase name="pushAndPullBidirectionalLinkingAcrossTwoMasters" classname="com.pbl4.master.ClusterLinkServiceTest" time="0.55">
-    <system-out><![CDATA[[Master] Listening 127.0.0.1:55596
-[MasterHttpServer] REST API Server san sang tai: http://localhost:55594/api/
-[Master] Listening 127.0.0.1:55597
-[MasterHttpServer] REST API Server san sang tai: http://localhost:55595/api/
-[Registry] REGISTER [laptop-a-worker-01 @ 127.0.0.1:55598 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-a (Laptop A)
-[Master] REGISTERED laptop-a-worker-01 | laptop=laptop-a (Laptop A) | 127.0.0.1:55598
-[Worker] REGISTERED laptop-a-worker-01 | laptop=laptop-a (Laptop A) | 127.0.0.1:55598 -> Master 127.0.0.1:55596
-[Registry] REGISTER [laptop-a-worker-02 @ 127.0.0.1:55599 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-a (Laptop A)
-[Master] REGISTERED laptop-a-worker-02 | laptop=laptop-a (Laptop A) | 127.0.0.1:55599
-[Worker] REGISTERED laptop-a-worker-02 | laptop=laptop-a (Laptop A) | 127.0.0.1:55599 -> Master 127.0.0.1:55596
-[Registry] REGISTER [laptop-b-worker-01 @ 127.0.0.1:55600 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-b (Laptop B)
-[Master] REGISTERED laptop-b-worker-01 | laptop=laptop-b (Laptop B) | 127.0.0.1:55600
-[Worker] REGISTERED laptop-b-worker-01 | laptop=laptop-b (Laptop B) | 127.0.0.1:55600 -> Master 127.0.0.1:55597
-[Registry] REGISTER [laptop-b-worker-02 @ 127.0.0.1:55601 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-b (Laptop B)
-[Master] REGISTERED laptop-b-worker-02 | laptop=laptop-b (Laptop B) | 127.0.0.1:55601
-[Worker] REGISTERED laptop-b-worker-02 | laptop=laptop-b (Laptop B) | 127.0.0.1:55601 -> Master 127.0.0.1:55597
-[Worker] RETARGET laptop-b-worker-01 | advertised=127.0.0.1:55600 -> Master 127.0.0.1:55596
-[Worker] RETARGET laptop-b-worker-02 | advertised=127.0.0.1:55601 -> Master 127.0.0.1:55596
-[Registry] REGISTER [laptop-b-worker-01 @ 127.0.0.1:55600 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-b (Laptop B)
-[Master] REGISTERED laptop-b-worker-01 | laptop=laptop-b (Laptop B) | 127.0.0.1:55600
-[Worker] REGISTERED laptop-b-worker-01 | laptop=laptop-b (Laptop B) | 127.0.0.1:55600 -> Master 127.0.0.1:55596
-[Registry] REGISTER [laptop-b-worker-02 @ 127.0.0.1:55601 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-b (Laptop B)
-[Master] REGISTERED laptop-b-worker-02 | laptop=laptop-b (Laptop B) | 127.0.0.1:55601
-[Worker] REGISTERED laptop-b-worker-02 | laptop=laptop-b (Laptop B) | 127.0.0.1:55601 -> Master 127.0.0.1:55596
+  <testcase name="pushAndPullBidirectionalLinkingAcrossTwoMasters" classname="com.pbl4.master.ClusterLinkServiceTest" time="0.473">
+    <system-out><![CDATA[[Master] Listening 127.0.0.1:49894
+[MasterHttpServer] REST API Server san sang tai: http://localhost:49892/api/
+[Master] Listening 127.0.0.1:49895
+[MasterHttpServer] REST API Server san sang tai: http://localhost:49893/api/
+[Registry] REGISTER [laptop-a-worker-01 @ 127.0.0.1:49896 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-a (Laptop A)
+[Master] REGISTERED laptop-a-worker-01 | laptop=laptop-a (Laptop A) | 127.0.0.1:49896
+[Worker] REGISTERED laptop-a-worker-01 | laptop=laptop-a (Laptop A) | 127.0.0.1:49896 -> Master 127.0.0.1:49894
+[Registry] REGISTER [laptop-a-worker-02 @ 127.0.0.1:49897 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-a (Laptop A)
+[Master] REGISTERED laptop-a-worker-02 | laptop=laptop-a (Laptop A) | 127.0.0.1:49897
+[Worker] REGISTERED laptop-a-worker-02 | laptop=laptop-a (Laptop A) | 127.0.0.1:49897 -> Master 127.0.0.1:49894
+[Registry] REGISTER [laptop-b-worker-01 @ 127.0.0.1:49898 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-b (Laptop B)
+[Master] REGISTERED laptop-b-worker-01 | laptop=laptop-b (Laptop B) | 127.0.0.1:49898
+[Worker] REGISTERED laptop-b-worker-01 | laptop=laptop-b (Laptop B) | 127.0.0.1:49898 -> Master 127.0.0.1:49895
+[Registry] REGISTER [laptop-b-worker-02 @ 127.0.0.1:49899 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-b (Laptop B)
+[Master] REGISTERED laptop-b-worker-02 | laptop=laptop-b (Laptop B) | 127.0.0.1:49899
+[Worker] REGISTERED laptop-b-worker-02 | laptop=laptop-b (Laptop B) | 127.0.0.1:49899 -> Master 127.0.0.1:49895
+[Worker] RETARGET laptop-b-worker-02 | advertised=127.0.0.1:49899 -> Master 127.0.0.1:49894
+[Worker] RETARGET laptop-b-worker-01 | advertised=127.0.0.1:49898 -> Master 127.0.0.1:49894
+[Registry] REGISTER [laptop-b-worker-02 @ 127.0.0.1:49899 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-b (Laptop B)
+[Registry] REGISTER [laptop-b-worker-01 @ 127.0.0.1:49898 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-b (Laptop B)
+[Master] REGISTERED laptop-b-worker-02 | laptop=laptop-b (Laptop B) | 127.0.0.1:49899
+[Master] REGISTERED laptop-b-worker-01 | laptop=laptop-b (Laptop B) | 127.0.0.1:49898
+[Worker] REGISTERED laptop-b-worker-01 | laptop=laptop-b (Laptop B) | 127.0.0.1:49898 -> Master 127.0.0.1:49894
+[Worker] REGISTERED laptop-b-worker-02 | laptop=laptop-b (Laptop B) | 127.0.0.1:49899 -> Master 127.0.0.1:49894
 
 === BAT DAU JOB NHAN MA TRAN [6 x 6] * [6 x 6] CHIA THANH 6 TASKS ===
 [laptop-b-worker-01]  |-- [Buoc 1/5] Nhan lat cat A [1 x 6] (startRow=1) va ma tran B [6 x 6]... OK
@@ -92,80 +92,80 @@
 [laptop-b-worker-01]  |    |-- Tien do: [==========] 100% (Dong 1/1 hoan tat)
 [laptop-b-worker-01]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 1 dong!... OK
 [laptop-b-worker-01]  |-- [Buoc 5/5] Dong goi lat cat C_slice [1 x 6] vao TaskResult... OK
-[laptop-a-worker-02]  |-- [Buoc 1/5] Nhan lat cat A [1 x 6] (startRow=2) va ma tran B [6 x 6]... OK
-[laptop-a-worker-02]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [1 x 6]... OK
-[laptop-a-worker-02]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
-[laptop-a-worker-02]  |    |-- Tien do: [==========] 100% (Dong 1/1 hoan tat)
-[laptop-a-worker-02]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 1 dong!... OK
-[laptop-a-worker-02]  |-- [Buoc 5/5] Dong goi lat cat C_slice [1 x 6] vao TaskResult... OK
 [laptop-a-worker-01]  |-- [Buoc 1/5] Nhan lat cat A [1 x 6] (startRow=0) va ma tran B [6 x 6]... OK
 [laptop-a-worker-01]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [1 x 6]... OK
 [laptop-a-worker-01]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
 [laptop-a-worker-01]  |    |-- Tien do: [==========] 100% (Dong 1/1 hoan tat)
 [laptop-a-worker-01]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 1 dong!... OK
 [laptop-a-worker-01]  |-- [Buoc 5/5] Dong goi lat cat C_slice [1 x 6] vao TaskResult... OK
+[laptop-a-worker-02]  |-- [Buoc 1/5] Nhan lat cat A [1 x 6] (startRow=2) va ma tran B [6 x 6]... OK
+[laptop-a-worker-02]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [1 x 6]... OK
+[laptop-a-worker-02]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
+[laptop-a-worker-02]  |    |-- Tien do: [==========] 100% (Dong 1/1 hoan tat)
+[laptop-a-worker-02]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 1 dong!... OK
+[laptop-a-worker-02]  |-- [Buoc 5/5] Dong goi lat cat C_slice [1 x 6] vao TaskResult... OK
 [laptop-b-worker-02]  |-- [Buoc 1/5] Nhan lat cat A [1 x 6] (startRow=3) va ma tran B [6 x 6]... OK
 [laptop-b-worker-02]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [1 x 6]... OK
 [laptop-b-worker-02]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
 [laptop-b-worker-02]  |    |-- Tien do: [==========] 100% (Dong 1/1 hoan tat)
 [laptop-b-worker-02]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 1 dong!... OK
 [laptop-b-worker-02]  |-- [Buoc 5/5] Dong goi lat cat C_slice [1 x 6] vao TaskResult... OK
-[Result] mat-mul-0906482e-e138-433c-95cd-10bab16e6605-task-02 <- laptop-b-worker-01 (1/6)
-[Result] mat-mul-0906482e-e138-433c-95cd-10bab16e6605-task-03 <- laptop-a-worker-02 (2/6)
-[Result] mat-mul-0906482e-e138-433c-95cd-10bab16e6605-task-01 <- laptop-a-worker-01 (3/6)
-[Result] mat-mul-0906482e-e138-433c-95cd-10bab16e6605-task-04 <- laptop-b-worker-02 (4/6)
-[laptop-b-worker-01]  |-- [Buoc 1/5] Nhan lat cat A [1 x 6] (startRow=4) va ma tran B [6 x 6]... OK
-[laptop-b-worker-01]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [1 x 6]... OK
-[laptop-b-worker-01]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
-[laptop-b-worker-01]  |    |-- Tien do: [==========] 100% (Dong 1/1 hoan tat)
-[laptop-b-worker-01]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 1 dong!... OK
-[laptop-b-worker-01]  |-- [Buoc 5/5] Dong goi lat cat C_slice [1 x 6] vao TaskResult... OK
-[laptop-a-worker-01]  |-- [Buoc 1/5] Nhan lat cat A [1 x 6] (startRow=5) va ma tran B [6 x 6]... OK
+[Result] mat-mul-c38c7201-2f58-4c16-bbf4-2f26d6e9e354-task-01 <- laptop-a-worker-01 (1/6)
+[Result] mat-mul-c38c7201-2f58-4c16-bbf4-2f26d6e9e354-task-02 <- laptop-b-worker-01 (2/6)
+[Result] mat-mul-c38c7201-2f58-4c16-bbf4-2f26d6e9e354-task-03 <- laptop-a-worker-02 (3/6)
+[Result] mat-mul-c38c7201-2f58-4c16-bbf4-2f26d6e9e354-task-04 <- laptop-b-worker-02 (4/6)
+[laptop-a-worker-01]  |-- [Buoc 1/5] Nhan lat cat A [1 x 6] (startRow=4) va ma tran B [6 x 6]... OK
 [laptop-a-worker-01]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [1 x 6]... OK
 [laptop-a-worker-01]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
 [laptop-a-worker-01]  |    |-- Tien do: [==========] 100% (Dong 1/1 hoan tat)
 [laptop-a-worker-01]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 1 dong!... OK
 [laptop-a-worker-01]  |-- [Buoc 5/5] Dong goi lat cat C_slice [1 x 6] vao TaskResult... OK
-[Result] mat-mul-0906482e-e138-433c-95cd-10bab16e6605-task-05 <- laptop-b-worker-01 (5/6)
-[Result] mat-mul-0906482e-e138-433c-95cd-10bab16e6605-task-06 <- laptop-a-worker-01 (6/6)
->>> HOAN THANH NHAN MA TRAN TRONG 9 ms!
-[Worker] RETARGET laptop-b-worker-02 | advertised=127.0.0.1:55601 -> Master 127.0.0.1:55597
-[Worker] RETARGET laptop-b-worker-01 | advertised=127.0.0.1:55600 -> Master 127.0.0.1:55597
-[Master] REGISTERED laptop-b-worker-02 | laptop=laptop-b (Laptop B) | 127.0.0.1:55601
-[Worker] REGISTERED laptop-b-worker-02 | laptop=laptop-b (Laptop B) | 127.0.0.1:55601 -> Master 127.0.0.1:55597
-[Master] REGISTERED laptop-b-worker-01 | laptop=laptop-b (Laptop B) | 127.0.0.1:55600
-[Worker] REGISTERED laptop-b-worker-01 | laptop=laptop-b (Laptop B) | 127.0.0.1:55600 -> Master 127.0.0.1:55597
-[Worker] RETARGET laptop-b-worker-01 | advertised=127.0.0.1:55600 -> Master 127.0.0.1:55596
-[Worker] RETARGET laptop-b-worker-02 | advertised=127.0.0.1:55601 -> Master 127.0.0.1:55596
-[Master] REGISTERED laptop-b-worker-01 | laptop=laptop-b (Laptop B) | 127.0.0.1:55600
-[Worker] REGISTERED laptop-b-worker-01 | laptop=laptop-b (Laptop B) | 127.0.0.1:55600 -> Master 127.0.0.1:55596
-[Master] REGISTERED laptop-b-worker-02 | laptop=laptop-b (Laptop B) | 127.0.0.1:55601
-[Worker] REGISTERED laptop-b-worker-02 | laptop=laptop-b (Laptop B) | 127.0.0.1:55601 -> Master 127.0.0.1:55596
-[Worker] RETARGET laptop-a-worker-01 | advertised=127.0.0.1:55598 -> Master 127.0.0.1:55597
-[Worker] RETARGET laptop-a-worker-02 | advertised=127.0.0.1:55599 -> Master 127.0.0.1:55597
-[Registry] REGISTER [laptop-a-worker-01 @ 127.0.0.1:55598 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-a (Laptop A)
-[Master] REGISTERED laptop-a-worker-01 | laptop=laptop-a (Laptop A) | 127.0.0.1:55598
-[Worker] REGISTERED laptop-a-worker-01 | laptop=laptop-a (Laptop A) | 127.0.0.1:55598 -> Master 127.0.0.1:55597
-[Registry] REGISTER [laptop-a-worker-02 @ 127.0.0.1:55599 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-a (Laptop A)
-[Master] REGISTERED laptop-a-worker-02 | laptop=laptop-a (Laptop A) | 127.0.0.1:55599
-[Worker] REGISTERED laptop-a-worker-02 | laptop=laptop-a (Laptop A) | 127.0.0.1:55599 -> Master 127.0.0.1:55597
+[laptop-b-worker-01]  |-- [Buoc 1/5] Nhan lat cat A [1 x 6] (startRow=5) va ma tran B [6 x 6]... OK
+[laptop-b-worker-01]  |-- [Buoc 2/5] Khoi tao ma tran dem ket qua [1 x 6]... OK
+[laptop-b-worker-01]  |-- [Buoc 3/5] Bat dau tinh tich vo huong tung dong (A_slice x B):
+[laptop-b-worker-01]  |    |-- Tien do: [==========] 100% (Dong 1/1 hoan tat)
+[laptop-b-worker-01]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 1 dong!... OK
+[laptop-b-worker-01]  |-- [Buoc 5/5] Dong goi lat cat C_slice [1 x 6] vao TaskResult... OK
+[Result] mat-mul-c38c7201-2f58-4c16-bbf4-2f26d6e9e354-task-06 <- laptop-b-worker-01 (5/6)
+[Result] mat-mul-c38c7201-2f58-4c16-bbf4-2f26d6e9e354-task-05 <- laptop-a-worker-01 (6/6)
+>>> HOAN THANH NHAN MA TRAN TRONG 7 ms!
+[Worker] RETARGET laptop-b-worker-01 | advertised=127.0.0.1:49898 -> Master 127.0.0.1:49895
+[Worker] RETARGET laptop-b-worker-02 | advertised=127.0.0.1:49899 -> Master 127.0.0.1:49895
+[Master] REGISTERED laptop-b-worker-01 | laptop=laptop-b (Laptop B) | 127.0.0.1:49898
+[Worker] REGISTERED laptop-b-worker-01 | laptop=laptop-b (Laptop B) | 127.0.0.1:49898 -> Master 127.0.0.1:49895
+[Master] REGISTERED laptop-b-worker-02 | laptop=laptop-b (Laptop B) | 127.0.0.1:49899
+[Worker] REGISTERED laptop-b-worker-02 | laptop=laptop-b (Laptop B) | 127.0.0.1:49899 -> Master 127.0.0.1:49895
+[Worker] RETARGET laptop-b-worker-01 | advertised=127.0.0.1:49898 -> Master 127.0.0.1:49894
+[Worker] RETARGET laptop-b-worker-02 | advertised=127.0.0.1:49899 -> Master 127.0.0.1:49894
+[Master] REGISTERED laptop-b-worker-01 | laptop=laptop-b (Laptop B) | 127.0.0.1:49898
+[Worker] REGISTERED laptop-b-worker-01 | laptop=laptop-b (Laptop B) | 127.0.0.1:49898 -> Master 127.0.0.1:49894
+[Master] REGISTERED laptop-b-worker-02 | laptop=laptop-b (Laptop B) | 127.0.0.1:49899
+[Worker] REGISTERED laptop-b-worker-02 | laptop=laptop-b (Laptop B) | 127.0.0.1:49899 -> Master 127.0.0.1:49894
+[Worker] RETARGET laptop-a-worker-01 | advertised=127.0.0.1:49896 -> Master 127.0.0.1:49895
+[Worker] RETARGET laptop-a-worker-02 | advertised=127.0.0.1:49897 -> Master 127.0.0.1:49895
+[Registry] REGISTER [laptop-a-worker-01 @ 127.0.0.1:49896 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-a (Laptop A)
+[Master] REGISTERED laptop-a-worker-01 | laptop=laptop-a (Laptop A) | 127.0.0.1:49896
+[Worker] REGISTERED laptop-a-worker-01 | laptop=laptop-a (Laptop A) | 127.0.0.1:49896 -> Master 127.0.0.1:49895
+[Registry] REGISTER [laptop-a-worker-02 @ 127.0.0.1:49897 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-a (Laptop A)
+[Master] REGISTERED laptop-a-worker-02 | laptop=laptop-a (Laptop A) | 127.0.0.1:49897
+[Worker] REGISTERED laptop-a-worker-02 | laptop=laptop-a (Laptop A) | 127.0.0.1:49897 -> Master 127.0.0.1:49895
 [MasterHttpServer] Da dung HTTP Server an toan.
 [MasterHttpServer] Da dung HTTP Server an toan.
 [Master Server] Da dung hoat dong an toan.
 [Master Server] Da dung hoat dong an toan.
 ]]></system-out>
   </testcase>
-  <testcase name="directTcpFallbackWhenPeerHasNoMasterHttpApi" classname="com.pbl4.master.ClusterLinkServiceTest" time="0.184">
-    <system-out><![CDATA[[Master] Listening 127.0.0.1:55660
-[MasterHttpServer] REST API Server san sang tai: http://localhost:55657/api/
-[Worker] RETARGET standalone-b-01 | advertised=127.0.0.1:55661 -> Master 127.0.0.1:55660
-[Worker] RETARGET standalone-b-02 | advertised=127.0.0.1:55662 -> Master 127.0.0.1:55660
-[Registry] REGISTER [standalone-b-01 @ 127.0.0.1:55661 | Status: ONLINE | Active: 0 | Done: 0] | laptop=standalone-b (Laptop B Standalone)
-[Master] REGISTERED standalone-b-01 | laptop=standalone-b (Laptop B Standalone) | 127.0.0.1:55661
-[Worker] REGISTERED standalone-b-01 | laptop=standalone-b (Laptop B Standalone) | 127.0.0.1:55661 -> Master 127.0.0.1:55660
-[Registry] REGISTER [standalone-b-02 @ 127.0.0.1:55662 | Status: ONLINE | Active: 0 | Done: 0] | laptop=standalone-b (Laptop B Standalone)
-[Master] REGISTERED standalone-b-02 | laptop=standalone-b (Laptop B Standalone) | 127.0.0.1:55662
-[Worker] REGISTERED standalone-b-02 | laptop=standalone-b (Laptop B Standalone) | 127.0.0.1:55662 -> Master 127.0.0.1:55660
+  <testcase name="directTcpFallbackWhenPeerHasNoMasterHttpApi" classname="com.pbl4.master.ClusterLinkServiceTest" time="0.129">
+    <system-out><![CDATA[[Master] Listening 127.0.0.1:49964
+[MasterHttpServer] REST API Server san sang tai: http://localhost:49961/api/
+[Worker] RETARGET standalone-b-01 | advertised=127.0.0.1:49965 -> Master 127.0.0.1:49964
+[Worker] RETARGET standalone-b-02 | advertised=127.0.0.1:49966 -> Master 127.0.0.1:49964
+[Registry] REGISTER [standalone-b-01 @ 127.0.0.1:49965 | Status: ONLINE | Active: 0 | Done: 0] | laptop=standalone-b (Laptop B Standalone)
+[Master] REGISTERED standalone-b-01 | laptop=standalone-b (Laptop B Standalone) | 127.0.0.1:49965
+[Worker] REGISTERED standalone-b-01 | laptop=standalone-b (Laptop B Standalone) | 127.0.0.1:49965 -> Master 127.0.0.1:49964
+[Registry] REGISTER [standalone-b-02 @ 127.0.0.1:49966 | Status: ONLINE | Active: 0 | Done: 0] | laptop=standalone-b (Laptop B Standalone)
+[Master] REGISTERED standalone-b-02 | laptop=standalone-b (Laptop B Standalone) | 127.0.0.1:49966
+[Worker] REGISTERED standalone-b-02 | laptop=standalone-b (Laptop B Standalone) | 127.0.0.1:49966 -> Master 127.0.0.1:49964
 
 === BAT DAU JOB KHOI DAU: (1+2) + (3*2) ===
 [standalone-b-02]  |-- [Buoc 1/4] Kiem tra bieu thuc dau vao: '3*2'... OK
@@ -176,14 +176,14 @@
 [standalone-b-02]  |-- [Buoc 4/4] Dong goi TaskResult san sang gui ve Master... OK
 [standalone-b-01]  |-- [Buoc 3/4] Tinh toan phep toan: 1+2 = 3.00... OK
 [standalone-b-01]  |-- [Buoc 4/4] Dong goi TaskResult san sang gui ve Master... OK
-[Result] arithmetic-26ca9e52-d3ff-46df-98f6-8a13add4f6b4-task-01 <- standalone-b-01 (1/2)
-[Result] arithmetic-26ca9e52-d3ff-46df-98f6-8a13add4f6b4-task-02 <- standalone-b-02 (2/2)
->>> KET QUA TONG HOP: Bieu thuc song song: (1+2) + (3*2) = 9.00 (Thoi gian: 10 ms)
+[Result] arithmetic-b4254baf-2f19-4369-9a13-fb519a8a8deb-task-02 <- standalone-b-02 (1/2)
+[Result] arithmetic-b4254baf-2f19-4369-9a13-fb519a8a8deb-task-01 <- standalone-b-01 (2/2)
+>>> KET QUA TONG HOP: Bieu thuc song song: (1+2) + (3*2) = 9.00 (Thoi gian: 3 ms)
 [MasterHttpServer] Da dung HTTP Server an toan.
 [Master Server] Da dung hoat dong an toan.
 ]]></system-out>
-    <system-err><![CDATA[[Worker reconnect] standalone-b-02 / standalone-b: Connection refused: getsockopt
-[Worker reconnect] standalone-b-01 / standalone-b: Connection refused: getsockopt
+    <system-err><![CDATA[[Worker reconnect] standalone-b-01 / standalone-b: Connection refused: getsockopt
+[Worker reconnect] standalone-b-02 / standalone-b: Connection refused: getsockopt
 ]]></system-err>
   </testcase>
 </testsuite>

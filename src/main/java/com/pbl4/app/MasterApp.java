@@ -1,13 +1,15 @@
 package com.pbl4.app;
 
-import com.pbl4.computing.graph.Graph;
-import com.pbl4.computing.graph.ShortestPathAlgorithms;
-import com.pbl4.computing.matrix.Matrix;
-import com.pbl4.computing.matrix.MatrixOperations;
-import com.pbl4.core.model.LoadBalancingPolicy;
-import com.pbl4.core.model.WorkerInfo;
-import com.pbl4.core.model.WorkerStatus;
-import com.pbl4.master.MasterServer;
+import com.pbl4.common.process.SupervisorLease;
+
+import com.pbl4.algorithm.graph.Graph;
+import com.pbl4.algorithm.graph.ShortestPathAlgorithms;
+import com.pbl4.algorithm.matrix.Matrix;
+import com.pbl4.algorithm.matrix.MatrixOperations;
+import com.pbl4.model.enums.LoadBalancingPolicy;
+import com.pbl4.model.entity.WorkerInfo;
+import com.pbl4.model.enums.WorkerStatus;
+import com.pbl4.master.controller.MasterServer;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -21,7 +23,7 @@ import java.util.Scanner;
  */
 public class MasterApp {
     private static MasterServer masterServer;
-    private static com.pbl4.master.http.MasterHttpServer httpServer;
+    private static com.pbl4.master.controller.MasterHttpServer httpServer;
 
     public static void main(String[] args) {
         int port = 50;
@@ -77,9 +79,9 @@ public class MasterApp {
 
         try {
             if (timeoutMs <= 0) throw new IllegalArgumentException("job timeout must be positive");
-            var thresholds = new com.pbl4.master.scheduler.ResourceThresholds(cpuHigh,cpuLow,ramHigh,ramLow,heapHigh,heapLow);
+            var thresholds = new com.pbl4.common.config.ResourceThresholds(cpuHigh,cpuLow,ramHigh,ramLow,heapHigh,heapLow);
             Path statePath = dataDirectory == null ? Path.of("data", "master-" + port) : Path.of(dataDirectory);
-            com.pbl4.master.store.StorageMode storageMode = com.pbl4.master.store.StorageMode.fromConfig(storageArg);
+            com.pbl4.common.config.StorageMode storageMode = com.pbl4.common.config.StorageMode.fromConfig(storageArg);
             Path sqlitePath = (sqlitePathArg != null && !sqlitePathArg.isBlank()) ? Path.of(sqlitePathArg) : null;
             masterServer = new MasterServer(port, bindHost, statePath, storageMode, sqlitePath);
             System.out.printf("[MasterApp] Storage engine: configured=%s active=%s%n",
@@ -93,7 +95,7 @@ public class MasterApp {
             masterServer.getScheduler().setThresholds(thresholds);
             masterServer.start();
             try {
-                httpServer = new com.pbl4.master.http.MasterHttpServer(masterServer, httpPort);
+                httpServer = new com.pbl4.master.controller.MasterHttpServer(masterServer, httpPort);
                 httpServer.start();
             } catch (Exception e) {
                 System.err.printf("[MasterApp] Khong the khoi dong Web API tren port %d: %s%n", httpPort, e.getMessage());

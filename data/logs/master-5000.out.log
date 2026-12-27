@@ -5,63 +5,18 @@
 [Master] Listening 0.0.0.0:5000
 [MasterHttpServer] REST API Server san sang tai: http://localhost:8080/api/
 [MasterApp] Che do nen (headless) da san sang. Chay .\scripts\stop-all.ps1 hoac Ctrl+C de dung.
-[Registry] REGISTER [desktop-qbgbflp-worker-03 @ 127.0.0.1:5103 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
 [Registry] REGISTER [desktop-qbgbflp-worker-01 @ 127.0.0.1:5101 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
-[Master] REGISTERED desktop-qbgbflp-worker-03 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5103
 [Registry] REGISTER [desktop-qbgbflp-worker-02 @ 127.0.0.1:5102 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
 [Master] REGISTERED desktop-qbgbflp-worker-01 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5101
+[Registry] REGISTER [desktop-qbgbflp-worker-03 @ 127.0.0.1:5103 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
 [Master] REGISTERED desktop-qbgbflp-worker-02 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5102
-[Master] Partition plan async-mul-1fd81628-ea2e-46ba-b8b9-b7d8afca1cce: 6 tasks (ADAPTIVE_BOUNDED_ZERO_COPY | effCap=3, machines=1, onlineWorkers=3, zeroCopy=true)
-[Result] async-mul-1fd81628-ea2e-46ba-b8b9-b7d8afca1cce-task-03 <- desktop-qbgbflp-worker-03 (1/6)
-[Result] async-mul-1fd81628-ea2e-46ba-b8b9-b7d8afca1cce-task-02 <- desktop-qbgbflp-worker-02 (2/6)
-[Result] async-mul-1fd81628-ea2e-46ba-b8b9-b7d8afca1cce-task-01 <- desktop-qbgbflp-worker-01 (3/6)
-[Result] async-mul-1fd81628-ea2e-46ba-b8b9-b7d8afca1cce-task-05 <- desktop-qbgbflp-worker-02 (4/6)
-[Result] async-mul-1fd81628-ea2e-46ba-b8b9-b7d8afca1cce-task-06 <- desktop-qbgbflp-worker-03 (5/6)
-[Result] async-mul-1fd81628-ea2e-46ba-b8b9-b7d8afca1cce-task-04 <- desktop-qbgbflp-worker-01 (6/6)
+[Master] REGISTERED desktop-qbgbflp-worker-03 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5103
 
-=== BAT DAU JOB NHAN MA TRAN [300 x 300] * [300 x 300] CHIA THANH 2 TASKS ===
-[Result] mat-mul-b9ee25b0-6329-435a-b327-7924c5d07ca0-task-01 <- desktop-qbgbflp-worker-01 (1/2)
-[Result] mat-mul-b9ee25b0-6329-435a-b327-7924c5d07ca0-task-02 <- desktop-qbgbflp-worker-01 (2/2)
->>> HOAN THANH NHAN MA TRAN TRONG 384 ms!
-
-=== BAT DAU JOB NHAN MA TRAN [300 x 300] * [300 x 300] CHIA THANH 6 TASKS ===
-[Result] mat-mul-43cd18f4-8af2-4e09-b64c-918f3aafa1b5-task-03 <- desktop-qbgbflp-worker-01 (1/6)
-[Result] mat-mul-43cd18f4-8af2-4e09-b64c-918f3aafa1b5-task-01 <- desktop-qbgbflp-worker-02 (2/6)
-[Result] mat-mul-43cd18f4-8af2-4e09-b64c-918f3aafa1b5-task-02 <- desktop-qbgbflp-worker-03 (3/6)
-[Result] mat-mul-43cd18f4-8af2-4e09-b64c-918f3aafa1b5-task-05 <- desktop-qbgbflp-worker-01 (4/6)
-[Result] mat-mul-43cd18f4-8af2-4e09-b64c-918f3aafa1b5-task-04 <- desktop-qbgbflp-worker-02 (5/6)
-[Result] mat-mul-43cd18f4-8af2-4e09-b64c-918f3aafa1b5-task-06 <- desktop-qbgbflp-worker-03 (6/6)
->>> HOAN THANH NHAN MA TRAN TRONG 297 ms!
-
-=== BAT DAU JOB NHAN MA TRAN [500 x 500] * [500 x 500] CHIA THANH 2 TASKS ===
-[Result] mat-mul-19c4e3d0-cdaa-48c2-800e-ba2ac5811fb6-task-01 <- desktop-qbgbflp-worker-01 (1/2)
-[Result] mat-mul-19c4e3d0-cdaa-48c2-800e-ba2ac5811fb6-task-02 <- desktop-qbgbflp-worker-01 (2/2)
->>> HOAN THANH NHAN MA TRAN TRONG 731 ms!
-
-=== BAT DAU JOB NHAN MA TRAN [500 x 500] * [500 x 500] CHIA THANH 4 TASKS ===
-[Result] mat-mul-8136f7ba-b354-4e70-a2cf-070d4ab8fddd-task-02 <- desktop-qbgbflp-worker-01 (1/4)
-[Result] mat-mul-8136f7ba-b354-4e70-a2cf-070d4ab8fddd-task-01 <- desktop-qbgbflp-worker-02 (2/4)
-[Result] mat-mul-8136f7ba-b354-4e70-a2cf-070d4ab8fddd-task-03 <- desktop-qbgbflp-worker-01 (3/4)
-[Result] mat-mul-8136f7ba-b354-4e70-a2cf-070d4ab8fddd-task-04 <- desktop-qbgbflp-worker-02 (4/4)
->>> HOAN THANH NHAN MA TRAN TRONG 570 ms!
-
-=== BAT DAU JOB NHAN MA TRAN [500 x 500] * [500 x 500] CHIA THANH 6 TASKS ===
-[Result] mat-mul-5be85ea9-a2b5-497e-bb1c-b5cbec43ce9c-task-01 <- desktop-qbgbflp-worker-03 (1/6)
-[Result] mat-mul-5be85ea9-a2b5-497e-bb1c-b5cbec43ce9c-task-02 <- desktop-qbgbflp-worker-01 (2/6)
-[Result] mat-mul-5be85ea9-a2b5-497e-bb1c-b5cbec43ce9c-task-03 <- desktop-qbgbflp-worker-02 (3/6)
-[Result] mat-mul-5be85ea9-a2b5-497e-bb1c-b5cbec43ce9c-task-04 <- desktop-qbgbflp-worker-03 (4/6)
-[Result] mat-mul-5be85ea9-a2b5-497e-bb1c-b5cbec43ce9c-task-05 <- desktop-qbgbflp-worker-01 (5/6)
-[Result] mat-mul-5be85ea9-a2b5-497e-bb1c-b5cbec43ce9c-task-06 <- desktop-qbgbflp-worker-02 (6/6)
->>> HOAN THANH NHAN MA TRAN TRONG 551 ms!
-[Master] Partition plan async-mul-e6fd0ac0-8bf0-43b8-ae49-c7359c11e4b8: 6 tasks (ADAPTIVE_BOUNDED_ZERO_COPY | effCap=3, machines=1, onlineWorkers=3, zeroCopy=true)
-[Master] Partition plan async-mul-7209a331-b676-4f6f-8af2-aff7920dd70b: 6 tasks (ADAPTIVE_BOUNDED_ZERO_COPY | effCap=3, machines=1, onlineWorkers=3, zeroCopy=true)
-[Result] async-mul-7209a331-b676-4f6f-8af2-aff7920dd70b-task-02 <- desktop-qbgbflp-worker-01 (1/6)
-[Result] async-mul-7209a331-b676-4f6f-8af2-aff7920dd70b-task-01 <- desktop-qbgbflp-worker-03 (2/6)
-[Result] async-mul-7209a331-b676-4f6f-8af2-aff7920dd70b-task-03 <- desktop-qbgbflp-worker-02 (3/6)
-[Result] async-mul-7209a331-b676-4f6f-8af2-aff7920dd70b-task-04 <- desktop-qbgbflp-worker-03 (4/6)
-[Result] async-mul-7209a331-b676-4f6f-8af2-aff7920dd70b-task-05 <- desktop-qbgbflp-worker-01 (5/6)
-[Result] async-mul-7209a331-b676-4f6f-8af2-aff7920dd70b-task-06 <- desktop-qbgbflp-worker-02 (6/6)
-[MasterHttpServer] Da dung HTTP Server an toan.
-[Master Server] Da dung hoat dong an toan.
-[MasterHttpServer] Da dung HTTP Server an toan.
-[Master Server] Da dung hoat dong an toan.
+=== BAT DAU JOB NHAN MA TRAN [20 x 20] * [20 x 20] CHIA THANH 6 TASKS ===
+[Result] mat-mul-3ee871c2-1494-4379-85c8-0bee6a923082-task-01 <- desktop-qbgbflp-worker-01 (1/6)
+[Result] mat-mul-3ee871c2-1494-4379-85c8-0bee6a923082-task-02 <- desktop-qbgbflp-worker-02 (2/6)
+[Result] mat-mul-3ee871c2-1494-4379-85c8-0bee6a923082-task-03 <- desktop-qbgbflp-worker-03 (3/6)
+[Result] mat-mul-3ee871c2-1494-4379-85c8-0bee6a923082-task-06 <- desktop-qbgbflp-worker-03 (4/6)
+[Result] mat-mul-3ee871c2-1494-4379-85c8-0bee6a923082-task-04 <- desktop-qbgbflp-worker-01 (5/6)
+[Result] mat-mul-3ee871c2-1494-4379-85c8-0bee6a923082-task-05 <- desktop-qbgbflp-worker-02 (6/6)
+>>> HOAN THANH NHAN MA TRAN TRONG 255 ms!

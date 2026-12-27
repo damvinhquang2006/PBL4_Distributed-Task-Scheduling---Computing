@@ -82,10 +82,6 @@ export default function App() {
         <TopBar
           cluster={cluster}
           connected={connected}
-          apiPort={apiPort}
-          onApiPortChange={handleApiPortChange}
-          pollIntervalMs={pollIntervalMs}
-          onPollIntervalChange={setPollIntervalMs}
           theme={theme}
           onToggleTheme={toggleTheme}
           onManualRefresh={refresh}

@@ -1,9 +1,9 @@
 Bước 1: Khởi động trọn gói trong 1 PowerShell (không cần mở riêng từng cửa sổ Master / Worker / UI)
 
-Chạy cùng 1 lệnh trên cả máy A và máy B:
-
+Chạy cùng 1 lệnh trên cả máy A 
 ===================================================
-.\scripts\run-all.ps1
+.\scripts\run-all.ps1 -StorageMode dual -SqlitePath "D:\My_PBL4.db"
+.\scripts\run-all.ps1 -StorageMode wal
 ===================================================
 
 

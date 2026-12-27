@@ -833,8 +833,7 @@ export function ClusterManagementPage({ cluster, api, onRefresh, onNotify }) {
                         {m.host && <span className="mono muted" style={{ fontSize: 12 }}>IP: {m.host}</span>}
                       </div>
                       <div className="muted" style={{ fontSize: 12, marginTop: 2 }}>
-                        Sẵn sàng: <strong className="mono">{m.readyWorkers}/{m.totalWorkers}</strong> | Hiệu năng hiệu dụng:{' '}
-                        <strong className="mono">{m.effectiveParallelism}/{m.hostParallelism}</strong> luồng | Đã xong:{' '}
+                        Sẵn sàng: <strong className="mono">{m.readyWorkers}/{m.totalWorkers}</strong> | Đã xong:{' '}
                         <strong className="mono">{m.completedTasks}</strong> tasks
                       </div>
                     </div>
@@ -842,7 +841,6 @@ export function ClusterManagementPage({ cluster, api, onRefresh, onNotify }) {
                     <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
                       <MetricBar label="CPU" value={m.metrics?.cpu} compact />
                       <MetricBar label="RAM" value={m.metrics?.ram} compact />
-                      <MetricBar label="Heap" value={m.metrics?.heap} compact />
                     </div>
                   </div>
 
@@ -863,12 +861,11 @@ export function ClusterManagementPage({ cluster, api, onRefresh, onNotify }) {
                               onChange={() => toggleMachineSelection(machineWorkers)}
                             />
                           </th>
-                          <th>Tên hiển thị & ID</th>
-                          <th>Kết nối & Build</th>
+                          <th>Worker (Name / ID / IP)</th>
                           <th>Trạng thái</th>
-                          <th>Task đang giữ</th>
-                          <th>Tải & Tài nguyên</th>
-                          <th>Heartbeat</th>
+                          <th>Task (Đang giữ / Đã xong)</th>
+                          <th>CPU / RAM</th>
+                          <th>Heartbeat cuối</th>
                           <th>Thao tác</th>
                         </tr>
                       </thead>
@@ -925,9 +922,12 @@ export function ClusterManagementPage({ cluster, api, onRefresh, onNotify }) {
                                     {renameError && <div className="error-text" style={{ marginTop: 4 }}>{renameError}</div>}
                                   </div>
                                 ) : (
-                                  <div>
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                                      <strong>{w.displayName || w.workerId}</strong>
+                                  <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                                      <span>
+                                        <span className="muted" style={{ fontSize: 11 }}>Name: </span>
+                                        <strong>{w.displayName || w.workerId}</strong>
+                                      </span>
                                       <button
                                         type="button"
                                         className="btn btn-sm btn-icon"
@@ -937,25 +937,23 @@ export function ClusterManagementPage({ cluster, api, onRefresh, onNotify }) {
                                       >
                                         <Pencil size={12} />
                                       </button>
+                                      {jarMismatch && (
+                                        <span
+                                          className="badge badge-warning"
+                                          title={`Worker JAR: ${w.jarSha256} != Master: ${masterSha}`}
+                                        >
+                                          Lệch bản build JAR
+                                        </span>
+                                      )}
                                     </div>
-                                    <div className="mono muted" style={{ fontSize: 11 }}>{w.workerId}</div>
+                                    <div className="mono muted" style={{ fontSize: 11 }}>
+                                      ID: {w.workerId}
+                                    </div>
+                                    <div className="mono muted" style={{ fontSize: 11 }}>
+                                      IP: {w.host}:{w.port}
+                                    </div>
                                   </div>
                                 )}
-                              </td>
-
-                              <td>
-                                <div className="mono" style={{ fontSize: 12 }}>
-                                  {w.host}:{w.port}
-                                </div>
-                                <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', marginTop: 3 }}>
-                                  <span className="badge badge-neutral mono">grp:{w.processGroupId || 'default'}</span>
-                                  {w.supervised && <span className="badge badge-info">supervised</span>}
-                                  {jarMismatch && (
-                                    <span className="badge badge-warning" title={`Worker JAR: ${w.jarSha256} != Master: ${masterSha}`}>
-                                      Lệch phiên bản JAR
-                                    </span>
-                                  )}
-                                </div>
                               </td>
 
                               <td>
@@ -963,10 +961,15 @@ export function ClusterManagementPage({ cluster, api, onRefresh, onNotify }) {
                               </td>
 
                               <td>
-                                {Array.isArray(w.currentTaskIds) && w.currentTaskIds.length > 0 ? (
+                                <div className="mono" style={{ fontSize: 12 }}>
+                                  Đang giữ: <strong>{w.activeTasks}</strong>
+                                  {' | '}
+                                  Đã xong: <strong>{w.completedTasks}</strong>
+                                </div>
+                                {Array.isArray(w.currentTaskIds) && w.currentTaskIds.length > 0 && (
                                   <div
                                     className="mono"
-                                    style={{ display: 'flex', gap: 4, flexWrap: 'wrap', fontSize: 11 }}
+                                    style={{ display: 'flex', gap: 4, flexWrap: 'wrap', fontSize: 11, marginTop: 4 }}
                                     title={w.currentTaskIds.join(', ')}
                                   >
                                     {w.currentTaskIds.slice(0, 2).map((taskId) => (
@@ -978,21 +981,13 @@ export function ClusterManagementPage({ cluster, api, onRefresh, onNotify }) {
                                       <span className="badge badge-neutral mono">+{w.currentTaskIds.length - 2}</span>
                                     )}
                                   </div>
-                                ) : w.activeTasks > 0 ? (
-                                  <span className="badge badge-info mono">Đang chạy {w.activeTasks} task</span>
-                                ) : (
-                                  <span className="muted mono">—</span>
                                 )}
                               </td>
 
                               <td>
-                                <div className="mono" style={{ fontSize: 12, marginBottom: 4 }}>
-                                  Task: <strong>{w.activeTasks}/{w.capacity}</strong> | Xong: <strong>{w.completedTasks}</strong>
-                                </div>
                                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                                   <MetricBar label="CPU" value={w.metrics?.cpu} compact />
                                   <MetricBar label="RAM" value={w.metrics?.ram} compact />
-                                  <MetricBar label="Heap" value={w.metrics?.heap} compact />
                                 </div>
                               </td>
 

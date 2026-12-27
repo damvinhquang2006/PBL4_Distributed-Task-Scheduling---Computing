@@ -1,13 +1,15 @@
 package com.pbl4.master;
 
+import com.pbl4.master.controller.MasterServer;
+
 import com.fasterxml.jackson.databind.JsonNode;
-import com.pbl4.app.SupervisorLease;
-import com.pbl4.core.model.WorkerInfo;
-import com.pbl4.core.model.WorkerStatus;
-import com.pbl4.core.network.JsonUtils;
-import com.pbl4.master.http.MasterHttpServer;
-import com.pbl4.worker.WorkerConfig;
-import com.pbl4.worker.WorkerNode;
+import com.pbl4.common.process.SupervisorLease;
+import com.pbl4.model.entity.WorkerInfo;
+import com.pbl4.model.enums.WorkerStatus;
+import com.pbl4.common.util.JsonUtils;
+import com.pbl4.master.controller.MasterHttpServer;
+import com.pbl4.common.config.WorkerConfig;
+import com.pbl4.worker.runtime.WorkerNode;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
