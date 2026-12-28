@@ -25,7 +25,7 @@ export default function App() {
   const [toast, setToast] = useState(null);
 
   const api = useMemo(() => createMasterApi(() => apiPort), [apiPort]);
-  const { cluster, jobs, connected, error, loading, refresh } = useClusterPoller(apiPort, pollIntervalMs);
+  const { cluster, jobs, solveHistory, connected, error, loading, refresh } = useClusterPoller(apiPort, pollIntervalMs);
 
   // Sync hash -> tab
   useEffect(() => {
@@ -149,7 +149,7 @@ export default function App() {
           hidden={activeTab !== 'solver'}
           style={{ display: activeTab === 'solver' ? 'block' : 'none' }}
         >
-          <ProblemSolverPage cluster={cluster} api={api} onOpenJob={handleOpenJob} onNotify={handleNotify} />
+          <ProblemSolverPage cluster={cluster} api={api} onOpenJob={handleOpenJob} onRefresh={refresh} onNotify={handleNotify} />
         </section>
         <section
           role="tabpanel"
@@ -176,6 +176,7 @@ export default function App() {
           <JobsTelemetryPage
             cluster={cluster}
             jobs={jobs}
+            solveHistory={solveHistory}
             selectedJobId={selectedJobId}
             onSelectJobId={setSelectedJobId}
             api={api}

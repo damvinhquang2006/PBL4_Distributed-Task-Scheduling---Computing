@@ -98,3 +98,8 @@
 [Worker] REGISTERED desktop-qbgbflp-worker-16 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5213 -> Master 127.0.0.1:5000
 [Worker] REGISTERED desktop-qbgbflp-worker-14 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5211 -> Master 127.0.0.1:5000
 [WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 3/3 | opened 3/3
+[WorkerCluster] laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | opened=1/1 | ports=5201-5201 | compute limit=15 | Master=127.0.0.1:5000
+[WorkerCluster] Waiting for REGISTER_ACK; opened ports are not confirmed registrations.
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 0/1 | opened 1/1
+[Worker] REGISTERED desktop-qbgbflp-worker-12 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5201 -> Master 127.0.0.1:5000
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 1/1 | opened 1/1

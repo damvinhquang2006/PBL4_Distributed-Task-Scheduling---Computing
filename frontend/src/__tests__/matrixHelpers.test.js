@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  MATRIX_SAMPLE_EXAMPLES,
   MAX_MATRIX_CELLS,
+  cloneMatrix,
   isUnaryOperation,
   matrixToCsv,
   parseMatrixText,
@@ -49,6 +51,66 @@ describe('matrixHelpers', () => {
     const bad = parseMatrixText('1, 2\n3, 4, 5');
     expect(bad.matrix).toBeNull();
     expect(bad.error).toContain('Số cột không đồng nhất');
+  });
+
+  it('provides valid, mathematically sound built-in matrix sample examples', () => {
+    const syncExamples = MATRIX_SAMPLE_EXAMPLES.filter((e) => e.scaleMode === 'sync');
+    const asyncExamples = MATRIX_SAMPLE_EXAMPLES.filter((e) => e.scaleMode === 'async');
+    expect(syncExamples.length).toBeGreaterThanOrEqual(9);
+    expect(asyncExamples.length).toBeGreaterThanOrEqual(5);
+
+    const ids = new Set();
+    for (const ex of MATRIX_SAMPLE_EXAMPLES) {
+      expect(ids.has(ex.id)).toBe(false);
+      ids.add(ex.id);
+
+      const unary = isUnaryOperation(ex.operation);
+      if (ex.scaleMode === 'sync') {
+        const rA = ex.matrixA.length;
+        const cA = ex.matrixA[0].length;
+        expect(rA).toBeGreaterThan(0);
+        expect(rA).toBeLessThanOrEqual(30);
+        expect(cA).toBeLessThanOrEqual(30);
+        const rB = unary ? 1 : ex.matrixB.length;
+        const cB = unary ? 1 : ex.matrixB[0].length;
+        expect(validateMatrixDimensions(ex.operation, rA, cA, rB, cB, ex.scalar ?? 2)).toBeNull();
+
+        if (ex.operation === '%') {
+          for (const row of ex.matrixB) {
+            for (const cell of row) {
+              expect(cell).not.toBe(0);
+            }
+          }
+        }
+      } else {
+        const rB = unary ? 1 : ex.rowsB;
+        const cB = unary ? 1 : ex.colsB;
+        expect(validateMatrixDimensions(ex.operation, ex.rowsA, ex.colsA, rB, cB, ex.scalar ?? 2)).toBeNull();
+      }
+    }
+
+    // Verify unimodular inverse sample: A * A^-1 === I
+    const invSample = syncExamples.find((e) => e.id === 'sync-inv-3x3');
+    const expectedInv = [
+      [-24, 18, 5],
+      [20, -15, -4],
+      [-5, 4, 1],
+    ];
+    for (let i = 0; i < 3; i++) {
+      for (let j = 0; j < 3; j++) {
+        let sum = 0;
+        for (let k = 0; k < 3; k++) {
+          sum += invSample.matrixA[i][k] * expectedInv[k][j];
+        }
+        expect(sum).toBe(i === j ? 1 : 0);
+      }
+    }
+
+    // Verify cloneMatrix prevents mutating the built-in sample
+    const mulSample = syncExamples.find((e) => e.id === 'sync-mul-3x3');
+    const copied = cloneMatrix(mulSample.matrixA);
+    copied[0][0] = 999;
+    expect(mulSample.matrixA[0][0]).toBe(1);
   });
 });
 

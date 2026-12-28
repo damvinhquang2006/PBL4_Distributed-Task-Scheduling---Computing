@@ -45,8 +45,12 @@ public class MatrixOperations {
         return C;
     }
 
+    public static final int MUL_BLOCK_I = 32;
+    public static final int MUL_BLOCK_K = 64;
+    public static final int MUL_BLOCK_J = 128;
+
     /**
-     * Nhân 2 ma trận cục bộ C = A * B (Đơn luồng - Baseline).
+     * Nhân 2 ma trận cục bộ C = A * B (Đơn luồng có cache-blocking/tiling - Baseline).
      */
     public static Matrix multiply(Matrix A, Matrix B) {
         if (A.getCols() != B.getRows()) {
@@ -55,22 +59,8 @@ public class MatrixOperations {
                     A.getRows(), A.getCols(), B.getRows(), B.getCols()));
         }
         int r = A.getRows();
-        int kDim = A.getCols();
         int c = B.getCols();
-        Matrix C = new Matrix(r, c);
-        double[][] aData = A.getData();
-        double[][] bData = B.getData();
-        double[][] cData = C.getData();
-
-        for (int i = 0; i < r; i++) {
-            for (int k = 0; k < kDim; k++) {
-                double aVal = aData[i][k];
-                for (int j = 0; j < c; j++) {
-                    cData[i][j] += aVal * bData[k][j];
-                }
-            }
-        }
-        return C;
+        return new Matrix(multiplySlice(A.getData(), B.getData(), c));
     }
 
     /**
@@ -88,21 +78,47 @@ public class MatrixOperations {
     }
 
     /**
-     * Phép toán tính toán trên Worker: Nhân một lát cắt dòng của A với toàn bộ B.
+     * Phép toán tính toán trên Worker: Nhân một lát cắt dòng của A với toàn bộ B
+     * sử dụng cache-blocking (tiling) giữ sub-block B và C trong L1/L2 cache,
+     * đồng thời giữ đúng thứ tự cộng theo k từ 0..kDim-1.
      * C_slice = A_slice * B
      */
     public static double[][] multiplySlice(double[][] sliceA, double[][] dataB, int colsB) {
+        return multiplySliceTiled(sliceA, dataB, colsB, null);
+    }
+
+    public static double[][] multiplySliceTiled(double[][] sliceA, double[][] dataB, int colsB,
+                                                BiConsumer<Integer, Integer> progress) {
         int sliceRows = sliceA.length;
         int kDim = sliceA[0].length;
         double[][] resultSlice = new double[sliceRows][colsB];
 
-        for (int i = 0; i < sliceRows; i++) {
-            for (int k = 0; k < kDim; k++) {
-                double aVal = sliceA[i][k];
-                for (int j = 0; j < colsB; j++) {
-                    resultSlice[i][j] += aVal * dataB[k][j];
+        for (int ii = 0; ii < sliceRows; ii += MUL_BLOCK_I) {
+            int iEnd = Math.min(ii + MUL_BLOCK_I, sliceRows);
+            if (progress != null) {
+                progress.accept(ii, sliceRows);
+            }
+            for (int kk = 0; kk < kDim; kk += MUL_BLOCK_K) {
+                int kEnd = Math.min(kk + MUL_BLOCK_K, kDim);
+                for (int jj = 0; jj < colsB; jj += MUL_BLOCK_J) {
+                    int jEnd = Math.min(jj + MUL_BLOCK_J, colsB);
+                    for (int i = ii; i < iEnd; i++) {
+                        double[] aRow = sliceA[i];
+                        double[] cRow = resultSlice[i];
+                        for (int k = kk; k < kEnd; k++) {
+                            double aVal = aRow[k];
+                            if (aVal == 0.0) continue;
+                            double[] bRow = dataB[k];
+                            for (int j = jj; j < jEnd; j++) {
+                                cRow[j] += aVal * bRow[j];
+                            }
+                        }
+                    }
                 }
             }
+        }
+        if (progress != null) {
+            progress.accept(sliceRows, sliceRows);
         }
         return resultSlice;
     }

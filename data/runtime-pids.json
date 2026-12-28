@@ -1,0 +1,25 @@
+﻿{
+    "startedAt":  "2026-12-28T20:59:07.3101795+07:00",
+    "machineId":  "desktop-qbgbflp",
+    "machineName":  "DESKTOP-QBGBFLP",
+    "masterPort":  5000,
+    "httpPort":  8080,
+    "uiPort":  5173,
+    "workerCount":  3,
+    "startWorkerPort":  5101,
+    "radminAddress":  "26.212.222.230",
+    "lanAddress":  "192.168.0.102",
+    "pids":  {
+                 "masterSupervisor":  6908,
+                 "workerSupervisor":  21464,
+                 "ui":  31328
+             },
+    "logs":  {
+                 "masterOut":  "D:\\New folder (2)\\PBL4_Distributed Task Scheduling \u0026 Computing\\data\\logs\\master-5000.out.log",
+                 "masterErr":  "D:\\New folder (2)\\PBL4_Distributed Task Scheduling \u0026 Computing\\data\\logs\\master-5000.err.log",
+                 "workerOut":  "D:\\New folder (2)\\PBL4_Distributed Task Scheduling \u0026 Computing\\data\\logs\\workers-desktop-qbgbflp-5101.out.log",
+                 "workerErr":  "D:\\New folder (2)\\PBL4_Distributed Task Scheduling \u0026 Computing\\data\\logs\\workers-desktop-qbgbflp-5101.err.log",
+                 "uiOut":  "D:\\New folder (2)\\PBL4_Distributed Task Scheduling \u0026 Computing\\data\\logs\\ui-5173.out.log",
+                 "uiErr":  "D:\\New folder (2)\\PBL4_Distributed Task Scheduling \u0026 Computing\\data\\logs\\ui-5173.err.log"
+             }
+}

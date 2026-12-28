@@ -55,6 +55,9 @@ public final class ClusterSnapshot {
             entry.getValue().put("hostParallelism", w.hostParallelism);
             entry.getValue().put("metrics", w.metrics);
             entry.getValue().put("host", w.getHost());
+            Double ewma = scheduler.getMachineEwmaMsPerUnit(entry.getKey());
+            entry.getValue().put("ewmaMsPerWorkUnit", ewma == null ? null : Math.round(ewma * 1000.0) / 1000.0);
+            entry.getValue().put("ewmaSamples", scheduler.getMachineEwmaSamples(entry.getKey()));
         }
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("masterSession", session); result.put("generatedAt", System.currentTimeMillis());

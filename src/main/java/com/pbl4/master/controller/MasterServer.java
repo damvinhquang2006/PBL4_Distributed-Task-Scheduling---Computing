@@ -58,6 +58,62 @@ public class MasterServer {
     private ServerSocket serverSocket;
     private ExecutorService connectionThreadPool;
     private long jobTimeoutMs = 300_000;
+    private static final int MAX_STRONG_RESULT_MATRICES = 8;
+    private static final long MAX_STRONG_RESULT_BYTES = Math.min(
+            256L * 1024L * 1024L,
+            Math.max(64L * 1024L * 1024L, Runtime.getRuntime().maxMemory() / 5L));
+    private final Object resultCacheLock = new Object();
+    private final LinkedHashMap<String, CachedResultMatrix> strongResultCache =
+            new LinkedHashMap<>(16, 0.75f, true);
+    private long strongResultBytes = 0L;
+
+    private record CachedResultMatrix(AsyncJobRecord record, Matrix matrix, long estimatedBytes) {}
+
+    private static long estimateMatrixBytes(Matrix matrix) {
+        if (matrix == null) return 0L;
+        return (long) matrix.getRows() * matrix.getCols() * 8L + (long) matrix.getRows() * 16L + 64L;
+    }
+
+    private void cacheResultMatrix(AsyncJobRecord rec, Matrix matrix) {
+        if (rec == null || matrix == null) return;
+        long bytes = estimateMatrixBytes(matrix);
+        rec.softResultMatrix = new java.lang.ref.SoftReference<>(matrix);
+        synchronized (resultCacheLock) {
+            CachedResultMatrix previous = strongResultCache.remove(rec.jobId);
+            if (previous != null) {
+                strongResultBytes -= previous.estimatedBytes();
+            }
+            if (bytes <= MAX_STRONG_RESULT_BYTES) {
+                rec.resultMatrix = matrix;
+                strongResultCache.put(rec.jobId, new CachedResultMatrix(rec, matrix, bytes));
+                strongResultBytes += bytes;
+                Iterator<Map.Entry<String, CachedResultMatrix>> it = strongResultCache.entrySet().iterator();
+                while (it.hasNext()
+                        && (strongResultCache.size() > MAX_STRONG_RESULT_MATRICES || strongResultBytes > MAX_STRONG_RESULT_BYTES)) {
+                    Map.Entry<String, CachedResultMatrix> eldest = it.next();
+                    if (eldest.getKey().equals(rec.jobId)) {
+                        continue;
+                    }
+                    it.remove();
+                    strongResultBytes -= eldest.getValue().estimatedBytes();
+                    // Demote evicted matrix to SoftReference so GC can reclaim it under memory pressure.
+                    eldest.getValue().record().resultMatrix = null;
+                }
+            } else {
+                rec.resultMatrix = null;
+            }
+        }
+    }
+
+    private void clearResultMatrixCache() {
+        synchronized (resultCacheLock) {
+            for (CachedResultMatrix entry : strongResultCache.values()) {
+                entry.record().resultMatrix = null;
+            }
+            strongResultCache.clear();
+            strongResultBytes = 0L;
+        }
+    }
     public MasterServer(int port) { this(port, "0.0.0.0"); }
     public MasterServer(int port, String bindHost) {
         this(port, bindHost, Path.of(System.getProperty("pbl4.dataDir", "data"), "master-" + port));
@@ -103,8 +159,11 @@ public class MasterServer {
             });
             dispatcher.setAttemptRecorder(new JobDispatcher.AttemptRecorder() {
                 @Override public void record(Task task, WorkerInfo worker) throws IOException {
+                    record(task, worker, task.attemptId);
+                }
+                @Override public void record(Task task, WorkerInfo worker, String attemptId) throws IOException {
                     if (stateStore.hasJob(task.getJobId())) stateStore.recordAttempt(task.getJobId(), task.getTaskId(),
-                        task.attemptId, worker.getWorkerId(), worker.sessionId, session, System.currentTimeMillis());
+                        attemptId, worker.getWorkerId(), worker.sessionId, session, System.currentTimeMillis());
                 }
                 @Override public void transition(Task task, WorkerInfo worker, String attemptId, String state, String reason) throws IOException {
                     if (stateStore.hasJob(task.getJobId())) stateStore.updateAttemptState(task.getJobId(), task.getTaskId(),
@@ -139,26 +198,26 @@ public class MasterServer {
             String title = "Tinh toan ma tran phan tan [" + op + "]: A [" + rowsA + " x " + colsA + "]";
             AsyncJobRecord rec = new AsyncJobRecord(saved.jobId, title, op, Math.max(1, saved.totalTasks), saved.startedAt, saved.deadlineAt);
             rec.request = request;
-            rec.persistedResults.putAll(saved.results);
-            rec.completedTasks = saved.results.size();
-            saved.results.values().forEach(result -> rec.workerCompletedTasks.merge(result.getWorkerId(), 1L, Long::sum));
+            rec.completedTasks = Math.max(saved.completedTaskIds.size(), saved.resultArtifacts.size());
+            if (!saved.resultArtifacts.isEmpty()) {
+                saved.resultArtifacts.values().forEach(ref -> {
+                    if (ref.workerId() != null) rec.workerCompletedTasks.merge(ref.workerId(), 1L, Long::sum);
+                });
+            } else if (!saved.results.isEmpty()) {
+                saved.results.values().forEach(result -> rec.workerCompletedTasks.merge(result.getWorkerId(), 1L, Long::sum));
+            }
             if ("COMPLETED".equals(saved.state) && saved.resultSummary != null) {
                 rec.status = JobStatus.COMPLETED;
                 rec.resultSummary = com.pbl4.common.util.JsonUtils.getMapper().convertValue(saved.resultSummary,
                     new com.fasterxml.jackson.core.type.TypeReference<>() {});
-                if (maxCells <= 1_000_000L && !saved.results.isEmpty()) {
-                    MatrixJobPlan plan = planFromRequest(request);
-                    List<Task> tasks = plan.tasks(saved.jobId, Math.max(1, saved.totalTasks));
-                    Job done = new Job(saved.jobId, title, tasks.get(0).getTaskType());
-                    done.setTasks(tasks);
-                    saved.results.values().forEach(done::addResult);
-                    rec.result = plan.aggregate(done);
-                    if (rec.result instanceof Matrix matrix) rec.resultMatrix = matrix;
-                } else if (Boolean.TRUE.equals(rec.resultSummary.get("isScalar"))) {
+                if (Boolean.TRUE.equals(rec.resultSummary.get("isScalar"))) {
                     rec.result = rec.resultSummary.get("resultScalar");
                 } else {
                     rec.result = rec.resultSummary.get("result");
                 }
+                // Never eagerly load resultMatrix for historical completed jobs on restart;
+                // getAsyncResultPage / getJobProgress lazily load from disk via LRU + SoftReference cache.
+                stripHeavyRequestData(rec);
                 rec.progressPercent = 100;
                 rec.completedTasks = rec.totalTasks;
                 rec.totalUnits = Math.max(1, rec.totalTasks);
@@ -168,6 +227,7 @@ public class MasterServer {
             } else if ("FAILED".equals(saved.state) || "CANCELLED".equals(saved.state)) {
                 rec.status = "CANCELLED".equals(saved.state) ? JobStatus.CANCELLED : JobStatus.FAILED;
                 rec.error = saved.error;
+                stripHeavyRequestData(rec);
                 rec.totalUnits = Math.max(1, rec.totalTasks);
                 rec.completedUnits = Math.min(rec.totalUnits, rec.completedTasks);
                 rec.progressPercent = rec.totalUnits == 0 ? 0 : rec.completedUnits * 100.0 / rec.totalUnits;
@@ -176,6 +236,7 @@ public class MasterServer {
             } else if (saved.deadlineAt > 0 && saved.deadlineAt <= now) {
                 rec.status = JobStatus.FAILED;
                 rec.error = "Bài toán đã hết thời hạn khi Master khởi động lại.";
+                stripHeavyRequestData(rec);
                 rec.totalUnits = Math.max(1, rec.totalTasks);
                 rec.completedUnits = Math.min(rec.totalUnits, rec.completedTasks);
                 rec.progressPercent = rec.totalUnits == 0 ? 0 : rec.completedUnits * 100.0 / rec.totalUnits;
@@ -186,7 +247,9 @@ public class MasterServer {
                 List<Task> tasks = plan.tasks(saved.jobId, Math.max(1, saved.totalTasks));
                 rec.totalTasks = tasks.size();
                 rec.totalUnits = tasks.stream().mapToLong(t -> Math.max(1, t.workUnits)).sum();
-                rec.completedUnits = tasks.stream().filter(t -> saved.results.containsKey(t.getTaskId())).mapToLong(t -> Math.max(1, t.workUnits)).sum();
+                rec.completedUnits = tasks.stream()
+                        .filter(t -> saved.completedTaskIds.contains(t.getTaskId()) || saved.results.containsKey(t.getTaskId()))
+                        .mapToLong(t -> Math.max(1, t.workUnits)).sum();
                 rec.progressPercent = rec.totalUnits == 0 ? 0 : rec.completedUnits * 100.0 / rec.totalUnits;
                 rec.status = JobStatus.RECOVERING;
             }
@@ -231,9 +294,9 @@ public class MasterServer {
     }
     private void handle(Socket socket) {
         try (socket;
-             var reader = new BufferedReader(new InputStreamReader(socket.getInputStream(), StandardCharsets.UTF_8));
-             var writer = new BufferedWriter(new OutputStreamWriter(socket.getOutputStream(), StandardCharsets.UTF_8))) {
-            Message request = SocketMessenger.receiveMessage(reader); if (request == null) return;
+             var in = new BufferedInputStream(socket.getInputStream(), 65536);
+             var out = new BufferedOutputStream(socket.getOutputStream(), 65536)) {
+            Message request = SocketMessenger.receiveMessage(in); if (request == null) return;
             Message response;
             if (request.protocolVersion != Message.CURRENT_VERSION) response = reply(MessageType.REGISTER_REJECTED, "Protocol v4 required; update the JAR on both laptops and restart Master/Workers");
             else switch (request.getType()) {
@@ -264,7 +327,7 @@ public class MasterServer {
                 }
                 default -> response = reply(MessageType.REGISTER_REJECTED, "Unsupported message");
             }
-            SocketMessenger.sendMessage(writer, response);
+            SocketMessenger.sendMessage(out, response);
             if (response.getType() == MessageType.REGISTER_ACK) {
                 WorkerInfo w = request.getWorkerInfo();
                 System.out.printf("[Master] REGISTERED %s | laptop=%s (%s) | %s:%d%n", w.getWorkerId(), w.machineId, w.machineName, w.getHost(), w.getPort());
@@ -778,6 +841,7 @@ public class MasterServer {
     }
     public synchronized void stop() {
         running.set(false);
+        clearResultMatrixCache();
         localWorkerManager.close();
         workerControlPool.shutdownNow();
         dispatcher.close(); registry.shutdown();
@@ -906,13 +970,20 @@ public class MasterServer {
         public volatile long durationMs;
         public volatile Object result;
         public volatile Matrix resultMatrix;
+        public volatile java.lang.ref.SoftReference<Matrix> softResultMatrix;
         public volatile Map<String, Object> resultSummary;
+
+        public Matrix getCachedResultMatrix() {
+            Matrix strong = resultMatrix;
+            if (strong != null) return strong;
+            java.lang.ref.SoftReference<Matrix> ref = softResultMatrix;
+            return ref != null ? ref.get() : null;
+        }
         public volatile String error;
         public final List<Map<String, Object>> failoverLogs = Collections.synchronizedList(new ArrayList<>());
-        public volatile Map<String, String> activeWorkerAssignments = new ConcurrentHashMap<>();
+        public volatile Map<String, String> activeWorkerAssignments = Map.of();
         public volatile Map<String, Object> request = Map.of();
         public volatile Map<String, Object> partitionPlan;
-        public final Map<String, TaskResult> persistedResults = new ConcurrentHashMap<>();
 
         public AsyncJobRecord(String jobId, String title, String operation, int totalTasks) {
             this(jobId, title, operation, totalTasks, System.currentTimeMillis(), 0);
@@ -1039,21 +1110,69 @@ public class MasterServer {
         return value;
     }
 
+    private static void stripHeavyRequestData(AsyncJobRecord rec) {
+        if (rec == null) return;
+        Map<String, Object> req = rec.request;
+        if (req == null || req.isEmpty() || (!req.containsKey("matrixA") && !req.containsKey("matrixB"))) {
+            return;
+        }
+        Map<String, Object> compact = new LinkedHashMap<>(req);
+        compact.remove("matrixA");
+        compact.remove("matrixB");
+        rec.request = Collections.unmodifiableMap(compact);
+    }
+
+    private Matrix loadAndCacheResultMatrix(AsyncJobRecord rec) {
+        try {
+            Map<String, TaskResult> loaded = stateStore.loadJobResults(rec.jobId);
+            if (loaded.isEmpty()) {
+                return null;
+            }
+            Map<String, Object> req = rec.request;
+            String op = String.valueOf(req.getOrDefault("operation", "+")).trim().toLowerCase(Locale.ROOT);
+            if ("*".equals(op)) op = "x";
+            int rowsA = req.get("rowsA") instanceof Number n ? n.intValue() : 0;
+            int colsA = req.get("colsA") instanceof Number n ? n.intValue() : 0;
+            int colsB = req.get("colsB") instanceof Number n ? n.intValue() : colsA;
+            Job done = new Job(rec.jobId, rec.title, com.pbl4.model.enums.TaskType.MATRIX_ADD);
+            loaded.values().forEach(done::addResult);
+            Object aggregated = switch (op) {
+                case "det" -> ResultAggregator.aggregateMatrixDeterminant(done);
+                case "rank" -> ResultAggregator.aggregateMatrixRank(done, colsA);
+                case "t" -> ResultAggregator.aggregateMatrixTranspose(done, rowsA, colsA);
+                default -> ResultAggregator.aggregateMatrix(done, rowsA, "x".equals(op) ? colsB : colsA);
+            };
+            done.getResults().clear();
+            done.setFinalOutput(null);
+            if (aggregated instanceof Matrix m) {
+                cacheResultMatrix(rec, m);
+                return m;
+            }
+            return null;
+        } catch (IOException e) {
+            throw new IllegalStateException("Không thể đọc kết quả ma trận từ đĩa: " + e.getMessage(), e);
+        }
+    }
+
     private void resumeAsyncMatrixJob(AsyncJobRecord record) {
         long remainingMs = record.deadlineAt - System.currentTimeMillis();
         if (remainingMs <= 0) {
             record.error = "Bài toán đã hết thời hạn khi Master khởi động lại."; record.status = JobStatus.FAILED;
+            stripHeavyRequestData(record);
             persistJobState(record); return;
         }
         try {
             MatrixJobPlan plan = planFromRequest(record.request);
             List<Task> tasks = plan.tasks(record.jobId, Math.max(1, record.totalTasks));
             Job job = new Job(record.jobId, record.title, tasks.get(0).getTaskType()); job.setTasks(tasks);
-            record.persistedResults.values().forEach(job::addResult);
+            Map<String, TaskResult> loaded = stateStore.loadJobResults(record.jobId);
+            loaded.values().forEach(job::addResult);
             synchronized (record) { if (record.status == JobStatus.RECOVERING) record.status = JobStatus.RUNNING; }
             executeAsyncMatrixJob(record, plan, job, remainingMs);
         } catch (Exception e) {
-            record.error = "Không thể phục hồi bài toán: " + e.getMessage(); record.status = JobStatus.FAILED; persistJobState(record);
+            record.error = "Không thể phục hồi bài toán: " + e.getMessage(); record.status = JobStatus.FAILED;
+            stripHeavyRequestData(record);
+            persistJobState(record);
         }
     }
 
@@ -1087,6 +1206,17 @@ public class MasterServer {
                     : "Distributed computation failed or timed out. Check Worker logs and connections.");
             }
             Object output = plan.aggregate(job);
+            List<String> finishedWorkerIds = job.getResults().values().stream().map(TaskResult::getWorkerId).distinct().sorted().toList();
+            Map<String, Long> finishedWorkers = new TreeMap<>();
+            job.getResults().values().forEach(r -> finishedWorkers.merge(r.getWorkerId(), 1L, Long::sum));
+            List<String> finishedMachineIds = job.getResults().values().stream().map(r -> registry.getWorker(r.getWorkerId()))
+                .filter(Objects::nonNull).map(w -> w.machineId).distinct().sorted().toList();
+            // Release all intermediate task slices and job output reference immediately after aggregation.
+            job.getResults().clear();
+            job.setFinalOutput(null);
+            for (Task t : job.getTasks()) t.releasePayload();
+            rec.activeWorkerAssignments = Map.of();
+
             Map<String, Object> summary = new LinkedHashMap<>();
             summary.put("success", true);
             summary.put("operation", plan.operation);
@@ -1098,19 +1228,15 @@ public class MasterServer {
                 summary.put("partitionPlan", rec.partitionPlan);
             }
             summary.put("workersOnline", registry.getAvailableWorkers().size());
-            List<String> finishedWorkerIds = job.getResults().values().stream().map(TaskResult::getWorkerId).distinct().sorted().toList();
             summary.put("workerIds", finishedWorkerIds);
             Map<String, String> workerDisplayNames = new LinkedHashMap<>();
             for (String wid : finishedWorkerIds) {
                 workerDisplayNames.put(wid, resolveWorkerDisplayName(wid));
             }
             summary.put("workerDisplayNames", workerDisplayNames);
-            Map<String, Long> finishedWorkers = new TreeMap<>();
-            job.getResults().values().forEach(r -> finishedWorkers.merge(r.getWorkerId(), 1L, Long::sum));
             rec.workerCompletedTasks = Map.copyOf(finishedWorkers);
             summary.put("workerCompletedTasks", finishedWorkers);
-            summary.put("machineIds", job.getResults().values().stream().map(r -> registry.getWorker(r.getWorkerId()))
-                .filter(Objects::nonNull).map(w -> w.machineId).distinct().sorted().toList());
+            summary.put("machineIds", finishedMachineIds);
             if (output instanceof Matrix matrix) {
                 summary.put("rows", matrix.getRows());
                 summary.put("cols", matrix.getCols());
@@ -1128,7 +1254,8 @@ public class MasterServer {
                 summary.put("sampleGrid", grid);
                 summary.put("rowIndices", rows);
                 summary.put("colIndices", cols);
-                rec.result = grid; rec.resultMatrix = matrix;
+                rec.result = grid;
+                cacheResultMatrix(rec, matrix);
             } else {
                 summary.put("isSampled", false);
                 summary.put("resultScalar", output);
@@ -1180,11 +1307,56 @@ public class MasterServer {
             }
         } finally {
             monitor.shutdownNow();
-            rec.activeWorkerAssignments = new ConcurrentHashMap<>();
+            rec.activeWorkerAssignments = Map.of();
             rec.endTime = System.currentTimeMillis();
             rec.durationMs = rec.endTime - rec.startTime;
+            stripHeavyRequestData(rec);
             job.getResults().clear();
+            job.setFinalOutput(null);
+            for (Task t : job.getTasks()) t.releasePayload();
         }
+    }
+
+    public record BenchmarkMatrixOutcome(
+            boolean success,
+            int taskCount,
+            String transportMode,
+            Map<String, Object> partitionPlan,
+            double distributedTimeMs
+    ) {}
+
+    public BenchmarkMatrixOutcome runMatrixPlanBenchmark(MatrixJobPlan plan) {
+        String safeOp = switch (plan.operation) {
+            case "+" -> "add";
+            case "-" -> "sub";
+            case "%" -> "mod";
+            case "x", "*" -> "mul";
+            default -> plan.operation.replaceAll("[^A-Za-z0-9._-]", "_");
+        };
+        String jobId = "bench-" + safeOp + "-" + UUID.randomUUID();
+        AdaptivePartitionPlanner.PartitionDecision decision = planPartitionsForPlan(plan, 0);
+        List<Task> tasks = plan.tasks(jobId, decision.taskCount());
+        Job job = new Job(jobId, String.format("Benchmark [%s]: %dx%d", plan.operation, plan.rowsA, plan.colsA), tasks.get(0).getTaskType());
+        job.setTasks(tasks);
+        String transportMode = plan.usesExactGenerator ? "EXACT_GENERATOR_ZERO_COPY" : "SLICE_PAYLOAD";
+        long startNs = System.nanoTime();
+        boolean ok = false;
+        try {
+            if (dispatcher.execute(job, jobTimeoutMs)) {
+                plan.aggregate(job);
+                ok = true;
+            }
+        } finally {
+            job.getResults().clear();
+            job.setFinalOutput(null);
+            for (Task t : job.getTasks()) t.releasePayload();
+        }
+        double elapsedMs = (System.nanoTime() - startNs) / 1_000_000.0;
+        return new BenchmarkMatrixOutcome(ok, tasks.size(), transportMode, decision.toMap(), elapsedMs);
+    }
+
+    public Double measureSequentialBenchmark(MatrixJobPlan plan, Map<String, Object> summary) {
+        return measureSequentialBaseline(plan, summary);
     }
 
     private Double measureSequentialBaseline(MatrixJobPlan plan, Map<String, Object> summary) {
@@ -1196,24 +1368,41 @@ public class MasterServer {
                         : new Matrix(com.pbl4.algorithm.matrix.MatrixGenerators.generateFull(plan.rowsA, plan.colsA, plan.specA));
                 Matrix matB = !plan.binary ? null : (plan.b != null ? plan.b
                         : new Matrix(com.pbl4.algorithm.matrix.MatrixGenerators.generateFull(plan.rowsB, plan.colsB, plan.specB)));
-                long seqStart = System.nanoTime();
-                switch (op) {
-                    case "+" -> com.pbl4.algorithm.matrix.MatrixOperations.add(matA, matB);
-                    case "-" -> com.pbl4.algorithm.matrix.MatrixOperations.subtract(matA, matB);
-                    case "%" -> com.pbl4.algorithm.matrix.MatrixOperations.modulo(matA, matB);
-                    case "x" -> com.pbl4.algorithm.matrix.MatrixOperations.multiply(matA, matB);
-                    case "scalar" -> com.pbl4.algorithm.matrix.MatrixOperations.multiplyScalar(matA, plan.scalar);
-                    case "t" -> com.pbl4.algorithm.matrix.MatrixOperations.transpose(matA);
-                    case "inv" -> com.pbl4.algorithm.matrix.MatrixOperations.inverse(matA);
-                    case "det" -> com.pbl4.algorithm.matrix.MatrixOperations.determinant(matA);
-                    case "rank" -> com.pbl4.algorithm.matrix.MatrixOperations.rank(matA);
-                    default -> { return null; }
+                Runnable work = () -> {
+                    switch (op) {
+                        case "+" -> com.pbl4.algorithm.matrix.MatrixOperations.add(matA, matB);
+                        case "-" -> com.pbl4.algorithm.matrix.MatrixOperations.subtract(matA, matB);
+                        case "%" -> com.pbl4.algorithm.matrix.MatrixOperations.modulo(matA, matB);
+                        case "x" -> com.pbl4.algorithm.matrix.MatrixOperations.multiply(matA, matB);
+                        case "scalar" -> com.pbl4.algorithm.matrix.MatrixOperations.multiplyScalar(matA, plan.scalar);
+                        case "t" -> com.pbl4.algorithm.matrix.MatrixOperations.transpose(matA);
+                        case "inv" -> com.pbl4.algorithm.matrix.MatrixOperations.inverse(matA);
+                        case "det" -> com.pbl4.algorithm.matrix.MatrixOperations.determinant(matA);
+                        case "rank" -> com.pbl4.algorithm.matrix.MatrixOperations.rank(matA);
+                        default -> throw new IllegalArgumentException("Unsupported op: " + op);
+                    }
+                };
+                if (!Set.of("+", "-", "%", "x", "scalar", "t", "inv", "det", "rank").contains(op)) {
+                    return null;
                 }
+                // Warmup pass to stabilize JIT and CPU frequency before taking median.
+                long warmStart = System.nanoTime();
+                work.run();
+                double warmMs = (System.nanoTime() - warmStart) / 1_000_000.0;
+                int rounds = warmMs > 400.0 ? 1 : 3;
+                double[] samples = new double[rounds];
+                for (int i = 0; i < rounds; i++) {
+                    long seqStart = System.nanoTime();
+                    work.run();
+                    samples[i] = (System.nanoTime() - seqStart) / 1_000_000.0;
+                }
+                Arrays.sort(samples);
                 summary.put("sequentialEstimated", false);
-                return (System.nanoTime() - seqStart) / 1_000_000.0;
+                summary.put("sequentialSamples", rounds);
+                return samples[rounds / 2];
             }
             // For matrices > 1M cells up to 50M cells, calibrate sequentially on a representative row slice
-            // without allocating an extra 400 MB matrix or stalling for minutes on O(N^3) operations.
+            // with warmup + median so timings are stable without stalling for minutes.
             if (Set.of("+", "-", "%", "scalar", "t").contains(op)) {
                 int totalRows = plan.rowsA;
                 int cols = plan.colsA;
@@ -1223,59 +1412,64 @@ public class MasterServer {
                 double[][] bData = !plan.binary ? null : (plan.b != null ? plan.b.getData()
                         : com.pbl4.algorithm.matrix.MatrixGenerators.generateSlice(0, sampleRows, cols, plan.specB));
                 double[] rowBuf = new double[cols];
-                long seqStart = System.nanoTime();
-                for (int r = 0; r < sampleRows; r++) {
-                    double[] ra = aData[r];
-                    if ("+".equals(op)) {
-                        double[] rb = bData[r];
-                        for (int c = 0; c < cols; c++) rowBuf[c] = ra[c] + rb[c];
-                    } else if ("-".equals(op)) {
-                        double[] rb = bData[r];
-                        for (int c = 0; c < cols; c++) rowBuf[c] = ra[c] - rb[c];
-                    } else if ("%".equals(op)) {
-                        double[] rb = bData[r];
-                        for (int c = 0; c < cols; c++) rowBuf[c] = rb[c] == 0 ? 0.0 : ra[c] % rb[c];
-                    } else if ("scalar".equals(op)) {
-                        for (int c = 0; c < cols; c++) rowBuf[c] = ra[c] * plan.scalar;
-                    } else {
-                        for (int c = 0; c < cols; c++) rowBuf[c] = ra[c];
+                Runnable pass = () -> {
+                    for (int r = 0; r < sampleRows; r++) {
+                        double[] ra = aData[r];
+                        if ("+".equals(op)) {
+                            double[] rb = bData[r];
+                            for (int c = 0; c < cols; c++) rowBuf[c] = ra[c] + rb[c];
+                        } else if ("-".equals(op)) {
+                            double[] rb = bData[r];
+                            for (int c = 0; c < cols; c++) rowBuf[c] = ra[c] - rb[c];
+                        } else if ("%".equals(op)) {
+                            double[] rb = bData[r];
+                            for (int c = 0; c < cols; c++) rowBuf[c] = rb[c] == 0 ? 0.0 : ra[c] % rb[c];
+                        } else if ("scalar".equals(op)) {
+                            for (int c = 0; c < cols; c++) rowBuf[c] = ra[c] * plan.scalar;
+                        } else {
+                            for (int c = 0; c < cols; c++) rowBuf[c] = ra[c];
+                        }
                     }
+                };
+                pass.run();
+                double[] samples = new double[3];
+                for (int i = 0; i < 3; i++) {
+                    long seqStart = System.nanoTime();
+                    pass.run();
+                    samples[i] = (System.nanoTime() - seqStart) / 1_000_000.0;
                 }
-                double sampleMs = (System.nanoTime() - seqStart) / 1_000_000.0;
+                Arrays.sort(samples);
                 summary.put("sequentialEstimated", sampleRows < totalRows);
-                return sampleMs * ((double) totalRows / sampleRows);
+                summary.put("sequentialSamples", 3);
+                return samples[1] * ((double) totalRows / sampleRows);
             }
             if ("x".equals(op)) {
                 int totalRows = plan.rowsA;
                 int inner = plan.colsA;
                 int colsB = plan.colsB;
-                int sampleRows = Math.max(1, Math.min(totalRows, Math.max(2, (int) (100_000L / Math.max(1, inner)))));
+                long opsPerRow = Math.max(1L, (long) inner * colsB);
+                // Always multiply against the FULL B matrix so L3 cache-miss behavior matches real sequential execution.
+                int sampleRows = (int) Math.max(4L, Math.min(Math.min(totalRows, 32), Math.max(4L, 150_000_000L / opsPerRow)));
+                sampleRows = Math.min(totalRows, sampleRows);
                 double[][] aData = plan.a != null ? plan.a.getData()
                         : com.pbl4.algorithm.matrix.MatrixGenerators.generateSlice(0, sampleRows, inner, plan.specA);
-                boolean sampleBTile = (plan.b == null && (long) plan.rowsB * colsB > 4_000_000L);
-                int bTile = sampleBTile ? Math.min(inner, 256) : inner;
-                double[][] bSample = plan.b != null ? plan.b.getData()
-                        : (sampleBTile
-                            ? com.pbl4.algorithm.matrix.MatrixGenerators.generateSlice(0, bTile, colsB, plan.specB)
-                            : com.pbl4.algorithm.matrix.MatrixGenerators.generateFull(plan.rowsB, colsB, plan.specB));
-                double[] rowBuf = new double[colsB];
-                long seqStart = System.nanoTime();
-                for (int r = 0; r < sampleRows; r++) {
-                    Arrays.fill(rowBuf, 0.0);
-                    double[] ra = aData[r];
-                    for (int k = 0; k < bTile; k++) {
-                        double aik = ra[k];
-                        if (aik == 0.0) continue;
-                        double[] bk = bSample[k];
-                        for (int c = 0; c < colsB; c++) {
-                            rowBuf[c] += aik * bk[c];
-                        }
-                    }
+                double[][] bData = plan.b != null ? plan.b.getData()
+                        : com.pbl4.algorithm.matrix.MatrixGenerators.generateFull(plan.rowsB, colsB, plan.specB);
+                final int rowsToRun = sampleRows;
+                double[][] warmA = Arrays.copyOfRange(aData, 0, Math.min(2, rowsToRun));
+                double[][] sampleA = (aData.length == rowsToRun) ? aData : Arrays.copyOfRange(aData, 0, rowsToRun);
+                // Warmup against full B using the exact same cache-blocked kernel as Workers.
+                com.pbl4.algorithm.matrix.MatrixOperations.multiplySlice(warmA, bData, colsB);
+                double[] samples = new double[3];
+                for (int i = 0; i < 3; i++) {
+                    long seqStart = System.nanoTime();
+                    com.pbl4.algorithm.matrix.MatrixOperations.multiplySlice(sampleA, bData, colsB);
+                    samples[i] = (System.nanoTime() - seqStart) / 1_000_000.0;
                 }
-                double sampleMs = (System.nanoTime() - seqStart) / 1_000_000.0;
-                double scaleFactor = ((double) totalRows / sampleRows) * ((double) inner / bTile);
-                summary.put("sequentialEstimated", sampleRows < totalRows || bTile < inner);
-                return sampleMs * scaleFactor;
+                Arrays.sort(samples);
+                summary.put("sequentialEstimated", rowsToRun < totalRows);
+                summary.put("sequentialSamples", 3);
+                return samples[1] * ((double) totalRows / rowsToRun);
             }
             summary.put("sequentialNote", "Ma trận > 1.000.000 phần tử bỏ qua chạy tuần tự trực tiếp cho phép tính bậc 3.");
             return null;
@@ -1379,7 +1573,28 @@ public class MasterServer {
         }
 
         if (rec.status == JobStatus.COMPLETED) {
-            resp.put("result", rec.result);
+            Object publishedResult = rec.result;
+            boolean isScalar = rec.resultSummary != null && Boolean.TRUE.equals(rec.resultSummary.get("isScalar"));
+            if (publishedResult == null && !isScalar) {
+                long rows = rec.resultSummary != null && rec.resultSummary.get("rows") instanceof Number n ? n.longValue()
+                        : (rec.request.get("rowsA") instanceof Number n ? n.longValue() : 0L);
+                long cols = rec.resultSummary != null && rec.resultSummary.get("cols") instanceof Number n ? n.longValue()
+                        : ("x".equals(rec.operation) && rec.request.get("colsB") instanceof Number nb ? nb.longValue()
+                        : (rec.request.get("colsA") instanceof Number n ? n.longValue() : 0L));
+                if (rows * cols > 0 && rows * cols <= 10_000L) {
+                    Matrix cached = rec.getCachedResultMatrix();
+                    if (cached == null) {
+                        synchronized (rec) {
+                            cached = rec.getCachedResultMatrix();
+                            if (cached == null) {
+                                cached = loadAndCacheResultMatrix(rec);
+                            }
+                        }
+                    }
+                    publishedResult = cached;
+                }
+            }
+            resp.put("result", publishedResult);
             if (rec.resultSummary != null) {
                 Map<String, Object> summaryCopy = new LinkedHashMap<>(rec.resultSummary);
                 Object widsObj = summaryCopy.get("workerIds");
@@ -1421,22 +1636,20 @@ public class MasterServer {
         AsyncJobRecord rec = asyncJobs.get(jobId);
         if (rec == null) return null;
         if (rec.status != JobStatus.COMPLETED) return Map.of("jobId", jobId, "status", rec.status.name());
-        if (rec.resultMatrix == null && !rec.persistedResults.isEmpty()
-                && (rec.resultSummary == null || !Boolean.TRUE.equals(rec.resultSummary.get("isScalar")))) {
+        Matrix matrix = rec.getCachedResultMatrix();
+        if (matrix != null) {
+            cacheResultMatrix(rec, matrix);
+        } else if (rec.resultSummary == null || !Boolean.TRUE.equals(rec.resultSummary.get("isScalar"))) {
             synchronized (rec) {
-                if (rec.resultMatrix == null && !rec.persistedResults.isEmpty()) {
-                    MatrixJobPlan plan = planFromRequest(rec.request);
-                    List<Task> tasks = plan.tasks(rec.jobId, Math.max(1, rec.totalTasks));
-                    Job done = new Job(rec.jobId, rec.title, tasks.get(0).getTaskType());
-                    done.setTasks(tasks);
-                    rec.persistedResults.values().forEach(done::addResult);
-                    Object aggregated = plan.aggregate(done);
-                    if (aggregated instanceof Matrix m) rec.resultMatrix = m;
+                matrix = rec.getCachedResultMatrix();
+                if (matrix == null) {
+                    matrix = loadAndCacheResultMatrix(rec);
+                } else {
+                    cacheResultMatrix(rec, matrix);
                 }
             }
         }
-        if (rec.resultMatrix == null) return Map.of("jobId", jobId, "status", "COMPLETED", "scalar", rec.result);
-        Matrix matrix = rec.resultMatrix;
+        if (matrix == null) return Map.of("jobId", jobId, "status", "COMPLETED", "scalar", rec.result);
         if (matrix.getRows() <= 0 || matrix.getCols() <= 0) {
             return Map.of("jobId", jobId, "status", "COMPLETED", "rows", 0, "cols", 0,
                     "startRow", 0, "rowCount", 0, "startCol", 0, "colCount", 0, "result", List.of());
@@ -1512,6 +1725,7 @@ public class MasterServer {
                 rec.endTime = System.currentTimeMillis();
                 rec.durationMs = rec.endTime - rec.startTime;
                 dispatcher.cancel(jobId);
+                stripHeavyRequestData(rec);
                 persistJobState(rec);
                 recordSolveHistory(buildAsyncHistoryEntry(rec, null, null));
                 return true;

@@ -5,18 +5,17 @@
 [Master] Listening 0.0.0.0:5000
 [MasterHttpServer] REST API Server san sang tai: http://localhost:8080/api/
 [MasterApp] Che do nen (headless) da san sang. Chay .\scripts\stop-all.ps1 hoac Ctrl+C de dung.
-[Registry] REGISTER [desktop-qbgbflp-worker-01 @ 127.0.0.1:5101 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
 [Registry] REGISTER [desktop-qbgbflp-worker-02 @ 127.0.0.1:5102 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
-[Master] REGISTERED desktop-qbgbflp-worker-01 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5101
 [Registry] REGISTER [desktop-qbgbflp-worker-03 @ 127.0.0.1:5103 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
 [Master] REGISTERED desktop-qbgbflp-worker-02 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5102
+[Registry] REGISTER [desktop-qbgbflp-worker-01 @ 127.0.0.1:5101 | Status: ONLINE | Active: 0 | Done: 0] | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP)
 [Master] REGISTERED desktop-qbgbflp-worker-03 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5103
-
-=== BAT DAU JOB NHAN MA TRAN [20 x 20] * [20 x 20] CHIA THANH 6 TASKS ===
-[Result] mat-mul-3ee871c2-1494-4379-85c8-0bee6a923082-task-01 <- desktop-qbgbflp-worker-01 (1/6)
-[Result] mat-mul-3ee871c2-1494-4379-85c8-0bee6a923082-task-02 <- desktop-qbgbflp-worker-02 (2/6)
-[Result] mat-mul-3ee871c2-1494-4379-85c8-0bee6a923082-task-03 <- desktop-qbgbflp-worker-03 (3/6)
-[Result] mat-mul-3ee871c2-1494-4379-85c8-0bee6a923082-task-06 <- desktop-qbgbflp-worker-03 (4/6)
-[Result] mat-mul-3ee871c2-1494-4379-85c8-0bee6a923082-task-04 <- desktop-qbgbflp-worker-01 (5/6)
-[Result] mat-mul-3ee871c2-1494-4379-85c8-0bee6a923082-task-05 <- desktop-qbgbflp-worker-02 (6/6)
->>> HOAN THANH NHAN MA TRAN TRONG 255 ms!
+[Master] REGISTERED desktop-qbgbflp-worker-01 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5101
+[Result] bench-mul-7c679562-f385-4029-b2a6-26f652b22d29-task-01 <- desktop-qbgbflp-worker-01 (1/2)
+[Result] bench-mul-7c679562-f385-4029-b2a6-26f652b22d29-task-02 <- desktop-qbgbflp-worker-01 (2/2)
+[Result] bench-mul-365810d4-85ee-4017-b229-9a3a24ffd6f6-task-01 <- desktop-qbgbflp-worker-02 (1/6)
+[Result] bench-mul-365810d4-85ee-4017-b229-9a3a24ffd6f6-task-02 <- desktop-qbgbflp-worker-03 (2/6)
+[Result] bench-mul-365810d4-85ee-4017-b229-9a3a24ffd6f6-task-03 <- desktop-qbgbflp-worker-01 (3/6)
+[Result] bench-mul-365810d4-85ee-4017-b229-9a3a24ffd6f6-task-04 <- desktop-qbgbflp-worker-02 (4/6)
+[Result] bench-mul-365810d4-85ee-4017-b229-9a3a24ffd6f6-task-05 <- desktop-qbgbflp-worker-03 (5/6)
+[Result] bench-mul-365810d4-85ee-4017-b229-9a3a24ffd6f6-task-06 <- desktop-qbgbflp-worker-01 (6/6)

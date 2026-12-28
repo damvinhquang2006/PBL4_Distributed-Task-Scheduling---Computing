@@ -103,6 +103,7 @@ export function ClusterManagementPage({ cluster, api, onRefresh, onNotify }) {
   }, [localWorkersData]);
 
   const aliveBatches = useMemo(() => localBatches.filter((b) => b.alive), [localBatches]);
+  const stoppedBatches = useMemo(() => localBatches.filter((b) => !b.alive), [localBatches]);
 
   const machineIdOptions = useMemo(() => {
     const set = new Set();
@@ -263,6 +264,70 @@ export function ClusterManagementPage({ cluster, api, onRefresh, onNotify }) {
     }
   };
 
+  const handleRestartBatch = async (batch) => {
+    setLocalBusy(true);
+    setLocalError(null);
+    try {
+      const payload = {
+        count: Number(batch.count) || 1,
+        ...(batch.startPort ? { startPort: Number(batch.startPort) } : {}),
+        machineId: batch.machineId || effectiveLocalMachineId,
+        startPaused: Boolean(batch.startPaused),
+      };
+      const res = await api.startLocalWorkers(payload);
+      await Promise.all([refreshLocalWorkers(), onRefresh()]);
+      const startedCount = res?.batch?.count ?? res?.count ?? payload.count;
+      onNotify?.(
+        `Đã bật lại ${startedCount} Worker từ nhóm ${batch.batchId} (${payload.machineId}).`,
+        'success'
+      );
+    } catch (err) {
+      setLocalError(err.message);
+      onNotify?.(err.message, 'danger');
+    } finally {
+      setLocalBusy(false);
+    }
+  };
+
+  const handleRestartAllStoppedBatches = async () => {
+    if (stoppedBatches.length === 0) return;
+    setLocalBusy(true);
+    setLocalError(null);
+    let restartedBatches = 0;
+    let restartedWorkers = 0;
+    const errors = [];
+    try {
+      for (const batch of stoppedBatches) {
+        const payload = {
+          count: Number(batch.count) || 1,
+          ...(batch.startPort ? { startPort: Number(batch.startPort) } : {}),
+          machineId: batch.machineId || effectiveLocalMachineId,
+          startPaused: Boolean(batch.startPaused),
+        };
+        try {
+          const res = await api.startLocalWorkers(payload);
+          restartedBatches += 1;
+          restartedWorkers += res?.batch?.count ?? res?.count ?? payload.count;
+        } catch (err) {
+          errors.push(`${batch.batchId}: ${err.message}`);
+        }
+      }
+      await Promise.all([refreshLocalWorkers(), onRefresh()]);
+      if (errors.length > 0) {
+        const msg = `Đã bật lại ${restartedBatches}/${stoppedBatches.length} batch. Lỗi: ${errors.join('; ')}`;
+        setLocalError(msg);
+        onNotify?.(msg, restartedBatches > 0 ? 'warning' : 'danger');
+      } else {
+        onNotify?.(
+          `Đã bật lại toàn bộ ${restartedBatches} batch (${restartedWorkers} Worker cục bộ).`,
+          'success'
+        );
+      }
+    } finally {
+      setLocalBusy(false);
+    }
+  };
+
   // Panel 2: Batch worker admission control
   const executeWorkersState = async (payload) => {
     setBusyAction(true);
@@ -414,7 +479,8 @@ export function ClusterManagementPage({ cluster, api, onRefresh, onNotify }) {
         <div className="card">
           <div className="card-header">
             <h2 className="card-title">
-              <Server size={16} /> Thông tin Master
+              <Server size={18} />
+              <span>Thông tin Master</span>
             </h2>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 13 }}>
@@ -471,7 +537,8 @@ export function ClusterManagementPage({ cluster, api, onRefresh, onNotify }) {
         <div className="card">
           <div className="card-header">
             <h2 className="card-title">
-              <Sliders size={16} /> Thuật toán phân phối &amp; cân bằng tải
+              <Sliders size={18} />
+              <span>Thuật toán phân phối &amp; cân bằng tải</span>
             </h2>
           </div>
           <div className="policy-list">
@@ -502,23 +569,37 @@ export function ClusterManagementPage({ cluster, api, onRefresh, onNotify }) {
         <div className="card-header">
           <div>
             <h2 className="card-title">
-              <PlusCircle size={16} /> Khởi động / Dừng Worker Cục bộ (Demo)
+              <PlusCircle size={18} />
+              <span>Khởi động / Dừng Worker Cục bộ (Demo)</span>
             </h2>
             <p className="card-subtitle">
               Khởi chạy thêm tiến trình Worker ngay trên máy Master (tối đa 32 Worker/lần) hoặc dừng nhanh theo từng batch
             </p>
           </div>
-          {aliveBatches.length > 0 && (
-            <button
-              type="button"
-              className="btn btn-sm btn-danger"
-              disabled={localBusy}
-              onClick={handleStopAllBatches}
-            >
-              <PowerOff size={13} />
-              <span>Dừng tất cả ({aliveBatches.length} batch)</span>
-            </button>
-          )}
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            {stoppedBatches.length > 0 && (
+              <button
+                type="button"
+                className="btn btn-sm btn-success"
+                disabled={localBusy || !cluster}
+                onClick={handleRestartAllStoppedBatches}
+              >
+                <Play size={13} />
+                <span>Bật lại tất cả ({stoppedBatches.length} batch)</span>
+              </button>
+            )}
+            {aliveBatches.length > 0 && (
+              <button
+                type="button"
+                className="btn btn-sm btn-danger"
+                disabled={localBusy}
+                onClick={handleStopAllBatches}
+              >
+                <PowerOff size={13} />
+                <span>Dừng tất cả ({aliveBatches.length} batch)</span>
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="grid-2-equal">
@@ -659,7 +740,7 @@ export function ClusterManagementPage({ cluster, api, onRefresh, onNotify }) {
                           </div>
                         )}
                       </div>
-                      {batch.alive && (
+                      {batch.alive ? (
                         <button
                           type="button"
                           className="btn btn-sm btn-danger"
@@ -668,6 +749,16 @@ export function ClusterManagementPage({ cluster, api, onRefresh, onNotify }) {
                         >
                           <Square size={12} />
                           <span>Dừng hoạt động</span>
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          className="btn btn-sm btn-success"
+                          disabled={localBusy || !cluster}
+                          onClick={() => handleRestartBatch(batch)}
+                        >
+                          <Play size={12} />
+                          <span>Bật lại</span>
                         </button>
                       )}
                     </div>
@@ -683,7 +774,9 @@ export function ClusterManagementPage({ cluster, api, onRefresh, onNotify }) {
       <div className="card">
         <div className="card-header">
           <div>
-            <h2 className="card-title">Danh sách Máy & Đội Worker ({workers.length})</h2>
+            <h2 className="card-title">
+              <span>Danh sách Máy & Đội Worker ({workers.length})</span>
+            </h2>
             <p className="card-subtitle">
               Worker được gom nhóm theo từng máy vật lý/ảo (machineId) trong cùng phiên Master
             </p>
@@ -1003,7 +1096,7 @@ export function ClusterManagementPage({ cluster, api, onRefresh, onNotify }) {
                                   onClick={() => handleToggleClick(w)}
                                   title={
                                     isOffline
-                                      ? 'Worker đang ngoại tuyến, không thể thao tác'
+                                      ? 'Worker đã dừng tiến trình (OFFLINE). Hãy bấm "Bật lại" ở batch đã dừng phía trên hoặc khởi động Worker cục bộ mới.'
                                       : w.paused
                                         ? 'Cho phép Worker nhận việc trở lại'
                                         : 'Tạm dừng giao việc mới cho Worker này'

@@ -233,7 +233,8 @@ export function BenchmarkPage({ cluster, api, onRefresh, onNotify }) {
         <div className="card-header">
           <div>
             <h2 className="card-title">
-              <Gauge size={16} /> Thiết lập Thí nghiệm Benchmark
+              <Gauge size={18} />
+              <span>Thiết lập Thí nghiệm Benchmark</span>
             </h2>
             <p className="card-subtitle">So sánh hiệu năng Tuần tự vs 1 Worker vs N Worker</p>
           </div>
@@ -381,25 +382,31 @@ export function BenchmarkPage({ cluster, api, onRefresh, onNotify }) {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
         <div className="card">
           <div className="card-header">
-            <h2 className="card-title">Kết quả Benchmark đợt hiện tại</h2>
+            <h2 className="card-title">
+              <span>Kết quả Benchmark đợt hiện tại</span>
+            </h2>
           </div>
 
           {kpis ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               <div className="kpi-grid">
                 <div className="kpi-card">
-                  <div className="kpi-label">Tuần tự (Sequential)</div>
+                  <div className="kpi-label">Thời gian tuần tự</div>
                   <div className="kpi-value">{formatDurationMs(kpis.sequentialMs)}</div>
                 </div>
                 <div className="kpi-card">
-                  <div className="kpi-label">1 Worker</div>
+                  <div className="kpi-label">Thời gian phân tán (1 Worker)</div>
                   <div className="kpi-value">{formatDurationMs(kpis.oneWorkerMs)}</div>
                 </div>
                 <div className="kpi-card">
-                  <div className="kpi-label">Nhanh nhất ({kpis.bestWorkers} Worker)</div>
+                  <div className="kpi-label">Thời gian phân tán nhanh nhất ({kpis.bestWorkers} Worker)</div>
                   <div className="kpi-value" style={{ color: 'var(--success)' }}>
                     {formatDurationMs(kpis.bestDistMs)}
                   </div>
+                </div>
+                <div className="kpi-card">
+                  <div className="kpi-label">Tổng thời gian job</div>
+                  <div className="kpi-value">{formatDurationMs(kpis.bestDistMs)}</div>
                 </div>
                 <div className="kpi-card">
                   <div className="kpi-label">Speedup tối đa</div>
@@ -456,7 +463,9 @@ export function BenchmarkPage({ cluster, api, onRefresh, onNotify }) {
         <div className="card">
           <div className="card-header">
             <div>
-              <h2 className="card-title">Lịch sử Benchmark ({history.length})</h2>
+              <h2 className="card-title">
+                <span>Lịch sử Benchmark ({history.length})</span>
+              </h2>
               <p className="card-subtitle">Lưu tự động trên trình duyệt (localStorage)</p>
             </div>
             <div className="chip-row">
@@ -482,8 +491,9 @@ export function BenchmarkPage({ cluster, api, onRefresh, onNotify }) {
                     <th>Bài toán</th>
                     <th>Size</th>
                     <th>Workers</th>
-                    <th>Tuần tự</th>
-                    <th>Phân tán</th>
+                    <th>Thời gian tuần tự</th>
+                    <th>Thời gian phân tán</th>
+                    <th>Tổng thời gian job</th>
                     <th>Speedup</th>
                     <th>Hiệu suất</th>
                   </tr>
@@ -504,6 +514,7 @@ export function BenchmarkPage({ cluster, api, onRefresh, onNotify }) {
                         </td>
                         <td className="mono">{formatDurationMs(item.sequentialTimeMs)}</td>
                         <td className="mono"><strong>{formatDurationMs(item.distributedTimeMs)}</strong></td>
+                        <td className="mono">{formatDurationMs(item.distributedTimeMs)}</td>
                         <td className="mono">{item.speedup != null ? `${Number(item.speedup).toFixed(2)}x` : '—'}</td>
                         <td className="mono">{item.efficiency != null ? `${Number(item.efficiency).toFixed(1)}%` : '—'}</td>
                       </tr>

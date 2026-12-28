@@ -13,10 +13,29 @@ import { ConfirmDialog } from '../components/ConfirmDialog';
 import { formatDurationMs, formatNumber, formatTimestamp, resolveWorkerLabel, shortHash } from '../utils/formatters';
 
 const JOB_STATUSES = ['ALL', 'RUNNING', 'COMPLETED', 'FAILED', 'CANCELLED'];
+const JOB_MODES = [
+  { value: 'ALL', label: 'Tất cả loại' },
+  { value: 'ASYNC_MATRIX', label: 'Bất đồng bộ (Async)' },
+  { value: 'SYNC_MATRIX', label: 'Đồng bộ (Sync)' },
+  { value: 'BENCHMARK', label: 'Benchmark' },
+];
+
+function getModeMeta(mode) {
+  switch (mode) {
+    case 'SYNC_MATRIX':
+      return { label: 'Sync', className: 'badge-info' };
+    case 'BENCHMARK':
+      return { label: 'Benchmark', className: 'badge-warning' };
+    case 'ASYNC_MATRIX':
+    default:
+      return { label: 'Async', className: 'badge-neutral' };
+  }
+}
 
 export function JobsTelemetryPage({
   cluster,
   jobs = [],
+  solveHistory = [],
   selectedJobId,
   onSelectJobId,
   api,
@@ -24,6 +43,7 @@ export function JobsTelemetryPage({
   onNotify,
 }) {
   const [statusFilter, setStatusFilter] = useState('ALL');
+  const [modeFilter, setModeFilter] = useState('ALL');
   const [jobProgress, setJobProgress] = useState(null);
   const [progressError, setProgressError] = useState(null);
   const [cancelTarget, setCancelTarget] = useState(null);
@@ -38,11 +58,58 @@ export function JobsTelemetryPage({
   const [resultLoading, setResultLoading] = useState(false);
   const [resultError, setResultError] = useState(null);
 
+  const mergedJobs = useMemo(() => {
+    const byId = new Map();
+    for (const job of jobs) {
+      if (!job?.jobId) continue;
+      byId.set(job.jobId, {
+        ...job,
+        mode: job.mode || 'ASYNC_MATRIX',
+        isHistoryOnly: false,
+      });
+    }
+    for (const entry of solveHistory) {
+      const id = entry?.historyId;
+      if (!id) continue;
+      if (byId.has(id)) {
+        const existing = byId.get(id);
+        byId.set(id, {
+          ...existing,
+          mode: existing.mode || entry.mode || 'ASYNC_MATRIX',
+          historyEntry: entry,
+        });
+      } else {
+        byId.set(id, {
+          jobId: id,
+          title: entry.title || `${entry.mode || 'JOB'} [${entry.operation || '?'}]`,
+          operation: entry.operation,
+          mode: entry.mode || 'SYNC_MATRIX',
+          status: entry.status || 'COMPLETED',
+          totalTasks: entry.totalTasks || 0,
+          completedTasks: entry.status === 'COMPLETED' ? (entry.totalTasks || 0) : 0,
+          progressPercent: entry.status === 'COMPLETED' ? 100 : 0,
+          startedAt: entry.recordedAt || 0,
+          error: entry.error || null,
+          isHistoryOnly: true,
+          historyEntry: entry,
+        });
+      }
+    }
+    return Array.from(byId.values()).sort((a, b) => (b.startedAt || 0) - (a.startedAt || 0));
+  }, [jobs, solveHistory]);
+
   const sortedJobs = useMemo(() => {
-    const list = [...jobs].sort((a, b) => (b.startedAt || 0) - (a.startedAt || 0));
-    if (statusFilter === 'ALL') return list;
-    return list.filter((j) => j.status === statusFilter);
-  }, [jobs, statusFilter]);
+    return mergedJobs.filter((j) => {
+      if (statusFilter !== 'ALL' && j.status !== statusFilter) return false;
+      if (modeFilter !== 'ALL' && (j.mode || 'ASYNC_MATRIX') !== modeFilter) return false;
+      return true;
+    });
+  }, [mergedJobs, statusFilter, modeFilter]);
+
+  const selectedItem = useMemo(
+    () => mergedJobs.find((j) => j.jobId === selectedJobId) || null,
+    [mergedJobs, selectedJobId]
+  );
 
   // Auto select first job if none selected
   useEffect(() => {
@@ -63,9 +130,12 @@ export function JobsTelemetryPage({
     setResultError(null);
   }, [selectedJobId]);
 
+  const isSelectedHistoryOnly = Boolean(selectedItem?.isHistoryOnly);
+
   const fetchProgress = useCallback(async () => {
-    if (!selectedJobId) {
+    if (!selectedJobId || isSelectedHistoryOnly) {
       setJobProgress(null);
+      setProgressError(null);
       return;
     }
     try {
@@ -76,15 +146,15 @@ export function JobsTelemetryPage({
     } catch (err) {
       setProgressError(err.message);
     }
-  }, [selectedJobId, api]);
+  }, [selectedJobId, isSelectedHistoryOnly, api]);
 
-  // Poll selected job progress
+  // Poll selected async job progress
   useEffect(() => {
     fetchProgress();
-    if (!selectedJobId) return undefined;
+    if (!selectedJobId || isSelectedHistoryOnly) return undefined;
     const timer = setInterval(fetchProgress, 1500);
     return () => clearInterval(timer);
-  }, [fetchProgress, selectedJobId]);
+  }, [fetchProgress, selectedJobId, isSelectedHistoryOnly]);
 
   const isCurrentProgress = Boolean(jobProgress && jobProgress.jobId === selectedJobId);
 
@@ -159,35 +229,53 @@ export function JobsTelemetryPage({
     <div className="jobs-layout">
       {/* Left Column: Job List */}
       <div className="card">
-        <div className="card-header">
+        <div className="card-header" style={{ flexWrap: 'wrap', gap: 8 }}>
           <div>
             <h2 className="card-title">
-              <Activity size={16} /> Danh sách Job ({sortedJobs.length})
+              <Activity size={18} />
+              <span>Danh sách Job ({sortedJobs.length})</span>
             </h2>
-            <p className="card-subtitle">Mới nhất hiển thị trên đầu</p>
+            <p className="card-subtitle">Bao gồm Async, Sync &amp; Benchmark (mới nhất trên đầu)</p>
           </div>
-          <select
-            aria-label="Lọc trạng thái Job"
-            className="select-sm"
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-          >
-            {JOB_STATUSES.map((st) => (
-              <option key={st} value={st}>
-                {st === 'ALL' ? 'Tất cả trạng thái' : st}
-              </option>
-            ))}
-          </select>
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+            <select
+              aria-label="Lọc loại Job"
+              className="select-sm"
+              value={modeFilter}
+              onChange={(e) => setModeFilter(e.target.value)}
+            >
+              {JOB_MODES.map((m) => (
+                <option key={m.value} value={m.value}>
+                  {m.label}
+                </option>
+              ))}
+            </select>
+            <select
+              aria-label="Lọc trạng thái Job"
+              className="select-sm"
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value)}
+            >
+              {JOB_STATUSES.map((st) => (
+                <option key={st} value={st}>
+                  {st === 'ALL' ? 'Tất cả trạng thái' : st}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
         {sortedJobs.length === 0 ? (
           <div className="empty-state">
-            Chưa có Job bất đồng bộ nào. Hãy gửi job quy mô lớn ở Tab <strong>1. Giải bài toán</strong>.
+            Chưa có bài toán nào khớp bộ lọc. Hãy giải ma trận ở Tab <strong>1. Giải bài toán</strong> hoặc chạy
+            Benchmark ở Tab <strong>3. Benchmark</strong>.
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxHeight: '72vh', overflowY: 'auto' }}>
             {sortedJobs.map((job) => {
               const active = job.jobId === selectedJobId;
+              const modeMeta = getModeMeta(job.mode);
+              const entry = job.historyEntry;
               return (
                 <div
                   key={job.jobId}
@@ -206,33 +294,52 @@ export function JobsTelemetryPage({
                     <strong style={{ fontSize: 13 }}>{job.title}</strong>
                     <StatusBadge status={job.status} />
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11 }} className="muted mono">
-                    <span title={job.jobId}>{shortHash(job.jobId, 18)}</span>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 11, gap: 6 }} className="muted mono">
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                      <span className={`badge ${modeMeta.className}`} style={{ fontSize: 10, padding: '1px 6px' }}>
+                        {modeMeta.label}
+                      </span>
+                      <span title={job.jobId}>{shortHash(job.jobId, 16)}</span>
+                    </span>
                     <span>{formatTimestamp(job.startedAt)}</span>
                   </div>
-                  <div className="progress-track">
-                    <div
-                      className={`progress-fill ${job.status === 'COMPLETED' ? 'success' : job.status === 'FAILED' ? 'danger' : ''}`}
-                      style={{ width: `${Math.min(100, Number(job.progressPercent || 0))}%` }}
-                    />
-                  </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 12 }}>
-                    <span className="mono">
-                      {job.completedTasks}/{job.totalTasks} tasks ({Number(job.progressPercent || 0).toFixed(1)}%)
-                    </span>
-                    {job.status === 'RUNNING' && (
-                      <button
-                        type="button"
-                        className="btn btn-sm btn-danger"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setCancelTarget(job);
-                        }}
-                      >
-                        <XCircle size={13} /> Hủy
-                      </button>
-                    )}
-                  </div>
+                  {job.isHistoryOnly && entry ? (
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 12 }} className="muted mono">
+                      <span>
+                        {entry.rowsA > 0 ? `${entry.rowsA}×${entry.colsA}` : job.operation}
+                        {entry.workersUsed > 0 ? ` • ${entry.workersUsed} worker` : ''}
+                      </span>
+                      <span>
+                        {entry.distributedTimeMs != null ? formatDurationMs(entry.distributedTimeMs) : '—'}
+                      </span>
+                    </div>
+                  ) : (
+                    <>
+                      <div className="progress-track">
+                        <div
+                          className={`progress-fill ${job.status === 'COMPLETED' ? 'success' : job.status === 'FAILED' ? 'danger' : ''}`}
+                          style={{ width: `${Math.min(100, Number(job.progressPercent || 0))}%` }}
+                        />
+                      </div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 12 }}>
+                        <span className="mono">
+                          {job.completedTasks}/{job.totalTasks} tasks ({Number(job.progressPercent || 0).toFixed(1)}%)
+                        </span>
+                        {job.status === 'RUNNING' && (
+                          <button
+                            type="button"
+                            className="btn btn-sm btn-danger"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setCancelTarget(job);
+                            }}
+                          >
+                            <XCircle size={13} /> Hủy
+                          </button>
+                        )}
+                      </div>
+                    </>
+                  )}
                 </div>
               );
             })}
@@ -244,6 +351,124 @@ export function JobsTelemetryPage({
       <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
         {!selectedJobId ? (
           <div className="card empty-state">Chọn một Job ở danh sách bên trái để xem tiến độ và kết quả chi tiết.</div>
+        ) : isSelectedHistoryOnly && selectedItem?.historyEntry ? (
+          (() => {
+            const entry = selectedItem.historyEntry;
+            const modeMeta = getModeMeta(entry.mode);
+            const workerIds = Array.isArray(entry.workerIds) ? entry.workerIds : [];
+            const machineIds = Array.isArray(entry.machineIds) ? entry.machineIds : [];
+            return (
+              <div className="card">
+                <div className="card-header">
+                  <div>
+                    <h2 className="card-title" style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                      <span>{entry.title || selectedItem.title}</span>
+                      <span className={`badge ${modeMeta.className}`}>{modeMeta.label}</span>
+                    </h2>
+                    <div className="mono muted" style={{ fontSize: 12 }}>
+                      {entry.historyId} • {formatTimestamp(entry.recordedAt)}
+                    </div>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <StatusBadge status={entry.status} />
+                    <button type="button" className="btn btn-sm" onClick={() => onRefresh?.()} title="Làm mới lịch sử">
+                      <RefreshCw size={13} />
+                    </button>
+                  </div>
+                </div>
+
+                <div className="kpi-grid" style={{ marginBottom: 12 }}>
+                  <div className="kpi-card">
+                    <div className="kpi-label">Kích thước</div>
+                    <div className="kpi-value">
+                      {entry.rowsA > 0 ? `${entry.rowsA} × ${entry.colsA}` : '—'}
+                    </div>
+                    {entry.rowsB > 0 && entry.colsB > 0 && (
+                      <div className="kpi-sub">B: {entry.rowsB} × {entry.colsB}</div>
+                    )}
+                  </div>
+                  <div className="kpi-card">
+                    <div className="kpi-label">Thời gian phân tán</div>
+                    <div className="kpi-value">{formatDurationMs(entry.distributedTimeMs)}</div>
+                  </div>
+                  <div className="kpi-card">
+                    <div className="kpi-label">Thời gian tuần tự</div>
+                    <div className="kpi-value">{formatDurationMs(entry.sequentialTimeMs)}</div>
+                    <div className="kpi-sub">
+                      {entry.sequentialTimeMs != null ? '1 luồng CPU đối chiếu' : 'Chưa đo tuần tự'}
+                    </div>
+                  </div>
+                  <div className="kpi-card">
+                    <div className="kpi-label">Tổng thời gian job</div>
+                    <div className="kpi-value">{formatDurationMs(entry.summary?.totalJobTimeMs ?? entry.distributedTimeMs)}</div>
+                  </div>
+                  <div className="kpi-card">
+                    <div className="kpi-label">Speed up</div>
+                    <div className="kpi-value">
+                      {entry.speedup != null && Number.isFinite(Number(entry.speedup))
+                        ? `${Number(entry.speedup).toFixed(2)}x`
+                        : '—'}
+                    </div>
+                    {entry.efficiency != null && Number.isFinite(Number(entry.efficiency)) && (
+                      <div className="kpi-sub">Hiệu suất: {Number(entry.efficiency).toFixed(1)}%</div>
+                    )}
+                  </div>
+                  <div className="kpi-card">
+                    <div className="kpi-label">Số Worker sử dụng</div>
+                    <div className="kpi-value">{entry.workersUsed ?? workerIds.length}</div>
+                    {entry.totalTasks > 0 && (
+                      <div className="kpi-sub">{entry.totalTasks} tasks</div>
+                    )}
+                  </div>
+                </div>
+
+                {entry.scalarResult !== null && entry.scalarResult !== undefined && (
+                  <div className="kpi-card" style={{ textAlign: 'center', marginBottom: 12 }}>
+                    <div className="kpi-label">Giá trị vô hướng ({entry.operation})</div>
+                    <div className="kpi-value" style={{ fontSize: 28, color: 'var(--success)' }}>
+                      {formatNumber(entry.scalarResult)}
+                    </div>
+                  </div>
+                )}
+
+                {entry.error && (
+                  <div className="banner banner-danger" style={{ marginBottom: 12 }}>
+                    <span>{entry.error}</span>
+                  </div>
+                )}
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 12, fontSize: 13 }}>
+                  {entry.sourceMaster && (
+                    <div>
+                      <span className="muted">Master thực thi: </span>
+                      <span className="mono">{entry.sourceMaster}</span>
+                    </div>
+                  )}
+                  {machineIds.length > 0 && (
+                    <div>
+                      <span className="muted">Máy tham gia: </span>
+                      <span className="mono">{machineIds.join(', ')}</span>
+                    </div>
+                  )}
+                  {workerIds.length > 0 && (
+                    <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
+                      <span className="muted">Worker:</span>
+                      {workerIds.map((wid) => (
+                        <span key={wid} className="badge badge-info" title={wid}>
+                          {resolveWorkerLabel(wid, [cluster], wid)}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <div className="hint-box">
+                  Bản ghi này được đồng bộ từ lịch sử lưu trữ bền vững (WAL/SQLite). Chế độ xem chi tiết từng ô ma trận
+                  chỉ áp dụng cho các job bất đồng bộ (<strong>Async</strong>).
+                </div>
+              </div>
+            );
+          })()
         ) : progressError ? (
           <div className="card banner banner-danger">
             <span>{progressError}</span>
@@ -256,7 +481,9 @@ export function JobsTelemetryPage({
             <div className="card">
               <div className="card-header">
                 <div>
-                  <h2 className="card-title">{jobProgress.title}</h2>
+                  <h2 className="card-title">
+                    <span>{jobProgress.title}</span>
+                  </h2>
                   <div className="mono muted" style={{ fontSize: 12 }}>{jobProgress.jobId}</div>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -293,13 +520,36 @@ export function JobsTelemetryPage({
 
               <div className="kpi-grid" style={{ marginBottom: 12 }}>
                 <div className="kpi-card">
-                  <div className="kpi-label">Thời gian đã chạy</div>
+                  <div className="kpi-label">Tổng thời gian job</div>
                   <div className="kpi-value">{formatDurationMs(jobProgress.elapsedMs)}</div>
                 </div>
                 <div className="kpi-card">
-                  <div className="kpi-label">Ước tính còn lại (ETA)</div>
-                  <div className="kpi-value">{formatDurationMs(jobProgress.etaMs)}</div>
+                  <div className="kpi-label">Thời gian phân tán</div>
+                  <div className="kpi-value">
+                    {formatDurationMs(jobProgress.resultSummary?.distributedTimeMs ?? jobProgress.durationMs)}
+                  </div>
                 </div>
+                <div className="kpi-card">
+                  <div className="kpi-label">Thời gian tuần tự</div>
+                  <div className="kpi-value">
+                    {formatDurationMs(jobProgress.resultSummary?.sequentialTimeMs)}
+                  </div>
+                </div>
+                {jobProgress.status === 'COMPLETED' ? (
+                  <div className="kpi-card">
+                    <div className="kpi-label">Speed up</div>
+                    <div className="kpi-value">
+                      {jobProgress.resultSummary?.speedup != null && Number.isFinite(Number(jobProgress.resultSummary.speedup))
+                        ? `${Number(jobProgress.resultSummary.speedup).toFixed(2)}x`
+                        : '—'}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="kpi-card">
+                    <div className="kpi-label">Ước tính còn lại (ETA)</div>
+                    <div className="kpi-value">{formatDurationMs(jobProgress.etaMs)}</div>
+                  </div>
+                )}
                 <div className="kpi-card">
                   <div className="kpi-label">Trong hàng đợi</div>
                   <div className="kpi-value">{jobProgress.queueSize ?? 0}</div>
@@ -333,7 +583,9 @@ export function JobsTelemetryPage({
             {/* 2. Worker Fleet Contribution */}
             <div className="card">
               <div className="card-header">
-                <h2 className="card-title">Đóng góp theo từng Worker ({jobProgress.workerFleet?.length ?? 0})</h2>
+                <h2 className="card-title">
+                  <span>Đóng góp theo từng Worker ({jobProgress.workerFleet?.length ?? 0})</span>
+                </h2>
               </div>
 
               {!jobProgress.workerFleet || jobProgress.workerFleet.length === 0 ? (
@@ -412,7 +664,9 @@ export function JobsTelemetryPage({
             {/* 3. Failover Events */}
             <div className="card">
               <div className="card-header">
-                <h2 className="card-title">Lịch sử Failover &amp; Giao lại Task ({sortedFailoverEvents.length})</h2>
+                <h2 className="card-title">
+                  <span>Lịch sử Failover &amp; Giao lại Task ({sortedFailoverEvents.length})</span>
+                </h2>
               </div>
 
               {sortedFailoverEvents.length === 0 ? (
@@ -450,7 +704,9 @@ export function JobsTelemetryPage({
               <div className="card">
                 <div className="card-header">
                   <div>
-                    <h2 className="card-title">Trình duyệt Kết quả</h2>
+                    <h2 className="card-title">
+                      <span>Trình duyệt Kết quả</span>
+                    </h2>
                     {resultPage?.rows != null && (
                       <p className="card-subtitle">
                         Ma trận kích thước <strong className="mono">{resultPage.rows} × {resultPage.cols}</strong>

@@ -283,11 +283,19 @@ textarea {
 
 .card-title {
   margin: 0;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.card-title > svg {
+  color: var(--accent);
+  flex-shrink: 0;
 }
 
 .card-subtitle {
@@ -827,8 +835,10 @@ tbody tr:hover {
 
 .modal-title {
   margin: 0 0 8px;
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-primary);
 }
 
 .modal-actions {

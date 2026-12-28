@@ -4,6 +4,7 @@ import com.pbl4.algorithm.matrix.Matrix;
 import com.pbl4.model.entity.Job;
 import com.pbl4.model.entity.TaskResult;
 import com.pbl4.common.util.JsonUtils;
+import com.pbl4.common.util.MatrixBinaryCodec;
 
 import java.util.Comparator;
 import java.util.List;
@@ -101,6 +102,11 @@ public class ResultAggregator {
 
     private static void copyMatrixSliceInto(double[][] dest, TaskResult taskResult) {
         int startRow = toInt(taskResult.getResultValue("startRow"));
+        byte[] binarySlice = taskResult.getBinarySlice();
+        if (binarySlice != null) {
+            MatrixBinaryCodec.decodeInto(binarySlice, dest, startRow);
+            return;
+        }
         Object rawSlice = taskResult.getResultValue("sliceResult");
         if (rawSlice instanceof double[][] arr) {
             for (int i = 0; i < arr.length; i++) {
@@ -160,6 +166,11 @@ public class ResultAggregator {
 
     private static void copyTransposeSliceInto(double[][] data, TaskResult taskResult) {
         int startRow = toInt(taskResult.getResultValue("startRow"));
+        byte[] binarySlice = taskResult.getBinarySlice();
+        if (binarySlice != null) {
+            MatrixBinaryCodec.decodeTransposeInto(binarySlice, data, startRow);
+            return;
+        }
         double[][] sliceData = parse2DArray(taskResult.getResultValue("sliceResult"));
         int sliceRows = sliceData.length;
         int sliceCols = sliceData[0].length;

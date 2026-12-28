@@ -1,0 +1,1 @@
+{"operation":"inv","rowsA":300,"colsA":300,"rowsB":1,"colsB":1,"genA":{"generator":"random-v1","seed":42,"min":1,"max":10,"val":1},"genB":{"generator":"random-v1","seed":99,"min":1,"max":10,"val":1},"scalar":2.0,"taskCount":9,"requestedTaskCount":0,"compareSequential":true,"matrixA":null,"matrixB":null}

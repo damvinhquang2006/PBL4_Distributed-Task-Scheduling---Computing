@@ -228,6 +228,15 @@ export function createMasterApi(getPort = getStoredApiPort) {
 
     getJobs: (opts) => request('/jobs', { ...opts, apiPort: resolvePort() }),
 
+    getStorageHistory: ({ limit = 500, mode, status } = {}, opts) => {
+      const qs = new URLSearchParams();
+      if (limit != null) qs.set('limit', String(limit));
+      if (mode) qs.set('mode', mode);
+      if (status) qs.set('status', status);
+      const suffix = qs.toString() ? `?${qs.toString()}` : '';
+      return request(`/storage/history${suffix}`, { ...opts, apiPort: resolvePort() });
+    },
+
     getJobProgress: (jobId, opts) =>
       request(`/jobs/progress?jobId=${encodeURIComponent(jobId)}`, { ...opts, apiPort: resolvePort() }),
 

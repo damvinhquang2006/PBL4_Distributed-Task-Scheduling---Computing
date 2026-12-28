@@ -239,4 +239,96 @@ public class MatrixComputationTest {
 
         assertThrows(ArithmeticException.class, () -> MatrixOperations.inverse(singular));
     }
+
+    @Test
+    public void testTiledMultiplyMatchesNaiveBitForBit() {
+        int r = 73, kDim = 139, c = 211;
+        java.util.Map<String, Object> descA = java.util.Map.of("generator", "random-v1", "seed", 13L, "min", -5.0, "max", 12.0, "val", 0.0);
+        java.util.Map<String, Object> descB = java.util.Map.of("generator", "random-v1", "seed", 29L, "min", 0.0, "max", 9.0, "val", 0.0);
+        double[][] a = com.pbl4.algorithm.matrix.MatrixGenerators.generateFull(r, kDim, com.pbl4.algorithm.matrix.MatrixGenerators.Spec.fromMap(descA));
+        double[][] b = com.pbl4.algorithm.matrix.MatrixGenerators.generateFull(kDim, c, com.pbl4.algorithm.matrix.MatrixGenerators.Spec.fromMap(descB));
+
+        double[][] naive = new double[r][c];
+        for (int i = 0; i < r; i++) {
+            for (int k = 0; k < kDim; k++) {
+                double av = a[i][k];
+                for (int j = 0; j < c; j++) {
+                    naive[i][j] += av * b[k][j];
+                }
+            }
+        }
+
+        double[][] tiled = MatrixOperations.multiplySlice(a, b, c);
+        for (int i = 0; i < r; i++) {
+            assertArrayEquals(naive[i], tiled[i], 0.0, "Row " + i + " differs");
+        }
+    }
+
+    @Test
+    public void testGetOrGenerateFullCachedPreventsStampede() throws Exception {
+        var spec = com.pbl4.algorithm.matrix.MatrixGenerators.Spec.fromMap(
+                java.util.Map.of("generator", "random-v1", "seed", 777123L, "min", 1.0, "max", 10.0, "val", 0.0));
+        int n = 400;
+        int threads = 8;
+        java.util.concurrent.CountDownLatch start = new java.util.concurrent.CountDownLatch(1);
+        java.util.concurrent.ExecutorService pool = java.util.concurrent.Executors.newFixedThreadPool(threads);
+        try {
+            java.util.List<java.util.concurrent.Future<double[][]>> futures = new java.util.ArrayList<>();
+            for (int i = 0; i < threads; i++) {
+                futures.add(pool.submit(() -> {
+                    start.await();
+                    return com.pbl4.algorithm.matrix.MatrixGenerators.getOrGenerateFullCached(n, n, spec);
+                }));
+            }
+            start.countDown();
+            double[][] first = futures.get(0).get();
+            for (int i = 1; i < threads; i++) {
+                assertSame(first, futures.get(i).get(), "Thread " + i + " generated a duplicate matrix instance!");
+            }
+        } finally {
+            pool.shutdownNow();
+        }
+    }
+
+    @Test
+    public void testTiledMultiplySpeedOn3000Slice() {
+        int sliceRows = 250, n = 3000;
+        var specA = com.pbl4.algorithm.matrix.MatrixGenerators.Spec.fromMap(
+                java.util.Map.of("generator", "random-v1", "seed", 42L, "min", 1.0, "max", 10.0, "val", 0.0));
+        var specB = com.pbl4.algorithm.matrix.MatrixGenerators.Spec.fromMap(
+                java.util.Map.of("generator", "random-v1", "seed", 99L, "min", 1.0, "max", 10.0, "val", 0.0));
+        double[][] sliceA = com.pbl4.algorithm.matrix.MatrixGenerators.generateSlice(0, sliceRows, n, specA);
+        double[][] b = com.pbl4.algorithm.matrix.MatrixGenerators.generateFull(n, n, specB);
+
+        // Short warmup
+        double[][] warmA = java.util.Arrays.copyOfRange(sliceA, 0, 8);
+        MatrixOperations.multiplySlice(warmA, b, n);
+
+        long t0 = System.nanoTime();
+        double[][] tiled = MatrixOperations.multiplySlice(sliceA, b, n);
+        long tiledMs = (System.nanoTime() - t0) / 1_000_000L;
+
+        double[][] naive = new double[sliceRows][n];
+        long t1 = System.nanoTime();
+        for (int i = 0; i < sliceRows; i++) {
+            double[] aRow = sliceA[i];
+            double[] cRow = naive[i];
+            for (int k = 0; k < n; k++) {
+                double av = aRow[k];
+                if (av == 0.0) continue;
+                double[] bRow = b[k];
+                for (int j = 0; j < n; j++) {
+                    cRow[j] += av * bRow[j];
+                }
+            }
+        }
+        long naiveMs = (System.nanoTime() - t1) / 1_000_000L;
+
+        System.out.printf("[TileBench] 250x3000 * 3000x3000 | naive=%dms | tiled(%dx%dx%d)=%dms | speedup=%.2fx%n",
+                naiveMs, MatrixOperations.MUL_BLOCK_I, MatrixOperations.MUL_BLOCK_K, MatrixOperations.MUL_BLOCK_J,
+                tiledMs, naiveMs / (double) Math.max(1L, tiledMs));
+
+        assertEquals(naive[0][0], tiled[0][0], 0.0);
+        assertEquals(naive[sliceRows - 1][n - 1], tiled[sliceRows - 1][n - 1], 0.0);
+    }
 }

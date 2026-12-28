@@ -8,6 +8,7 @@ import com.pbl4.algorithm.matrix.MatrixOperations;
 import com.pbl4.model.entity.Task;
 import com.pbl4.model.entity.TaskResult;
 import com.pbl4.common.util.JsonUtils;
+import com.pbl4.common.util.MatrixBinaryCodec;
 
 import java.util.List;
 import java.util.Map;
@@ -171,7 +172,7 @@ public class TaskExecutor {
         System.out.printf("[%s]  |-- [Buoc 3/4] Tinh toan xong toan bo %d dong cua lat cat... OK%n", workerId, rows);
         result.addResult("startRow", startRow);
         result.addResult("rowCount", sliceC.length);
-        result.addResult("sliceResult", sliceC);
+        MatrixBinaryCodec.attachSliceResult(result, sliceC);
 
         System.out.printf("[%s]  |-- [Buoc 4/4] Dong goi lat cat ket qua vao TaskResult... OK%n", workerId);
     }
@@ -206,7 +207,7 @@ public class TaskExecutor {
         System.out.printf("[%s]  |-- [Buoc 3/4] Tinh toan xong toan bo %d dong cua lat cat... OK%n", workerId, rows);
         result.addResult("startRow", startRow);
         result.addResult("rowCount", sliceC.length);
-        result.addResult("sliceResult", sliceC);
+        MatrixBinaryCodec.attachSliceResult(result, sliceC);
 
         System.out.printf("[%s]  |-- [Buoc 4/4] Dong goi lat cat ket qua vao TaskResult... OK%n", workerId);
     }
@@ -242,7 +243,7 @@ public class TaskExecutor {
         System.out.printf("[%s]  |-- [Buoc 3/4] Tinh toan xong toan bo %d dong modulo cua lat cat... OK%n", workerId, rows);
         result.addResult("startRow", startRow);
         result.addResult("rowCount", sliceC.length);
-        result.addResult("sliceResult", sliceC);
+        MatrixBinaryCodec.attachSliceResult(result, sliceC);
 
         System.out.printf("[%s]  |-- [Buoc 4/4] Dong goi lat cat ket qua vao TaskResult... OK%n", workerId);
     }
@@ -272,7 +273,7 @@ public class TaskExecutor {
         System.out.printf("[%s]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo %d dong!... OK%n", workerId, sliceRows);
         result.addResult("startRow", startRow);
         result.addResult("rowCount", sliceC.length);
-        result.addResult("sliceResult", sliceC);
+        MatrixBinaryCodec.attachSliceResult(result, sliceC);
 
         System.out.printf("[%s]  |-- [Buoc 5/5] Dong goi lat cat C_slice [%d x %d] vao TaskResult... OK%n",
                 workerId, sliceRows, colsB);
@@ -280,6 +281,9 @@ public class TaskExecutor {
 
     private static double[][] multiplySlices(double[][] sliceA, double[][] dataB, int colsB, String workerId, boolean verbose) {
         int sliceRows = sliceA.length;
+        if (!verbose) {
+            return MatrixOperations.multiplySliceTiled(sliceA, dataB, colsB, TaskExecutor::reportProgress);
+        }
         int kDim = sliceA[0].length;
         double[][] sliceC = new double[sliceRows][colsB];
         int logStep = Math.max(1, sliceRows / 4);
@@ -295,7 +299,7 @@ public class TaskExecutor {
                     cRow[j] += aVal * bRow[j];
                 }
             }
-            if (verbose && (sliceRows <= 8 || i % logStep == 0 || i == sliceRows - 1)) {
+            if (sliceRows <= 8 || i % logStep == 0 || i == sliceRows - 1) {
                 int percent = (int) Math.round(((i + 1.0) / sliceRows) * 100);
                 System.out.printf("[%s]  |    |-- Tien do: %s %3d%% (Dong %d/%d hoan tat)%n",
                         workerId, getProgressBar(percent), percent, (i + 1), sliceRows);
@@ -400,7 +404,7 @@ public class TaskExecutor {
         System.out.printf("[%s]  |-- [Buoc 3/4] Hoan tat chuyen vi lat cat... OK%n", workerId);
         result.addResult("startRow", startRow);
         result.addResult("rowCount", transposedSlice.length);
-        result.addResult("sliceResult", transposedSlice);
+        MatrixBinaryCodec.attachSliceResult(result, transposedSlice);
 
         System.out.printf("[%s]  |-- [Buoc 4/4] Dong goi lat cat chuyen vi vao TaskResult... OK%n", workerId);
     }
@@ -437,7 +441,7 @@ public class TaskExecutor {
         System.out.printf("[%s]  |-- [Buoc 3/4] Tinh toan xong toan bo %d dong voi so vo huong... OK%n", workerId, rows);
         result.addResult("startRow", startRow);
         result.addResult("rowCount", sliceC.length);
-        result.addResult("sliceResult", sliceC);
+        MatrixBinaryCodec.attachSliceResult(result, sliceC);
 
         System.out.printf("[%s]  |-- [Buoc 4/4] Dong goi lat cat ket qua vao TaskResult... OK%n", workerId);
     }
@@ -465,7 +469,7 @@ public class TaskExecutor {
         System.out.printf("[%s]  |-- [Buoc 3/4] Hoan tat tinh toan %d dong cua ma tran nghich dao... OK%n", workerId, invSlice.length);
         result.addResult("startRow", startRow);
         result.addResult("rowCount", invSlice.length);
-        result.addResult("sliceResult", invSlice);
+        MatrixBinaryCodec.attachSliceResult(result, invSlice);
 
         System.out.printf("[%s]  |-- [Buoc 4/4] Dong goi lat cat ma tran nghich dao vao TaskResult... OK%n", workerId);
     }
@@ -631,7 +635,7 @@ public class TaskExecutor {
                 }
                 result.addResult("startRow", startRow);
                 result.addResult("rowCount", sliceC.length);
-                result.addResult("sliceResult", sliceC);
+                MatrixBinaryCodec.attachSliceResult(result, sliceC);
             }
             case "x", "*" -> {
                 MatrixGenerators.Spec specB = MatrixGenerators.Spec.fromMap((Map<String, Object>) task.getPayloadValue("genB"));
@@ -640,7 +644,7 @@ public class TaskExecutor {
                 double[][] sliceC = multiplySlices(sliceA, dataB, colsB, workerId, false);
                 result.addResult("startRow", startRow);
                 result.addResult("rowCount", sliceC.length);
-                result.addResult("sliceResult", sliceC);
+                MatrixBinaryCodec.attachSliceResult(result, sliceC);
             }
             case "scalar" -> {
                 double[][] sliceA = MatrixGenerators.generateSlice(startRow, endRow, colsA, specA);
@@ -653,14 +657,14 @@ public class TaskExecutor {
                 }
                 result.addResult("startRow", startRow);
                 result.addResult("rowCount", sliceC.length);
-                result.addResult("sliceResult", sliceC);
+                MatrixBinaryCodec.attachSliceResult(result, sliceC);
             }
             case "t" -> {
                 double[][] sliceA = MatrixGenerators.generateSlice(startRow, endRow, colsA, specA);
                 double[][] transposed = MatrixOperations.transposeSlice(sliceA, TaskExecutor::reportProgress);
                 result.addResult("startRow", startRow);
                 result.addResult("rowCount", transposed.length);
-                result.addResult("sliceResult", transposed);
+                MatrixBinaryCodec.attachSliceResult(result, transposed);
             }
             case "rank" -> {
                 double[][] sliceA = MatrixGenerators.generateSlice(startRow, endRow, colsA, specA);
@@ -674,7 +678,7 @@ public class TaskExecutor {
                 double[][] invSlice = MatrixOperations.invertRowSlice(matrixData, startRow, endRow, TaskExecutor::reportProgress);
                 result.addResult("startRow", startRow);
                 result.addResult("rowCount", invSlice.length);
-                result.addResult("sliceResult", invSlice);
+                MatrixBinaryCodec.attachSliceResult(result, invSlice);
             }
             default -> throw new IllegalArgumentException("Unsupported exact generator operation: " + op);
         }

@@ -162,6 +162,10 @@ public final class DualStateStoreCoordinator implements AutoCloseable {
         return walStore.aliases();
     }
 
+    public Map<String, TaskResult> loadJobResults(String jobId) throws IOException {
+        return walStore.loadJobResults(jobId);
+    }
+
     public MasterStateStore.StoredJob findIdempotent(String key, String requestHash) throws IOException {
         return walStore.findIdempotent(key, requestHash);
     }

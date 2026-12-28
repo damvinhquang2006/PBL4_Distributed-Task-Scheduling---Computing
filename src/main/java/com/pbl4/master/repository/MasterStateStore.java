@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.pbl4.model.entity.TaskResult;
 import com.pbl4.common.util.JsonUtils;
+import com.pbl4.common.util.MatrixBinaryCodec;
 import com.pbl4.model.entity.SolveHistoryEntry;
 import com.pbl4.model.dto.WalEventRecord;
 
@@ -23,6 +24,16 @@ import java.util.*;
 
 /** Local append-only journal for accepted asynchronous matrix jobs, solve history, and committed task results. */
 public final class MasterStateStore implements AutoCloseable {
+    public record ResultArtifactRef(
+            String taskId,
+            String workerId,
+            String attemptId,
+            String artifact,
+            String sha256,
+            String artifactFormat,
+            JsonNode meta
+    ) {}
+
     public static final class StoredJob {
         public final String jobId;
         public final JsonNode request;
@@ -35,6 +46,7 @@ public final class MasterStateStore implements AutoCloseable {
         public String error;
         public JsonNode resultSummary;
         public final Map<String, TaskResult> results = new LinkedHashMap<>();
+        public final Map<String, ResultArtifactRef> resultArtifacts = new LinkedHashMap<>();
         public final Set<String> completedTaskIds = new LinkedHashSet<>();
         public final Map<String, Map<String, Object>> attempts = new LinkedHashMap<>();
 
@@ -208,10 +220,29 @@ public final class MasterStateStore implements AutoCloseable {
             StoredJob job = required(jobId);
             if (job.completedTaskIds.contains(taskId) || job.results.containsKey(taskId)) return null;
         }
-        // Serialize, hash, and write artifact file concurrently outside the journal lock so Master does not serialize disk I/O.
-        byte[] resultBytes = JsonUtils.getMapper().writeValueAsBytes(result);
-        String sha = checksum(resultBytes);
-        String artifact = writeArtifact("results/" + safeSegment(jobId) + "/" + safeSegment(taskId) + ".json", resultBytes);
+        // Write artifact concurrently outside the journal lock so Master does not serialize disk I/O.
+        byte[] binarySlice = result.getBinarySlice();
+        boolean isBinary = binarySlice != null && binarySlice.length > 0;
+        String artifact;
+        String sha;
+        String artifactFormat;
+        JsonNode metaNode = null;
+        if (isBinary) {
+            sha = checksum(binarySlice);
+            artifact = writeArtifact("results/" + safeSegment(jobId) + "/" + safeSegment(taskId) + ".bin", binarySlice);
+            artifactFormat = MatrixBinaryCodec.ARTIFACT_FORMAT;
+            ObjectNode meta = JsonUtils.getMapper().createObjectNode();
+            meta.put("executionTimeMs", result.getExecutionTimeMs());
+            if (result.getResultData() != null && !result.getResultData().isEmpty()) {
+                meta.set("resultData", JsonUtils.getMapper().valueToTree(result.getResultData()));
+            }
+            metaNode = meta;
+        } else {
+            byte[] resultBytes = JsonUtils.getMapper().writeValueAsBytes(result);
+            sha = checksum(resultBytes);
+            artifact = writeArtifact("results/" + safeSegment(jobId) + "/" + safeSegment(taskId) + ".json", resultBytes);
+            artifactFormat = "JSON";
+        }
         synchronized (this) {
             StoredJob job = required(jobId);
             if (job.completedTaskIds.contains(taskId) || job.results.containsKey(taskId)) return null;
@@ -220,13 +251,62 @@ public final class MasterStateStore implements AutoCloseable {
             if (result.getWorkerId() != null) event.put("workerId", result.getWorkerId());
             event.put("attemptState", "SUCCEEDED");
             event.put("artifact", artifact); event.put("sha256", sha);
+            if (isBinary) {
+                event.put("artifactFormat", artifactFormat);
+                event.set("meta", metaNode);
+            }
             event.put("committedAt", System.currentTimeMillis());
             WalEventRecord rec = append(event);
             job.completedTaskIds.add(taskId);
-            job.results.put(taskId, result);
+            job.resultArtifacts.put(taskId, new ResultArtifactRef(
+                    taskId, result.getWorkerId(), result.attemptId, artifact, sha, artifactFormat, metaNode));
+            // Artifact is durably fsynced on disk; do not duplicate slice payloads in StoredJob heap.
             job.attempts.remove(taskId);
             return rec;
         }
+    }
+
+    public Map<String, TaskResult> loadJobResults(String jobId) throws IOException {
+        List<ResultArtifactRef> refs;
+        synchronized (this) {
+            StoredJob job = jobs.get(jobId);
+            if (job == null || job.resultArtifacts.isEmpty()) {
+                return Map.of();
+            }
+            refs = List.copyOf(job.resultArtifacts.values());
+        }
+        Map<String, TaskResult> loaded = new LinkedHashMap<>(refs.size());
+        for (ResultArtifactRef ref : refs) {
+            if (ref.artifact() == null || ref.artifact().isBlank()) continue;
+            byte[] bytes = readArtifact(ref.artifact(), ref.sha256());
+            TaskResult result;
+            if (MatrixBinaryCodec.ARTIFACT_FORMAT.equals(ref.artifactFormat())) {
+                result = readBinaryTaskResult(jobId, ref.taskId(), ref.workerId(), ref.attemptId(), ref.meta(), bytes);
+            } else {
+                result = JsonUtils.getMapper().readValue(bytes, TaskResult.class);
+            }
+            loaded.put(result.getTaskId(), result);
+        }
+        return loaded;
+    }
+
+    private static TaskResult readBinaryTaskResult(String jobId, String taskId, String workerId,
+                                                   String attemptId, JsonNode meta, byte[] bytes) throws IOException {
+        TaskResult result = TaskResult.success(taskId, jobId, workerId);
+        result.attemptId = attemptId;
+        if (meta != null && meta.isObject()) {
+            if (meta.has("executionTimeMs")) {
+                result.setExecutionTimeMs(meta.path("executionTimeMs").asLong());
+            }
+            JsonNode rd = meta.get("resultData");
+            if (rd != null && rd.isObject()) {
+                Map<String, Object> map = JsonUtils.getMapper().convertValue(rd,
+                        new com.fasterxml.jackson.core.type.TypeReference<>() {});
+                result.setResultData(map);
+            }
+        }
+        result.setBinarySlice(bytes);
+        return result;
     }
 
     public synchronized void recordAttempt(String jobId, String taskId, String attemptId, String workerId,
@@ -439,13 +519,37 @@ public final class MasterStateStore implements AutoCloseable {
                                 j.attempts.remove(taskId);
                             }
                         } else {
-                            TaskResult result;
-                            if (e.hasNonNull("artifact")) result = JsonUtils.getMapper().readValue(
-                                readArtifact(e.path("artifact").asText(), e.path("sha256").asText()), TaskResult.class);
-                            else result = JsonUtils.getMapper().treeToValue(e.get("result"), TaskResult.class);
-                            if (e.hasNonNull("artifact")) referencedArtifacts.add(e.path("artifact").asText());
-                            j.completedTaskIds.add(result.getTaskId());
-                            j.results.put(result.getTaskId(), result); j.attempts.remove(result.getTaskId());
+                            String artifact = e.hasNonNull("artifact") ? e.path("artifact").asText() : null;
+                            String sha = e.hasNonNull("sha256") ? e.path("sha256").asText() : null;
+                            String artifactFormat = e.path("artifactFormat").asText("JSON");
+                            JsonNode meta = e.get("meta");
+                            String taskId = e.path("taskId").asText("");
+                            String workerId = e.path("workerId").asText(null);
+                            String attemptId = e.path("attemptId").asText(null);
+                            if (artifact != null) {
+                                referencedArtifacts.add(artifact);
+                                Path artPath = artifactPath(artifact);
+                                if (!Files.isRegularFile(artPath)) {
+                                    throw new IOException("Missing Master artifact: " + artifact);
+                                }
+                                if (taskId.isBlank()) {
+                                    if (MatrixBinaryCodec.ARTIFACT_FORMAT.equals(artifactFormat)) {
+                                        throw new IOException("Missing taskId for binary artifact at line " + lineNo);
+                                    }
+                                    TaskResult parsed = JsonUtils.getMapper().readValue(readArtifact(artifact, sha), TaskResult.class);
+                                    taskId = parsed.getTaskId();
+                                    if (workerId == null) workerId = parsed.getWorkerId();
+                                    if (attemptId == null) attemptId = parsed.attemptId;
+                                }
+                                j.completedTaskIds.add(taskId);
+                                j.resultArtifacts.put(taskId, new ResultArtifactRef(
+                                        taskId, workerId, attemptId, artifact, sha, artifactFormat, meta));
+                            } else {
+                                TaskResult result = JsonUtils.getMapper().treeToValue(e.get("result"), TaskResult.class);
+                                j.completedTaskIds.add(result.getTaskId());
+                                j.results.put(result.getTaskId(), result);
+                            }
+                            j.attempts.remove(taskId.isBlank() ? e.path("taskId").asText() : taskId);
                         }
                     }
                     case "ATTEMPT" -> {
@@ -461,8 +565,22 @@ public final class MasterStateStore implements AutoCloseable {
                             if (e.hasNonNull("reason")) attempt.put("reason", e.path("reason").asText());
                         }
                     }
-                    case "STATE" -> { StoredJob j = requireReplay(id, lineNo); j.state = e.path("state").asText("RUNNING"); j.error = e.hasNonNull("error") ? e.path("error").asText() : null; }
-                    case "COMPLETE" -> { StoredJob j = requireReplay(id, lineNo); j.resultSummary = e.get("summary"); j.state = "COMPLETED"; j.error = null; }
+                    case "STATE" -> {
+                        StoredJob j = requireReplay(id, lineNo);
+                        j.state = e.path("state").asText("RUNNING");
+                        j.error = e.hasNonNull("error") ? e.path("error").asText() : null;
+                        if ("FAILED".equals(j.state) || "CANCELLED".equals(j.state)) {
+                            j.results.clear();
+                        }
+                    }
+                    case "COMPLETE" -> {
+                        StoredJob j = requireReplay(id, lineNo);
+                        j.resultSummary = e.get("summary");
+                        j.state = "COMPLETED";
+                        j.error = null;
+                        // Keep lightweight artifact refs for lazy reload; free in-memory result payloads.
+                        j.results.clear();
+                    }
                     default -> throw new IOException("Unknown Master journal event " + type + " at line " + lineNo);
                 }
                 walLineCount = lineNo;

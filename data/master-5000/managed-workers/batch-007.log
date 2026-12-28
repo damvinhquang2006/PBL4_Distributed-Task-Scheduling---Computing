@@ -10,3 +10,12 @@
 [Worker reconnect] demo-a-worker-10 / demo-a: Connection refused: getsockopt
 [Worker reconnect] demo-a-worker-11 / demo-a: Connection refused: getsockopt
 [Worker reconnect] demo-a-worker-12 / demo-a: Connection refused: getsockopt
+[WorkerCluster] laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | opened=5/5 | ports=5204-5208 | compute limit=15 | Master=127.0.0.1:5000
+[WorkerCluster] Waiting for REGISTER_ACK; opened ports are not confirmed registrations.
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 0/5 | opened 5/5
+[Worker] REGISTERED desktop-qbgbflp-worker-21 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5205 -> Master 127.0.0.1:5000
+[Worker] REGISTERED desktop-qbgbflp-worker-22 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5206 -> Master 127.0.0.1:5000
+[Worker] REGISTERED desktop-qbgbflp-worker-24 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5208 -> Master 127.0.0.1:5000
+[Worker] REGISTERED desktop-qbgbflp-worker-20 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5204 -> Master 127.0.0.1:5000
+[Worker] REGISTERED desktop-qbgbflp-worker-23 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5207 -> Master 127.0.0.1:5000
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 5/5 | opened 5/5

@@ -164,4 +164,24 @@ describe('masterApi', () => {
       masterHost: 'auto',
     });
   });
+
+  it('builds query params for getStorageHistory', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      headers: { get: () => 'application/json' },
+      json: async () => ({ count: 1, history: [{ historyId: 'sync-1', mode: 'SYNC_MATRIX' }] }),
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    const api = createMasterApi(8080);
+    const res = await api.getStorageHistory({ limit: 500, mode: 'SYNC_MATRIX', status: 'COMPLETED' });
+
+    expect(res.history).toHaveLength(1);
+    const [url, options] = fetchMock.mock.calls[0];
+    expect(url).toContain('/api/storage/history?');
+    expect(url).toContain('limit=500');
+    expect(url).toContain('mode=SYNC_MATRIX');
+    expect(url).toContain('status=COMPLETED');
+    expect(options.method).toBe('GET');
+  });
 });

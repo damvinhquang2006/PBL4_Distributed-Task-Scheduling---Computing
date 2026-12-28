@@ -592,4 +592,117 @@ describe('Worker Management, Safe Rename & Live DisplayName Sync', () => {
     expect(screen.getByLabelText('Dòng A').value).toBe('100');
     expect(screen.getByText('3.00x')).toBeInTheDocument();
   });
+
+  it('merges /api/storage/history into Job List and renders sync/benchmark details without calling getJobProgress', async () => {
+    window.localStorage.clear();
+    window.location.hash = '#/jobs';
+
+    const fetchMock = vi.fn(async (url) => {
+      const u = String(url);
+      if (u.includes('/api/cluster')) {
+        return { ok: true, headers: { get: () => 'application/json' }, json: async () => MOCK_CLUSTER };
+      }
+      if (u.includes('/api/storage/history')) {
+        return {
+          ok: true,
+          headers: { get: () => 'application/json' },
+          json: async () => ({
+            count: 3,
+            history: [
+              {
+                historyId: 'sync-latest-30',
+                mode: 'SYNC_MATRIX',
+                operation: 'x',
+                title: 'Tinh toan ma tran [x]: A [30 x 30]',
+                rowsA: 30,
+                colsA: 30,
+                rowsB: 30,
+                colsB: 30,
+                status: 'COMPLETED',
+                totalTasks: 0,
+                workersUsed: 2,
+                workerIds: ['demo-a-w1'],
+                distributedTimeMs: 119.5,
+                sequentialTimeMs: 12.4,
+                speedup: 0.104,
+                sourceMaster: 'DESKTOP-DEMO:5000',
+                recordedAt: 1798440299000,
+              },
+              {
+                historyId: 'bench-1',
+                mode: 'BENCHMARK',
+                operation: 'matrix_multiply',
+                title: 'Benchmark [matrix_multiply]: size=100 (2 workers)',
+                rowsA: 100,
+                colsA: 100,
+                status: 'COMPLETED',
+                workersUsed: 2,
+                workerIds: ['demo-a-w1'],
+                distributedTimeMs: 250,
+                sequentialTimeMs: 500,
+                speedup: 2.0,
+                efficiency: 100.0,
+                recordedAt: 1798440280000,
+              },
+              {
+                historyId: 'async-job-1',
+                mode: 'ASYNC_MATRIX',
+                operation: 'x',
+                title: 'Tinh toan ma tran phan tan [x]: A [500 x 500]',
+                status: 'COMPLETED',
+                recordedAt: 1798440270000,
+              },
+            ],
+          }),
+        };
+      }
+      if (u.includes('/api/jobs/progress')) {
+        return {
+          ok: true,
+          headers: { get: () => 'application/json' },
+          json: async () => ({ jobId: 'async-job-1', status: 'COMPLETED', title: 'Async 500x500' }),
+        };
+      }
+      if (u.includes('/api/jobs')) {
+        return {
+          ok: true,
+          headers: { get: () => 'application/json' },
+          json: async () => ({
+            jobs: [
+              {
+                jobId: 'async-job-1',
+                title: 'Tinh toan ma tran phan tan [x]: A [500 x 500]',
+                operation: 'x',
+                status: 'COMPLETED',
+                totalTasks: 9,
+                completedTasks: 9,
+                progressPercent: 100,
+                startedAt: 1798440270000,
+              },
+            ],
+          }),
+        };
+      }
+      return { ok: true, headers: { get: () => 'application/json' }, json: async () => ({}) };
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    render(<App />);
+
+    const jobsPanel = screen.getByRole('tabpanel', { name: 'Trang Job, Kết quả & Failover' });
+    await waitFor(() => {
+      // 3 distinct items (async-job-1 deduplicated, plus sync-latest-30 and bench-1)
+      expect(within(jobsPanel).getByText('Danh sách Job (3)')).toBeInTheDocument();
+    });
+
+    // Latest item (sync-latest-30) is auto-selected and rendered from history without calling getJobProgress for it
+    expect(within(jobsPanel).getByText('DESKTOP-DEMO:5000')).toBeInTheDocument();
+    const syncProgressCall = fetchMock.mock.calls.find(([u]) => String(u).includes('jobId=sync-latest-30'));
+    expect(syncProgressCall).toBeUndefined();
+
+    // Filter by mode: Benchmark only
+    fireEvent.change(within(jobsPanel).getByLabelText('Lọc loại Job'), { target: { value: 'BENCHMARK' } });
+    expect(within(jobsPanel).getByText('Danh sách Job (1)')).toBeInTheDocument();
+    expect(within(jobsPanel).getByText(/Benchmark \[matrix_multiply\]/)).toBeInTheDocument();
+  });
 });

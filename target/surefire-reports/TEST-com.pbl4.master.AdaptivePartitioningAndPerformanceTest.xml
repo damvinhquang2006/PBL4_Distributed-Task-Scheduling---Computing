@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.pbl4.master.AdaptivePartitioningAndPerformanceTest" time="2.395" tests="4" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.pbl4.master.AdaptivePartitioningAndPerformanceTest" time="2.007" tests="4" errors="0" skipped="0" failures="0">
   <properties>
     <property name="java.specification.version" value="25"/>
     <property name="sun.cpu.isalist" value="amd64"/>
@@ -15,7 +15,7 @@
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="user.country" value="US"/>
     <property name="sun.boot.library.path" value="C:\Program Files\Java\jdk-25.0.2\bin"/>
-    <property name="sun.java.command" value="C:\Users\VINH_QUANG\AppData\Local\Temp\surefire2559742535446210975\surefirebooter-20261227224935059_3.jar C:\Users\VINH_QUANG\AppData\Local\Temp\surefire2559742535446210975 2026-12-27T22-49-34_813-jvmRun1 surefire-20261227224935059_1tmp surefire_0-20261227224935059_2tmp"/>
+    <property name="sun.java.command" value="C:\Users\VINH_QUANG\AppData\Local\Temp\surefire11057353656921620347\surefirebooter-20261228205426567_3.jar C:\Users\VINH_QUANG\AppData\Local\Temp\surefire11057353656921620347 2026-12-28T20-54-26_329-jvmRun1 surefire-20261228205426567_1tmp surefire_0-20261228205426567_2tmp"/>
     <property name="jdk.debug" value="release"/>
     <property name="surefire.test.class.path" value="D:\New folder (2)\PBL4_Distributed Task Scheduling &amp; Computing\target\test-classes;D:\New folder (2)\PBL4_Distributed Task Scheduling &amp; Computing\target\classes;C:\Users\VINH_QUANG\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.17.0\jackson-databind-2.17.0.jar;C:\Users\VINH_QUANG\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.17.0\jackson-annotations-2.17.0.jar;C:\Users\VINH_QUANG\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.17.0\jackson-core-2.17.0.jar;C:\Users\VINH_QUANG\.m2\repository\net\bytebuddy\byte-buddy\1.14.9\byte-buddy-1.14.9.jar;C:\Users\VINH_QUANG\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.17.0\jackson-datatype-jsr310-2.17.0.jar;C:\Users\VINH_QUANG\.m2\repository\org\xerial\sqlite-jdbc\3.47.2.0\sqlite-jdbc-3.47.2.0.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.2\junit-jupiter-5.10.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.2\junit-jupiter-api-5.10.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\platform\junit-platform-commons\1.10.2\junit-platform-commons-1.10.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.2\junit-jupiter-params-5.10.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.2\junit-jupiter-engine-5.10.2.jar;C:\Users\VINH_QUANG\.m2\repository\org\junit\platform\junit-platform-engine\1.10.2\junit-platform-engine-1.10.2.jar;"/>
     <property name="sun.cpu.endian" value="little"/>
@@ -30,7 +30,7 @@
     <property name="line.separator" value="&#10;"/>
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
     <property name="java.specification.name" value="Java Platform API Specification"/>
-    <property name="surefire.real.class.path" value="C:\Users\VINH_QUANG\AppData\Local\Temp\surefire2559742535446210975\surefirebooter-20261227224935059_3.jar"/>
+    <property name="surefire.real.class.path" value="C:\Users\VINH_QUANG\AppData\Local\Temp\surefire11057353656921620347\surefirebooter-20261228205426567_3.jar"/>
     <property name="user.script" value=""/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="java.runtime.version" value="25.0.2+10-LTS-69"/>
@@ -50,7 +50,7 @@
     <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
     <property name="sun.os.patch.level" value=""/>
     <property name="native.encoding" value="Cp1252"/>
-    <property name="java.library.path" value="C:\Program Files\Java\jdk-25.0.2\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:/Users/VINH_QUANG/.gemini/antigravity/bin;C:\Users\VINH_QUANG\AppData\Roaming\Antigravity\bin;C:\Program Files (x86)\VMware\VMware Workstation\bin\;C:\Program Files\Java\jdk-25.0.2\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Git\cmd;D:\nodejs;D:\DBeaver;C:\Program Files\apache-maven-3.9.15\bin;C:\MinGW\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files\dotnet\;C:\Program Files\GitHub CLI\;C:\Program Files (x86)\cloudflared\;D:\flutter\bin;C:\Program Files\Cloudflare\Cloudflare WARP\;C:\Users\VINH_QUANG\.local\bin;C:\Users\VINH_QUANG\AppData\Local\agy\bin;C:\Program Files\Java\jdk-25.0.2\bin;C:\Users\VINH_QUANG\AppData\Local\Programs\Python\Launcher\;C:\Users\VINH_QUANG\AppData\Local\Microsoft\WindowsApps;C:\Users\VINH_QUANG\AppData\Local\Programs\Antigravity\bin;C:\Program Files\JetBrains\IntelliJ IDEA 2026.1.1\bin;C:\Users\VINH_QUANG\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\VINH_QUANG\.bun\bin;C:\Users\VINH_QUANG\.dotnet\tools;C:\Users\VINH_QUANG\AppData\Local\Programs\Zed\bin;C:\Users\VINH_QUANG\AppData\Local\Microsoft\WinGet\Packages\Ngrok.Ngrok_Microsoft.Winget.Source_8wekyb3d8bbwe;C:\Users\VINH_QUANG\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim;D:\UnityCLI\bin;C:\Users\VINH_QUANG\AppData\Local\Microsoft\WinGet\Packages\SQLite.SQLite_Microsoft.Winget.Source_8wekyb3d8bbwe;;C:\Users\VINH_QUANG\AppData\Local\Programs\Ollama;."/>
+    <property name="java.library.path" value="C:\Program Files\Java\jdk-25.0.2\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files (x86)\VMware\VMware Workstation\bin\;C:\Program Files\Java\jdk-25.0.2\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Git\cmd;D:\nodejs;D:\DBeaver;C:\Program Files\apache-maven-3.9.15\bin;C:\MinGW\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files\dotnet\;C:\Program Files\GitHub CLI\;C:\Program Files (x86)\cloudflared\;D:\flutter\bin;C:\Program Files\Cloudflare\Cloudflare WARP\;C:\Users\VINH_QUANG\.local\bin;C:\Users\VINH_QUANG\AppData\Local\agy\bin;C:\Program Files\Java\jdk-25.0.2\bin;C:\Users\VINH_QUANG\AppData\Local\Programs\Python\Launcher\;C:\Users\VINH_QUANG\AppData\Local\Microsoft\WindowsApps;C:\Users\VINH_QUANG\AppData\Local\Programs\Antigravity\bin;C:\Program Files\JetBrains\IntelliJ IDEA 2026.1.1\bin;C:\Users\VINH_QUANG\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\VINH_QUANG\.bun\bin;C:\Users\VINH_QUANG\.dotnet\tools;C:\Users\VINH_QUANG\AppData\Local\Programs\Zed\bin;C:\Users\VINH_QUANG\AppData\Local\Microsoft\WinGet\Packages\Ngrok.Ngrok_Microsoft.Winget.Source_8wekyb3d8bbwe;C:\Users\VINH_QUANG\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim;D:\UnityCLI\bin;C:\Users\VINH_QUANG\AppData\Local\Microsoft\WinGet\Packages\SQLite.SQLite_Microsoft.Winget.Source_8wekyb3d8bbwe;;C:\Users\VINH_QUANG\AppData\Local\Programs\Ollama;c:\Users\VINH_QUANG\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand;C:\Users\VINH_QUANG\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim;."/>
     <property name="java.vm.info" value="mixed mode, sharing"/>
     <property name="stderr.encoding" value="Cp1252"/>
     <property name="java.vendor" value="Oracle Corporation"/>
@@ -59,375 +59,373 @@
     <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
     <property name="java.class.version" value="69.0"/>
   </properties>
-  <testcase name="largeMatrixSubmissionAndBaselineWorkWithoutMasterStall(Path)" classname="com.pbl4.master.AdaptivePartitioningAndPerformanceTest" time="1.194">
-    <system-out><![CDATA[[Master] Listening 127.0.0.1:65376
+  <testcase name="largeMatrixSubmissionAndBaselineWorkWithoutMasterStall(Path)" classname="com.pbl4.master.AdaptivePartitioningAndPerformanceTest" time="0.715">
+    <system-out><![CDATA[[Master] Listening 127.0.0.1:56686
 [Registry] REGISTER [laptop-a-worker-01 @ 127.0.0.1:31000 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-a (Laptop A)
 [Master] REGISTERED laptop-a-worker-01 | laptop=laptop-a (Laptop A) | 127.0.0.1:31000
-[Worker] REGISTERED laptop-a-worker-01 | laptop=laptop-a (Laptop A) | 127.0.0.1:31000 -> Master 127.0.0.1:65376
+[Worker] REGISTERED laptop-a-worker-01 | laptop=laptop-a (Laptop A) | 127.0.0.1:31000 -> Master 127.0.0.1:56686
 [Registry] REGISTER [laptop-a-worker-02 @ 127.0.0.1:31001 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-a (Laptop A)
 [Master] REGISTERED laptop-a-worker-02 | laptop=laptop-a (Laptop A) | 127.0.0.1:31001
-[Worker] REGISTERED laptop-a-worker-02 | laptop=laptop-a (Laptop A) | 127.0.0.1:31001 -> Master 127.0.0.1:65376
+[Worker] REGISTERED laptop-a-worker-02 | laptop=laptop-a (Laptop A) | 127.0.0.1:31001 -> Master 127.0.0.1:56686
 [Registry] REGISTER [laptop-a-worker-03 @ 127.0.0.1:31002 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-a (Laptop A)
 [Master] REGISTERED laptop-a-worker-03 | laptop=laptop-a (Laptop A) | 127.0.0.1:31002
-[Worker] REGISTERED laptop-a-worker-03 | laptop=laptop-a (Laptop A) | 127.0.0.1:31002 -> Master 127.0.0.1:65376
-[WorkerCluster] laptop=laptop-a (Laptop A) | opened=6/6 | ports=31000-31005 | compute limit=4 | Master=127.0.0.1:65376
-[WorkerCluster] Waiting for REGISTER_ACK; opened ports are not confirmed registrations.
+[Worker] REGISTERED laptop-a-worker-03 | laptop=laptop-a (Laptop A) | 127.0.0.1:31002 -> Master 127.0.0.1:56686
 [Registry] REGISTER [laptop-a-worker-04 @ 127.0.0.1:31003 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-a (Laptop A)
-[WorkerCluster] laptop=laptop-a | REGISTERED 3/6 | opened 6/6
 [Master] REGISTERED laptop-a-worker-04 | laptop=laptop-a (Laptop A) | 127.0.0.1:31003
-[Worker] REGISTERED laptop-a-worker-04 | laptop=laptop-a (Laptop A) | 127.0.0.1:31003 -> Master 127.0.0.1:65376
+[WorkerCluster] laptop=laptop-a (Laptop A) | opened=6/6 | ports=31000-31005 | compute limit=4 | Master=127.0.0.1:56686
+[WorkerCluster] Waiting for REGISTER_ACK; opened ports are not confirmed registrations.
+[WorkerCluster] laptop=laptop-a | REGISTERED 3/6 | opened 6/6
+[Worker] REGISTERED laptop-a-worker-04 | laptop=laptop-a (Laptop A) | 127.0.0.1:31003 -> Master 127.0.0.1:56686
 [Registry] REGISTER [laptop-a-worker-05 @ 127.0.0.1:31004 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-a (Laptop A)
 [Master] REGISTERED laptop-a-worker-05 | laptop=laptop-a (Laptop A) | 127.0.0.1:31004
-[Worker] REGISTERED laptop-a-worker-05 | laptop=laptop-a (Laptop A) | 127.0.0.1:31004 -> Master 127.0.0.1:65376
+[Worker] REGISTERED laptop-a-worker-05 | laptop=laptop-a (Laptop A) | 127.0.0.1:31004 -> Master 127.0.0.1:56686
 [Registry] REGISTER [laptop-a-worker-06 @ 127.0.0.1:31005 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-a (Laptop A)
 [Master] REGISTERED laptop-a-worker-06 | laptop=laptop-a (Laptop A) | 127.0.0.1:31005
-[Worker] REGISTERED laptop-a-worker-06 | laptop=laptop-a (Laptop A) | 127.0.0.1:31005 -> Master 127.0.0.1:65376
+[Worker] REGISTERED laptop-a-worker-06 | laptop=laptop-a (Laptop A) | 127.0.0.1:31005 -> Master 127.0.0.1:56686
 [Registry] REGISTER [laptop-b-worker-01 @ 127.0.0.2:31000 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-b (Laptop B)
 [Master] REGISTERED laptop-b-worker-01 | laptop=laptop-b (Laptop B) | 127.0.0.2:31000
-[Worker] REGISTERED laptop-b-worker-01 | laptop=laptop-b (Laptop B) | 127.0.0.2:31000 -> Master 127.0.0.1:65376
+[Worker] REGISTERED laptop-b-worker-01 | laptop=laptop-b (Laptop B) | 127.0.0.2:31000 -> Master 127.0.0.1:56686
 [Registry] REGISTER [laptop-b-worker-02 @ 127.0.0.2:31001 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-b (Laptop B)
 [Master] REGISTERED laptop-b-worker-02 | laptop=laptop-b (Laptop B) | 127.0.0.2:31001
-[Worker] REGISTERED laptop-b-worker-02 | laptop=laptop-b (Laptop B) | 127.0.0.2:31001 -> Master 127.0.0.1:65376
+[Worker] REGISTERED laptop-b-worker-02 | laptop=laptop-b (Laptop B) | 127.0.0.2:31001 -> Master 127.0.0.1:56686
 [Registry] REGISTER [laptop-b-worker-03 @ 127.0.0.2:31002 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-b (Laptop B)
 [Master] REGISTERED laptop-b-worker-03 | laptop=laptop-b (Laptop B) | 127.0.0.2:31002
-[Worker] REGISTERED laptop-b-worker-03 | laptop=laptop-b (Laptop B) | 127.0.0.2:31002 -> Master 127.0.0.1:65376
-[WorkerCluster] laptop=laptop-b (Laptop B) | opened=6/6 | ports=31000-31005 | compute limit=4 | Master=127.0.0.1:65376
+[Worker] REGISTERED laptop-b-worker-03 | laptop=laptop-b (Laptop B) | 127.0.0.2:31002 -> Master 127.0.0.1:56686
+[Registry] REGISTER [laptop-b-worker-04 @ 127.0.0.2:31003 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-b (Laptop B)
+[WorkerCluster] laptop=laptop-b (Laptop B) | opened=6/6 | ports=31000-31005 | compute limit=4 | Master=127.0.0.1:56686
 [WorkerCluster] Waiting for REGISTER_ACK; opened ports are not confirmed registrations.
 [WorkerCluster] laptop=laptop-b | REGISTERED 3/6 | opened 6/6
-[Registry] REGISTER [laptop-b-worker-04 @ 127.0.0.2:31003 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-b (Laptop B)
 [Master] REGISTERED laptop-b-worker-04 | laptop=laptop-b (Laptop B) | 127.0.0.2:31003
-[Worker] REGISTERED laptop-b-worker-04 | laptop=laptop-b (Laptop B) | 127.0.0.2:31003 -> Master 127.0.0.1:65376
+[Worker] REGISTERED laptop-b-worker-04 | laptop=laptop-b (Laptop B) | 127.0.0.2:31003 -> Master 127.0.0.1:56686
 [Registry] REGISTER [laptop-b-worker-05 @ 127.0.0.2:31004 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-b (Laptop B)
 [Master] REGISTERED laptop-b-worker-05 | laptop=laptop-b (Laptop B) | 127.0.0.2:31004
-[Worker] REGISTERED laptop-b-worker-05 | laptop=laptop-b (Laptop B) | 127.0.0.2:31004 -> Master 127.0.0.1:65376
+[Worker] REGISTERED laptop-b-worker-05 | laptop=laptop-b (Laptop B) | 127.0.0.2:31004 -> Master 127.0.0.1:56686
 [Registry] REGISTER [laptop-b-worker-06 @ 127.0.0.2:31005 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-b (Laptop B)
 [Master] REGISTERED laptop-b-worker-06 | laptop=laptop-b (Laptop B) | 127.0.0.2:31005
-[Worker] REGISTERED laptop-b-worker-06 | laptop=laptop-b (Laptop B) | 127.0.0.2:31005 -> Master 127.0.0.1:65376
-[Master] Partition plan async-add-94070bda-d2e0-45e5-937f-022ff666855e: 16 tasks (ADAPTIVE_BOUNDED_LINEAR | effCap=8, machines=2, onlineWorkers=12, zeroCopy=true)
+[Worker] REGISTERED laptop-b-worker-06 | laptop=laptop-b (Laptop B) | 127.0.0.2:31005 -> Master 127.0.0.1:56686
+[Master] Partition plan async-add-d9b95661-7f6a-4fc6-a437-0b339509075e: 16 tasks (ADAPTIVE_BOUNDED_LINEAR | effCap=8, machines=2, onlineWorkers=12, zeroCopy=true)
 [laptop-a-worker-01]  |-- [Zero-Copy] Hoan thanh + [0..94)/1500 dong
+[Result] async-add-d9b95661-7f6a-4fc6-a437-0b339509075e-task-01 <- laptop-a-worker-01 (1/16)
 [laptop-b-worker-01]  |-- [Zero-Copy] Hoan thanh + [94..188)/1500 dong
-[laptop-a-worker-04]  |-- [Zero-Copy] Hoan thanh + [564..658)/1500 dong
-[laptop-b-worker-03]  |-- [Zero-Copy] Hoan thanh + [470..564)/1500 dong
+[Result] async-add-d9b95661-7f6a-4fc6-a437-0b339509075e-task-02 <- laptop-b-worker-01 (2/16)
+[laptop-a-worker-03]  |-- [Zero-Copy] Hoan thanh + [376..470)/1500 dong
 [laptop-a-worker-02]  |-- [Zero-Copy] Hoan thanh + [188..282)/1500 dong
 [laptop-b-worker-02]  |-- [Zero-Copy] Hoan thanh + [282..376)/1500 dong
-[laptop-a-worker-03]  |-- [Zero-Copy] Hoan thanh + [376..470)/1500 dong
+[laptop-a-worker-04]  |-- [Zero-Copy] Hoan thanh + [564..658)/1500 dong
 [laptop-b-worker-04]  |-- [Zero-Copy] Hoan thanh + [658..752)/1500 dong
-[Result] async-add-94070bda-d2e0-45e5-937f-022ff666855e-task-01 <- laptop-a-worker-01 (1/16)
+[laptop-b-worker-03]  |-- [Zero-Copy] Hoan thanh + [470..564)/1500 dong
+[Result] async-add-d9b95661-7f6a-4fc6-a437-0b339509075e-task-03 <- laptop-a-worker-02 (3/16)
+[Result] async-add-d9b95661-7f6a-4fc6-a437-0b339509075e-task-05 <- laptop-a-worker-03 (4/16)
+[Result] async-add-d9b95661-7f6a-4fc6-a437-0b339509075e-task-04 <- laptop-b-worker-02 (5/16)
+[Result] async-add-d9b95661-7f6a-4fc6-a437-0b339509075e-task-07 <- laptop-a-worker-04 (6/16)
+[Result] async-add-d9b95661-7f6a-4fc6-a437-0b339509075e-task-08 <- laptop-b-worker-04 (7/16)
+[Result] async-add-d9b95661-7f6a-4fc6-a437-0b339509075e-task-06 <- laptop-b-worker-03 (8/16)
 [laptop-a-worker-05]  |-- [Zero-Copy] Hoan thanh + [752..846)/1500 dong
-[Result] async-add-94070bda-d2e0-45e5-937f-022ff666855e-task-02 <- laptop-b-worker-01 (2/16)
-[Result] async-add-94070bda-d2e0-45e5-937f-022ff666855e-task-08 <- laptop-b-worker-04 (3/16)
-[Result] async-add-94070bda-d2e0-45e5-937f-022ff666855e-task-06 <- laptop-b-worker-03 (4/16)
-[Result] async-add-94070bda-d2e0-45e5-937f-022ff666855e-task-04 <- laptop-b-worker-02 (5/16)
-[laptop-b-worker-05]  |-- [Zero-Copy] Hoan thanh + [846..940)/1500 dong
-[Result] async-add-94070bda-d2e0-45e5-937f-022ff666855e-task-07 <- laptop-a-worker-04 (6/16)
-[laptop-b-worker-06]  |-- [Zero-Copy] Hoan thanh + [940..1034)/1500 dong
-[Result] async-add-94070bda-d2e0-45e5-937f-022ff666855e-task-05 <- laptop-a-worker-03 (7/16)
-[Result] async-add-94070bda-d2e0-45e5-937f-022ff666855e-task-03 <- laptop-a-worker-02 (8/16)
-[laptop-b-worker-01]  |-- [Zero-Copy] Hoan thanh + [1034..1128)/1500 dong
-[Result] async-add-94070bda-d2e0-45e5-937f-022ff666855e-task-09 <- laptop-a-worker-05 (9/16)
-[laptop-b-worker-02]  |-- [Zero-Copy] Hoan thanh + [1128..1221)/1500 dong
-[laptop-a-worker-06]  |-- [Zero-Copy] Hoan thanh + [1221..1314)/1500 dong
-[laptop-a-worker-01]  |-- [Zero-Copy] Hoan thanh + [1314..1407)/1500 dong
-[laptop-a-worker-02]  |-- [Zero-Copy] Hoan thanh + [1407..1500)/1500 dong
-[Result] async-add-94070bda-d2e0-45e5-937f-022ff666855e-task-13 <- laptop-b-worker-02 (10/16)
-[Result] async-add-94070bda-d2e0-45e5-937f-022ff666855e-task-10 <- laptop-b-worker-05 (11/16)
-[Result] async-add-94070bda-d2e0-45e5-937f-022ff666855e-task-11 <- laptop-b-worker-06 (12/16)
-[Result] async-add-94070bda-d2e0-45e5-937f-022ff666855e-task-12 <- laptop-b-worker-01 (13/16)
-[Result] async-add-94070bda-d2e0-45e5-937f-022ff666855e-task-14 <- laptop-a-worker-06 (14/16)
-[Result] async-add-94070bda-d2e0-45e5-937f-022ff666855e-task-16 <- laptop-a-worker-02 (15/16)
-[Result] async-add-94070bda-d2e0-45e5-937f-022ff666855e-task-15 <- laptop-a-worker-01 (16/16)
-[Master] Partition plan async-mul-9827a377-cafc-4316-b7ea-d69611bc36fb: 16 tasks (ADAPTIVE_BOUNDED_ZERO_COPY | effCap=8, machines=2, onlineWorkers=12, zeroCopy=true)
-[laptop-b-worker-05]  |-- [Zero-Copy] Hoan thanh X [152..190)/600 dong
-[laptop-b-worker-06]  |-- [Zero-Copy] Hoan thanh X [228..266)/600 dong
+[laptop-a-worker-06]  |-- [Zero-Copy] Hoan thanh + [846..940)/1500 dong
+[laptop-a-worker-01]  |-- [Zero-Copy] Hoan thanh + [940..1034)/1500 dong
+[laptop-a-worker-02]  |-- [Zero-Copy] Hoan thanh + [1034..1128)/1500 dong
+[laptop-b-worker-05]  |-- [Zero-Copy] Hoan thanh + [1128..1221)/1500 dong
+[Result] async-add-d9b95661-7f6a-4fc6-a437-0b339509075e-task-09 <- laptop-a-worker-05 (9/16)
+[Result] async-add-d9b95661-7f6a-4fc6-a437-0b339509075e-task-10 <- laptop-a-worker-06 (10/16)
+[laptop-b-worker-06]  |-- [Zero-Copy] Hoan thanh + [1221..1314)/1500 dong
+[Result] async-add-d9b95661-7f6a-4fc6-a437-0b339509075e-task-11 <- laptop-a-worker-01 (11/16)
+[laptop-b-worker-01]  |-- [Zero-Copy] Hoan thanh + [1314..1407)/1500 dong
+[laptop-b-worker-02]  |-- [Zero-Copy] Hoan thanh + [1407..1500)/1500 dong
+[Result] async-add-d9b95661-7f6a-4fc6-a437-0b339509075e-task-13 <- laptop-b-worker-05 (12/16)
+[Result] async-add-d9b95661-7f6a-4fc6-a437-0b339509075e-task-14 <- laptop-b-worker-06 (13/16)
+[Result] async-add-d9b95661-7f6a-4fc6-a437-0b339509075e-task-12 <- laptop-a-worker-02 (14/16)
+[Result] async-add-d9b95661-7f6a-4fc6-a437-0b339509075e-task-15 <- laptop-b-worker-01 (15/16)
+[Result] async-add-d9b95661-7f6a-4fc6-a437-0b339509075e-task-16 <- laptop-b-worker-02 (16/16)
+[Master] Partition plan async-mul-457b5bd4-d8a3-41dc-aa15-fb255d07466f: 16 tasks (ADAPTIVE_BOUNDED_ZERO_COPY | effCap=8, machines=2, onlineWorkers=12, zeroCopy=true)
+[laptop-b-worker-04]  |-- [Zero-Copy] Hoan thanh X [38..76)/600 dong
 [laptop-b-worker-03]  |-- [Zero-Copy] Hoan thanh X [0..38)/600 dong
+[laptop-b-worker-05]  |-- [Zero-Copy] Hoan thanh X [76..114)/600 dong
+[laptop-a-worker-03]  |-- [Zero-Copy] Hoan thanh X [114..152)/600 dong
+[laptop-b-worker-06]  |-- [Zero-Copy] Hoan thanh X [152..190)/600 dong
+[laptop-a-worker-04]  |-- [Zero-Copy] Hoan thanh X [190..228)/600 dong
+[laptop-a-worker-05]  |-- [Zero-Copy] Hoan thanh X [228..266)/600 dong
 [laptop-a-worker-06]  |-- [Zero-Copy] Hoan thanh X [266..304)/600 dong
-[laptop-a-worker-03]  |-- [Zero-Copy] Hoan thanh X [38..76)/600 dong
-[laptop-a-worker-05]  |-- [Zero-Copy] Hoan thanh X [190..228)/600 dong
-[laptop-b-worker-04]  |-- [Zero-Copy] Hoan thanh X [76..114)/600 dong
-[laptop-a-worker-04]  |-- [Zero-Copy] Hoan thanh X [114..152)/600 dong
-[Result] async-mul-9827a377-cafc-4316-b7ea-d69611bc36fb-task-05 <- laptop-b-worker-05 (1/16)
-[Result] async-mul-9827a377-cafc-4316-b7ea-d69611bc36fb-task-07 <- laptop-b-worker-06 (2/16)
-[Result] async-mul-9827a377-cafc-4316-b7ea-d69611bc36fb-task-02 <- laptop-a-worker-03 (3/16)
-[Result] async-mul-9827a377-cafc-4316-b7ea-d69611bc36fb-task-06 <- laptop-a-worker-05 (4/16)
-[Result] async-mul-9827a377-cafc-4316-b7ea-d69611bc36fb-task-01 <- laptop-b-worker-03 (5/16)
-[Result] async-mul-9827a377-cafc-4316-b7ea-d69611bc36fb-task-08 <- laptop-a-worker-06 (6/16)
-[Result] async-mul-9827a377-cafc-4316-b7ea-d69611bc36fb-task-03 <- laptop-b-worker-04 (7/16)
-[Result] async-mul-9827a377-cafc-4316-b7ea-d69611bc36fb-task-04 <- laptop-a-worker-04 (8/16)
-[laptop-b-worker-01]  |-- [Zero-Copy] Hoan thanh X [304..341)/600 dong
-[laptop-b-worker-02]  |-- [Zero-Copy] Hoan thanh X [341..378)/600 dong
-[laptop-b-worker-03]  |-- [Zero-Copy] Hoan thanh X [378..415)/600 dong
-[laptop-a-worker-01]  |-- [Zero-Copy] Hoan thanh X [415..452)/600 dong
+[Result] async-mul-457b5bd4-d8a3-41dc-aa15-fb255d07466f-task-02 <- laptop-b-worker-04 (1/16)
+[Result] async-mul-457b5bd4-d8a3-41dc-aa15-fb255d07466f-task-01 <- laptop-b-worker-03 (2/16)
+[Result] async-mul-457b5bd4-d8a3-41dc-aa15-fb255d07466f-task-03 <- laptop-b-worker-05 (3/16)
+[Result] async-mul-457b5bd4-d8a3-41dc-aa15-fb255d07466f-task-04 <- laptop-a-worker-03 (4/16)
+[Result] async-mul-457b5bd4-d8a3-41dc-aa15-fb255d07466f-task-05 <- laptop-b-worker-06 (5/16)
+[Result] async-mul-457b5bd4-d8a3-41dc-aa15-fb255d07466f-task-06 <- laptop-a-worker-04 (6/16)
+[Result] async-mul-457b5bd4-d8a3-41dc-aa15-fb255d07466f-task-07 <- laptop-a-worker-05 (7/16)
+[Result] async-mul-457b5bd4-d8a3-41dc-aa15-fb255d07466f-task-08 <- laptop-a-worker-06 (8/16)
+[laptop-a-worker-01]  |-- [Zero-Copy] Hoan thanh X [304..341)/600 dong
+[laptop-b-worker-01]  |-- [Zero-Copy] Hoan thanh X [341..378)/600 dong
+[laptop-b-worker-02]  |-- [Zero-Copy] Hoan thanh X [378..415)/600 dong
+[laptop-b-worker-03]  |-- [Zero-Copy] Hoan thanh X [415..452)/600 dong
+[Result] async-mul-457b5bd4-d8a3-41dc-aa15-fb255d07466f-task-09 <- laptop-a-worker-01 (9/16)
 [laptop-a-worker-02]  |-- [Zero-Copy] Hoan thanh X [452..489)/600 dong
+[Result] async-mul-457b5bd4-d8a3-41dc-aa15-fb255d07466f-task-10 <- laptop-b-worker-01 (10/16)
+[Result] async-mul-457b5bd4-d8a3-41dc-aa15-fb255d07466f-task-11 <- laptop-b-worker-02 (11/16)
 [laptop-a-worker-03]  |-- [Zero-Copy] Hoan thanh X [489..526)/600 dong
-[laptop-b-worker-04]  |-- [Zero-Copy] Hoan thanh X [526..563)/600 dong
-[laptop-a-worker-04]  |-- [Zero-Copy] Hoan thanh X [563..600)/600 dong
-[WorkerCluster] laptop=laptop-a | REGISTERED 6/6 | opened 6/6
-[Result] async-mul-9827a377-cafc-4316-b7ea-d69611bc36fb-task-10 <- laptop-b-worker-02 (9/16)
-[Result] async-mul-9827a377-cafc-4316-b7ea-d69611bc36fb-task-09 <- laptop-b-worker-01 (10/16)
-[WorkerCluster] laptop=laptop-b | REGISTERED 6/6 | opened 6/6
-[Result] async-mul-9827a377-cafc-4316-b7ea-d69611bc36fb-task-11 <- laptop-b-worker-03 (11/16)
-[Result] async-mul-9827a377-cafc-4316-b7ea-d69611bc36fb-task-12 <- laptop-a-worker-01 (12/16)
-[Result] async-mul-9827a377-cafc-4316-b7ea-d69611bc36fb-task-13 <- laptop-a-worker-02 (13/16)
-[Result] async-mul-9827a377-cafc-4316-b7ea-d69611bc36fb-task-14 <- laptop-a-worker-03 (14/16)
-[Result] async-mul-9827a377-cafc-4316-b7ea-d69611bc36fb-task-15 <- laptop-b-worker-04 (15/16)
-[Result] async-mul-9827a377-cafc-4316-b7ea-d69611bc36fb-task-16 <- laptop-a-worker-04 (16/16)
+[laptop-a-worker-04]  |-- [Zero-Copy] Hoan thanh X [526..563)/600 dong
+[Result] async-mul-457b5bd4-d8a3-41dc-aa15-fb255d07466f-task-12 <- laptop-b-worker-03 (12/16)
+[laptop-b-worker-04]  |-- [Zero-Copy] Hoan thanh X [563..600)/600 dong
+[Result] async-mul-457b5bd4-d8a3-41dc-aa15-fb255d07466f-task-13 <- laptop-a-worker-02 (13/16)
+[Result] async-mul-457b5bd4-d8a3-41dc-aa15-fb255d07466f-task-14 <- laptop-a-worker-03 (14/16)
+[Result] async-mul-457b5bd4-d8a3-41dc-aa15-fb255d07466f-task-15 <- laptop-a-worker-04 (15/16)
+[Result] async-mul-457b5bd4-d8a3-41dc-aa15-fb255d07466f-task-16 <- laptop-b-worker-04 (16/16)
 [Master Server] Da dung hoat dong an toan.
 ]]></system-out>
   </testcase>
-  <testcase name="exactGeneratorInverseAndDeterminantMatchSequential" classname="com.pbl4.master.AdaptivePartitioningAndPerformanceTest" time="0.005">
+  <testcase name="exactGeneratorInverseAndDeterminantMatchSequential" classname="com.pbl4.master.AdaptivePartitioningAndPerformanceTest" time="0.004">
     <system-out><![CDATA[[w1]  |-- [Zero-Copy] Hoan thanh INV [0..4)/16 dong
 [w1]  |-- [Zero-Copy] Hoan thanh INV [4..8)/16 dong
 [w1]  |-- [Zero-Copy] Hoan thanh INV [8..12)/16 dong
 [w1]  |-- [Zero-Copy] Hoan thanh INV [12..16)/16 dong
 ]]></system-out>
   </testcase>
-  <testcase name="zeroCopyExactGeneratorMatchesSequentialAcrossTwoMachines(Path)" classname="com.pbl4.master.AdaptivePartitioningAndPerformanceTest" time="1.189">
-    <system-out><![CDATA[[Master] Listening 127.0.0.1:65490
-[WorkerCluster] laptop=laptop-a (Laptop A) | opened=4/4 | ports=31000[Registry] REGISTER [laptop-a-worker-01 @ 127.0.0.1:31000 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-a (Laptop A)
--31003 | compute limit=4 | Master=127.0.0.1:65490
-[WorkerCluster] Waiting for REGISTER_ACK; opened ports are not confirmed registrations.
-[WorkerCluster] laptop=laptop-a | REGISTERED 0/4 | opened 4/4
+  <testcase name="zeroCopyExactGeneratorMatchesSequentialAcrossTwoMachines(Path)" classname="com.pbl4.master.AdaptivePartitioningAndPerformanceTest" time="1.282">
+    <system-out><![CDATA[[Master] Listening 127.0.0.1:56775
+[Registry] REGISTER [laptop-a-worker-01 @ 127.0.0.1:31000 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-a (Laptop A)
 [Master] REGISTERED laptop-a-worker-01 | laptop=laptop-a (Laptop A) | 127.0.0.1:31000
-[Worker] REGISTERED laptop-a-worker-01 | laptop=laptop-a (Laptop A) | 127.0.0.1:31000 -> Master 127.0.0.1:65490
+[Worker] REGISTERED laptop-a-worker-01 | laptop=laptop-a (Laptop A) | 127.0.0.1:31000 -> Master 127.0.0.1:56775
+[WorkerCluster] laptop=laptop-a (Laptop A) | opened=4/4 | ports=31000-31003 | compute limit=4 | Master=127.0.0.1:56775
+[WorkerCluster] Waiting for REGISTER_ACK; opened ports are not confirmed registrations.
+[WorkerCluster] laptop=laptop-a | REGISTERED 1/4 | opened 4/4
 [Registry] REGISTER [laptop-a-worker-02 @ 127.0.0.1:31001 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-a (Laptop A)
 [Master] REGISTERED laptop-a-worker-02 | laptop=laptop-a (Laptop A) | 127.0.0.1:31001
-[Worker] REGISTERED laptop-a-worker-02 | laptop=laptop-a (Laptop A) | 127.0.0.1:31001 -> Master 127.0.0.1:65490
+[Worker] REGISTERED laptop-a-worker-02 | laptop=laptop-a (Laptop A) | 127.0.0.1:31001 -> Master 127.0.0.1:56775
 [Registry] REGISTER [laptop-a-worker-03 @ 127.0.0.1:31002 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-a (Laptop A)
 [Master] REGISTERED laptop-a-worker-03 | laptop=laptop-a (Laptop A) | 127.0.0.1:31002
-[Worker] REGISTERED laptop-a-worker-03 | laptop=laptop-a (Laptop A) | 127.0.0.1:31002 -> Master 127.0.0.1:65490
+[Worker] REGISTERED laptop-a-worker-03 | laptop=laptop-a (Laptop A) | 127.0.0.1:31002 -> Master 127.0.0.1:56775
 [Registry] REGISTER [laptop-a-worker-04 @ 127.0.0.1:31003 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-a (Laptop A)
 [Master] REGISTERED laptop-a-worker-04 | laptop=laptop-a (Laptop A) | 127.0.0.1:31003
-[Worker] REGISTERED laptop-a-worker-04 | laptop=laptop-a (Laptop A) | 127.0.0.1:31003 -> Master 127.0.0.1:65490
+[Worker] REGISTERED laptop-a-worker-04 | laptop=laptop-a (Laptop A) | 127.0.0.1:31003 -> Master 127.0.0.1:56775
 [Registry] REGISTER [laptop-b-worker-01 @ 127.0.0.2:31000 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-b (Laptop B)
 [Master] REGISTERED laptop-b-worker-01 | laptop=laptop-b (Laptop B) | 127.0.0.2:31000
-[Worker] REGISTERED laptop-b-worker-01 | laptop=laptop-b (Laptop B) | 127.0.0.2:31000 -> Master 127.0.0.1:65490
-[WorkerCluster] laptop=laptop-b (Laptop B) | opened=4/4 | ports=31000-31003 | compute limit=4 | Master=127.0.0.1:65490
+[Worker] REGISTERED laptop-b-worker-01 | laptop=laptop-b (Laptop B) | 127.0.0.2:31000 -> Master 127.0.0.1:56775
+[WorkerCluster] laptop=laptop-b (Laptop B) | opened=4/4 | ports=31000-31003 | compute limit=4 | Master=127.0.0.1:56775
 [WorkerCluster] Waiting for REGISTER_ACK; opened ports are not confirmed registrations.
 [WorkerCluster] laptop=laptop-b | REGISTERED 1/4 | opened 4/4
 [Registry] REGISTER [laptop-b-worker-02 @ 127.0.0.2:31001 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-b (Laptop B)
 [Master] REGISTERED laptop-b-worker-02 | laptop=laptop-b (Laptop B) | 127.0.0.2:31001
-[Worker] REGISTERED laptop-b-worker-02 | laptop=laptop-b (Laptop B) | 127.0.0.2:31001 -> Master 127.0.0.1:65490
+[Worker] REGISTERED laptop-b-worker-02 | laptop=laptop-b (Laptop B) | 127.0.0.2:31001 -> Master 127.0.0.1:56775
 [Registry] REGISTER [laptop-b-worker-03 @ 127.0.0.2:31002 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-b (Laptop B)
 [Master] REGISTERED laptop-b-worker-03 | laptop=laptop-b (Laptop B) | 127.0.0.2:31002
-[Worker] REGISTERED laptop-b-worker-03 | laptop=laptop-b (Laptop B) | 127.0.0.2:31002 -> Master 127.0.0.1:65490
+[Worker] REGISTERED laptop-b-worker-03 | laptop=laptop-b (Laptop B) | 127.0.0.2:31002 -> Master 127.0.0.1:56775
 [Registry] REGISTER [laptop-b-worker-04 @ 127.0.0.2:31003 | Status: ONLINE | Active: 0 | Done: 0] | laptop=laptop-b (Laptop B)
 [Master] REGISTERED laptop-b-worker-04 | laptop=laptop-b (Laptop B) | 127.0.0.2:31003
-[Worker] REGISTERED laptop-b-worker-04 | laptop=laptop-b (Laptop B) | 127.0.0.2:31003 -> Master 127.0.0.1:65490
-[Master] Partition plan async-mul-0869a1bb-0a48-440c-88d8-9bc7482ba87d: 16 tasks (ADAPTIVE_BOUNDED_ZERO_COPY | effCap=8, machines=2, onlineWorkers=8, zeroCopy=true)
+[Worker] REGISTERED laptop-b-worker-04 | laptop=laptop-b (Laptop B) | 127.0.0.2:31003 -> Master 127.0.0.1:56775
+[Master] Partition plan async-mul-24f4787a-3377-4a6d-bf2d-53af9150af22: 16 tasks (ADAPTIVE_BOUNDED_ZERO_COPY | effCap=8, machines=2, onlineWorkers=8, zeroCopy=true)
 [laptop-a-worker-01]  |-- [Zero-Copy] Hoan thanh X [0..17)/260 dong
-[laptop-a-worker-02]  |-- [Zero-Copy] Hoan thanh X [34..51)/260 dong
 [laptop-b-worker-01]  |-- [Zero-Copy] Hoan thanh X [17..34)/260 dong
+[laptop-a-worker-02]  |-- [Zero-Copy] Hoan thanh X [34..51)/260 dong
+[laptop-b-worker-02]  |-- [Zero-Copy] Hoan thanh X [51..68)/260 dong
 [laptop-a-worker-03]  |-- [Zero-Copy] Hoan thanh X [68..84)/260 dong
 [laptop-b-worker-03]  |-- [Zero-Copy] Hoan thanh X [84..100)/260 dong
+[Result] async-mul-24f4787a-3377-4a6d-bf2d-53af9150af22-task-02 <- laptop-b-worker-01 (1/16)
+[Result] async-mul-24f4787a-3377-4a6d-bf2d-53af9150af22-task-01 <- laptop-a-worker-01 (2/16)
 [laptop-a-worker-04]  |-- [Zero-Copy] Hoan thanh X [100..116)/260 dong
-[laptop-b-worker-02]  |-- [Zero-Copy] Hoan thanh X [51..68)/260 dong
+[Result] async-mul-24f4787a-3377-4a6d-bf2d-53af9150af22-task-03 <- laptop-a-worker-02 (3/16)
+[Result] async-mul-24f4787a-3377-4a6d-bf2d-53af9150af22-task-04 <- laptop-b-worker-02 (4/16)
 [laptop-b-worker-04]  |-- [Zero-Copy] Hoan thanh X [116..132)/260 dong
-[Result] async-mul-0869a1bb-0a48-440c-88d8-9bc7482ba87d-task-05 <- laptop-a-worker-03 (1/16)
-[Result] async-mul-0869a1bb-0a48-440c-88d8-9bc7482ba87d-task-01 <- laptop-a-worker-01 (2/16)
-[Result] async-mul-0869a1bb-0a48-440c-88d8-9bc7482ba87d-task-06 <- laptop-b-worker-03 (3/16)
-[Result] async-mul-0869a1bb-0a48-440c-88d8-9bc7482ba87d-task-03 <- laptop-a-worker-02 (4/16)
-[Result] async-mul-0869a1bb-0a48-440c-88d8-9bc7482ba87d-task-02 <- laptop-b-worker-01 (5/16)
-[Result] async-mul-0869a1bb-0a48-440c-88d8-9bc7482ba87d-task-04 <- laptop-b-worker-02 (6/16)
-[Result] async-mul-0869a1bb-0a48-440c-88d8-9bc7482ba87d-task-07 <- laptop-a-worker-04 (7/16)
-[Result] async-mul-0869a1bb-0a48-440c-88d8-9bc7482ba87d-task-08 <- laptop-b-worker-04 (8/16)
-[laptop-a-worker-03]  |-- [Zero-Copy] Hoan thanh X [132..148)/260 dong
+[laptop-b-worker-01]  |-- [Zero-Copy] Hoan thanh X [132..148)/260 dong
 [laptop-a-worker-01]  |-- [Zero-Copy] Hoan thanh X [148..164)/260 dong
-[laptop-b-worker-01]  |-- [Zero-Copy] Hoan thanh X [164..180)/260 dong
-[laptop-b-worker-02]  |-- [Zero-Copy] Hoan thanh X [196..212)/260 dong
+[Result] async-mul-24f4787a-3377-4a6d-bf2d-53af9150af22-task-05 <- laptop-a-worker-03 (5/16)
+[Result] async-mul-24f4787a-3377-4a6d-bf2d-53af9150af22-task-06 <- laptop-b-worker-03 (6/16)
+[laptop-b-worker-02]  |-- [Zero-Copy] Hoan thanh X [164..180)/260 dong
+[Result] async-mul-24f4787a-3377-4a6d-bf2d-53af9150af22-task-07 <- laptop-a-worker-04 (7/16)
 [laptop-a-worker-02]  |-- [Zero-Copy] Hoan thanh X [180..196)/260 dong
-[laptop-a-worker-04]  |-- [Zero-Copy] Hoan thanh X [228..244)/260 dong
-[Result] async-mul-0869a1bb-0a48-440c-88d8-9bc7482ba87d-task-09 <- laptop-a-worker-03 (9/16)
+[laptop-a-worker-03]  |-- [Zero-Copy] Hoan thanh X [196..212)/260 dong
+[Result] async-mul-24f4787a-3377-4a6d-bf2d-53af9150af22-task-08 <- laptop-b-worker-04 (8/16)
 [laptop-b-worker-03]  |-- [Zero-Copy] Hoan thanh X [212..228)/260 dong
+[Result] async-mul-24f4787a-3377-4a6d-bf2d-53af9150af22-task-09 <- laptop-b-worker-01 (9/16)
+[Result] async-mul-24f4787a-3377-4a6d-bf2d-53af9150af22-task-10 <- laptop-a-worker-01 (10/16)
+[laptop-a-worker-04]  |-- [Zero-Copy] Hoan thanh X [228..244)/260 dong
+[Result] async-mul-24f4787a-3377-4a6d-bf2d-53af9150af22-task-12 <- laptop-a-worker-02 (11/16)
+[Result] async-mul-24f4787a-3377-4a6d-bf2d-53af9150af22-task-11 <- laptop-b-worker-02 (12/16)
 [laptop-b-worker-04]  |-- [Zero-Copy] Hoan thanh X [244..260)/260 dong
-[Result] async-mul-0869a1bb-0a48-440c-88d8-9bc7482ba87d-task-10 <- laptop-a-worker-01 (10/16)
-[Result] async-mul-0869a1bb-0a48-440c-88d8-9bc7482ba87d-task-11 <- laptop-b-worker-01 (11/16)
-[Result] async-mul-0869a1bb-0a48-440c-88d8-9bc7482ba87d-task-13 <- laptop-b-worker-02 (12/16)
-[Result] async-mul-0869a1bb-0a48-440c-88d8-9bc7482ba87d-task-12 <- laptop-a-worker-02 (13/16)
-[Result] async-mul-0869a1bb-0a48-440c-88d8-9bc7482ba87d-task-15 <- laptop-a-worker-04 (14/16)
-[Result] async-mul-0869a1bb-0a48-440c-88d8-9bc7482ba87d-task-14 <- laptop-b-worker-03 (15/16)
-[Result] async-mul-0869a1bb-0a48-440c-88d8-9bc7482ba87d-task-16 <- laptop-b-worker-04 (16/16)
-[Master] Partition plan async-add-fe68c091-8062-4928-887f-ea728ed9ad6e: 16 tasks (ADAPTIVE_BOUNDED_LINEAR | effCap=8, machines=2, onlineWorkers=8, zeroCopy=true)
+[Result] async-mul-24f4787a-3377-4a6d-bf2d-53af9150af22-task-14 <- laptop-b-worker-03 (13/16)
+[Result] async-mul-24f4787a-3377-4a6d-bf2d-53af9150af22-task-13 <- laptop-a-worker-03 (14/16)
+[Result] async-mul-24f4787a-3377-4a6d-bf2d-53af9150af22-task-15 <- laptop-a-worker-04 (15/16)
+[Result] async-mul-24f4787a-3377-4a6d-bf2d-53af9150af22-task-16 <- laptop-b-worker-04 (16/16)
+[Master] Partition plan async-add-2939c315-910a-4ea4-b7bf-38b2f4b115d5: 16 tasks (ADAPTIVE_BOUNDED_LINEAR | effCap=8, machines=2, onlineWorkers=8, zeroCopy=true)
 [laptop-a-worker-01]  |-- [Zero-Copy] Hoan thanh + [0..17)/260 dong
 [laptop-b-worker-01]  |-- [Zero-Copy] Hoan thanh + [17..34)/260 dong
 [laptop-a-worker-02]  |-- [Zero-Copy] Hoan thanh + [34..51)/260 dong
 [laptop-b-worker-02]  |-- [Zero-Copy] Hoan thanh + [51..68)/260 dong
 [laptop-a-worker-03]  |-- [Zero-Copy] Hoan thanh + [68..84)/260 dong
-[Result] async-add-fe68c091-8062-4928-887f-ea728ed9ad6e-task-01 <- laptop-a-worker-01 (1/16)
 [laptop-b-worker-03]  |-- [Zero-Copy] Hoan thanh + [84..100)/260 dong
-[Result] async-add-fe68c091-8062-4928-887f-ea728ed9ad6e-task-02 <- laptop-b-worker-01 (2/16)
+[Result] async-add-2939c315-910a-4ea4-b7bf-38b2f4b115d5-task-01 <- laptop-a-worker-01 (1/16)
+[Result] async-add-2939c315-910a-4ea4-b7bf-38b2f4b115d5-task-02 <- laptop-b-worker-01 (2/16)
 [laptop-a-worker-04]  |-- [Zero-Copy] Hoan thanh + [100..116)/260 dong
-[Result] async-add-fe68c091-8062-4928-887f-ea728ed9ad6e-task-03 <- laptop-a-worker-02 (3/16)
+[Result] async-add-2939c315-910a-4ea4-b7bf-38b2f4b115d5-task-03 <- laptop-a-worker-02 (3/16)
 [laptop-b-worker-04]  |-- [Zero-Copy] Hoan thanh + [116..132)/260 dong
-[laptop-a-worker-01]  |-- [Zero-Copy] Hoan thanh + [132..148)/260 dong
-[Result] async-add-fe68c091-8062-4928-887f-ea728ed9ad6e-task-04 <- laptop-b-worker-02 (4/16)
-[laptop-b-worker-01]  |-- [Zero-Copy] Hoan thanh + [148..164)/260 dong
-[Result] async-add-fe68c091-8062-4928-887f-ea728ed9ad6e-task-05 <- laptop-a-worker-03 (5/16)
-[laptop-a-worker-02]  |-- [Zero-Copy] Hoan thanh + [164..180)/260 dong
-[Result] async-add-fe68c091-8062-4928-887f-ea728ed9ad6e-task-06 <- laptop-b-worker-03 (6/16)
-[laptop-b-worker-02]  |-- [Zero-Copy] Hoan thanh + [180..196)/260 dong
-[Result] async-add-fe68c091-8062-4928-887f-ea728ed9ad6e-task-07 <- laptop-a-worker-04 (7/16)
-[laptop-a-worker-03]  |-- [Zero-Copy] Hoan thanh + [196..212)/260 dong
-[laptop-b-worker-03]  |-- [Zero-Copy] Hoan thanh + [212..228)/260 dong
-[laptop-a-worker-04]  |-- [Zero-Copy] Hoan thanh + [228..244)/260 dong
-[Result] async-add-fe68c091-8062-4928-887f-ea728ed9ad6e-task-08 <- laptop-b-worker-04 (8/16)
-[Result] async-add-fe68c091-8062-4928-887f-ea728ed9ad6e-task-09 <- laptop-a-worker-01 (9/16)
-[Result] async-add-fe68c091-8062-4928-887f-ea728ed9ad6e-task-10 <- laptop-b-worker-01 (10/16)
-[Result] async-add-fe68c091-8062-4928-887f-ea728ed9ad6e-task-11 <- laptop-a-worker-02 (11/16)
-[laptop-b-worker-04]  |-- [Zero-Copy] Hoan thanh + [244..260)/260 dong
-[Result] async-add-fe68c091-8062-4928-887f-ea728ed9ad6e-task-12 <- laptop-b-worker-02 (12/16)
-[Result] async-add-fe68c091-8062-4928-887f-ea728ed9ad6e-task-13 <- laptop-a-worker-03 (13/16)
-[Result] async-add-fe68c091-8062-4928-887f-ea728ed9ad6e-task-15 <- laptop-a-worker-04 (14/16)
-[Result] async-add-fe68c091-8062-4928-887f-ea728ed9ad6e-task-14 <- laptop-b-worker-03 (15/16)
-[Result] async-add-fe68c091-8062-4928-887f-ea728ed9ad6e-task-16 <- laptop-b-worker-04 (16/16)
-[Master] Partition plan async-sub-569c33d3-aec5-45eb-b91f-815ce8b7222f: 16 tasks (ADAPTIVE_BOUNDED_LINEAR | effCap=8, machines=2, onlineWorkers=8, zeroCopy=true)
-[laptop-a-worker-01]  |-- [Zero-Copy] Hoan thanh - [0..17)/260 dong
-[laptop-b-worker-01]  |-- [Zero-Copy] Hoan thanh - [17..34)/260 dong
-[laptop-a-worker-02]  |-- [Zero-Copy] Hoan thanh - [34..51)/260 dong
-[laptop-b-worker-02]  |-- [Zero-Copy] Hoan thanh - [51..68)/260 dong
-[laptop-a-worker-03]  |-- [Zero-Copy] Hoan thanh - [68..84)/260 dong
-[laptop-b-worker-03]  |-- [Zero-Copy] Hoan thanh - [84..100)/260 dong
-[laptop-a-worker-04]  |-- [Zero-Copy] Hoan thanh - [100..116)/260 dong
-[Result] async-sub-569c33d3-aec5-45eb-b91f-815ce8b7222f-task-01 <- laptop-a-worker-01 (1/16)
-[laptop-b-worker-04]  |-- [Zero-Copy] Hoan thanh - [116..132)/260 dong
-[Result] async-sub-569c33d3-aec5-45eb-b91f-815ce8b7222f-task-02 <- laptop-b-worker-01 (2/16)
-[laptop-a-worker-01]  |-- [Zero-Copy] Hoan thanh - [132..148)/260 dong
-[laptop-b-worker-01]  |-- [Zero-Copy] Hoan thanh - [148..164)/260 dong
-[Result] async-sub-569c33d3-aec5-45eb-b91f-815ce8b7222f-task-04 <- laptop-b-worker-02 (3/16)
-[Result] async-sub-569c33d3-aec5-45eb-b91f-815ce8b7222f-task-03 <- laptop-a-worker-02 (4/16)
-[Result] async-sub-569c33d3-aec5-45eb-b91f-815ce8b7222f-task-05 <- laptop-a-worker-03 (5/16)
-[laptop-b-worker-02]  |-- [Zero-Copy] Hoan thanh - [164..180)/260 dong
-[Result] async-sub-569c33d3-aec5-45eb-b91f-815ce8b7222f-task-06 <- laptop-b-worker-03 (6/16)
+[Result] async-add-2939c315-910a-4ea4-b7bf-38b2f4b115d5-task-04 <- laptop-b-worker-02 (4/16)
+[laptop-b-worker-01]  |-- [Zero-Copy] Hoan thanh + [132..148)/260 dong
+[Result] async-add-2939c315-910a-4ea4-b7bf-38b2f4b115d5-task-05 <- laptop-a-worker-03 (5/16)
+[laptop-a-worker-01]  |-- [Zero-Copy] Hoan thanh + [148..164)/260 dong
+[Result] async-add-2939c315-910a-4ea4-b7bf-38b2f4b115d5-task-06 <- laptop-b-worker-03 (6/16)
+[laptop-b-worker-02]  |-- [Zero-Copy] Hoan thanh + [164..180)/260 dong
+[Result] async-add-2939c315-910a-4ea4-b7bf-38b2f4b115d5-task-07 <- laptop-a-worker-04 (7/16)
+[laptop-a-worker-02]  |-- [Zero-Copy] Hoan thanh + [180..196)/260 dong
+[Result] async-add-2939c315-910a-4ea4-b7bf-38b2f4b115d5-task-08 <- laptop-b-worker-04 (8/16)
+[laptop-b-worker-03]  |-- [Zero-Copy] Hoan thanh + [196..212)/260 dong
+[Result] async-add-2939c315-910a-4ea4-b7bf-38b2f4b115d5-task-09 <- laptop-b-worker-01 (9/16)
+[laptop-a-worker-03]  |-- [Zero-Copy] Hoan thanh + [212..228)/260 dong
+[Result] async-add-2939c315-910a-4ea4-b7bf-38b2f4b115d5-task-10 <- laptop-a-worker-01 (10/16)
+[laptop-b-worker-04]  |-- [Zero-Copy] Hoan thanh + [228..244)/260 dong
+[Result] async-add-2939c315-910a-4ea4-b7bf-38b2f4b115d5-task-11 <- laptop-b-worker-02 (11/16)
+[laptop-b-worker-01]  |-- [Zero-Copy] Hoan thanh + [244..260)/260 dong
+[Result] async-add-2939c315-910a-4ea4-b7bf-38b2f4b115d5-task-12 <- laptop-a-worker-02 (12/16)
+[Result] async-add-2939c315-910a-4ea4-b7bf-38b2f4b115d5-task-13 <- laptop-b-worker-03 (13/16)
+[Result] async-add-2939c315-910a-4ea4-b7bf-38b2f4b115d5-task-14 <- laptop-a-worker-03 (14/16)
+[Result] async-add-2939c315-910a-4ea4-b7bf-38b2f4b115d5-task-15 <- laptop-b-worker-04 (15/16)
+[Result] async-add-2939c315-910a-4ea4-b7bf-38b2f4b115d5-task-16 <- laptop-b-worker-01 (16/16)
+[Master] Partition plan async-sub-6170ceef-1410-4500-8b4f-2a9ca9fb1e6e: 16 tasks (ADAPTIVE_BOUNDED_LINEAR | effCap=8, machines=2, onlineWorkers=8, zeroCopy=true)
+[laptop-a-worker-04]  |-- [Zero-Copy] Hoan thanh - [0..17)/260 dong
+[laptop-b-worker-02]  |-- [Zero-Copy] Hoan thanh - [17..34)/260 dong
+[laptop-a-worker-01]  |-- [Zero-Copy] Hoan thanh - [34..51)/260 dong
+[laptop-b-worker-03]  |-- [Zero-Copy] Hoan thanh - [51..68)/260 dong
+[laptop-a-worker-02]  |-- [Zero-Copy] Hoan thanh - [68..84)/260 dong
+[laptop-b-worker-04]  |-- [Zero-Copy] Hoan thanh - [84..100)/260 dong
+[laptop-a-worker-03]  |-- [Zero-Copy] Hoan thanh - [100..116)/260 dong
+[Result] async-sub-6170ceef-1410-4500-8b4f-2a9ca9fb1e6e-task-01 <- laptop-a-worker-04 (1/16)
+[Result] async-sub-6170ceef-1410-4500-8b4f-2a9ca9fb1e6e-task-02 <- laptop-b-worker-02 (2/16)
+[laptop-b-worker-01]  |-- [Zero-Copy] Hoan thanh - [116..132)/260 dong
+[Result] async-sub-6170ceef-1410-4500-8b4f-2a9ca9fb1e6e-task-03 <- laptop-a-worker-01 (3/16)
+[laptop-a-worker-04]  |-- [Zero-Copy] Hoan thanh - [132..148)/260 dong
+[laptop-b-worker-02]  |-- [Zero-Copy] Hoan thanh - [148..164)/260 dong
+[Result] async-sub-6170ceef-1410-4500-8b4f-2a9ca9fb1e6e-task-05 <- laptop-a-worker-02 (4/16)
+[laptop-a-worker-01]  |-- [Zero-Copy] Hoan thanh - [164..180)/260 dong
+[Result] async-sub-6170ceef-1410-4500-8b4f-2a9ca9fb1e6e-task-04 <- laptop-b-worker-03 (5/16)
+[Result] async-sub-6170ceef-1410-4500-8b4f-2a9ca9fb1e6e-task-06 <- laptop-b-worker-04 (6/16)
 [laptop-a-worker-02]  |-- [Zero-Copy] Hoan thanh - [180..196)/260 dong
-[laptop-a-worker-03]  |-- [Zero-Copy] Hoan thanh - [196..212)/260 dong
-[Result] async-sub-569c33d3-aec5-45eb-b91f-815ce8b7222f-task-08 <- laptop-b-worker-04 (7/16)
-[Result] async-sub-569c33d3-aec5-45eb-b91f-815ce8b7222f-task-07 <- laptop-a-worker-04 (8/16)
-[Result] async-sub-569c33d3-aec5-45eb-b91f-815ce8b7222f-task-09 <- laptop-a-worker-01 (9/16)
-[Result] async-sub-569c33d3-aec5-45eb-b91f-815ce8b7222f-task-10 <- laptop-b-worker-01 (10/16)
-[laptop-b-worker-03]  |-- [Zero-Copy] Hoan thanh - [212..228)/260 dong
-[laptop-a-worker-04]  |-- [Zero-Copy] Hoan thanh - [228..244)/260 dong
-[laptop-b-worker-04]  |-- [Zero-Copy] Hoan thanh - [244..260)/260 dong
-[Result] async-sub-569c33d3-aec5-45eb-b91f-815ce8b7222f-task-12 <- laptop-a-worker-02 (11/16)
-[Result] async-sub-569c33d3-aec5-45eb-b91f-815ce8b7222f-task-11 <- laptop-b-worker-02 (12/16)
-[Result] async-sub-569c33d3-aec5-45eb-b91f-815ce8b7222f-task-13 <- laptop-a-worker-03 (13/16)
-[Result] async-sub-569c33d3-aec5-45eb-b91f-815ce8b7222f-task-14 <- laptop-b-worker-03 (14/16)
-[Result] async-sub-569c33d3-aec5-45eb-b91f-815ce8b7222f-task-15 <- laptop-a-worker-04 (15/16)
-[Result] async-sub-569c33d3-aec5-45eb-b91f-815ce8b7222f-task-16 <- laptop-b-worker-04 (16/16)
-[Master] Partition plan async-mod-9eb8f398-77df-40f0-a2c7-0091dcf40c3a: 16 tasks (ADAPTIVE_BOUNDED_LINEAR | effCap=8, machines=2, onlineWorkers=8, zeroCopy=true)
-[laptop-a-worker-01]  |-- [Zero-Copy] Hoan thanh % [0..17)/260 dong
-[laptop-b-worker-01]  |-- [Zero-Copy] Hoan thanh % [17..34)/260 dong
-[laptop-a-worker-02]  |-- [Zero-Copy] Hoan thanh % [34..51)/260 dong
-[laptop-b-worker-02]  |-- [Zero-Copy] Hoan thanh % [51..68)/260 dong
-[laptop-a-worker-03]  |-- [Zero-Copy] Hoan thanh % [68..84)/260 dong
-[laptop-b-worker-03]  |-- [Zero-Copy] Hoan thanh % [84..100)/260 dong
-[Result] async-mod-9eb8f398-77df-40f0-a2c7-0091dcf40c3a-task-01 <- laptop-a-worker-01 (1/16)
-[laptop-a-worker-04]  |-- [Zero-Copy] Hoan thanh % [100..116)/260 dong
-[Result] async-mod-9eb8f398-77df-40f0-a2c7-0091dcf40c3a-task-02 <- laptop-b-worker-01 (2/16)
-[laptop-b-worker-04]  |-- [Zero-Copy] Hoan thanh % [116..132)/260 dong
-[Result] async-mod-9eb8f398-77df-40f0-a2c7-0091dcf40c3a-task-03 <- laptop-a-worker-02 (3/16)
-[laptop-a-worker-01]  |-- [Zero-Copy] Hoan thanh % [132..148)/260 dong
-[Result] async-mod-9eb8f398-77df-40f0-a2c7-0091dcf40c3a-task-04 <- laptop-b-worker-02 (4/16)
-[laptop-b-worker-01]  |-- [Zero-Copy] Hoan thanh % [148..164)/260 dong
-[laptop-a-worker-02]  |-- [Zero-Copy] Hoan thanh % [164..180)/260 dong
-[laptop-b-worker-02]  |-- [Zero-Copy] Hoan thanh % [180..196)/260 dong
-[Result] async-mod-9eb8f398-77df-40f0-a2c7-0091dcf40c3a-task-05 <- laptop-a-worker-03 (5/16)
-[Result] async-mod-9eb8f398-77df-40f0-a2c7-0091dcf40c3a-task-06 <- laptop-b-worker-03 (6/16)
-[Result] async-mod-9eb8f398-77df-40f0-a2c7-0091dcf40c3a-task-07 <- laptop-a-worker-04 (7/16)
-[laptop-a-worker-03]  |-- [Zero-Copy] Hoan thanh % [196..212)/260 dong
-[Result] async-mod-9eb8f398-77df-40f0-a2c7-0091dcf40c3a-task-08 <- laptop-b-worker-04 (8/16)
-[laptop-b-worker-03]  |-- [Zero-Copy] Hoan thanh % [212..228)/260 dong
-[Result] async-mod-9eb8f398-77df-40f0-a2c7-0091dcf40c3a-task-09 <- laptop-a-worker-01 (9/16)
-[Result] async-mod-9eb8f398-77df-40f0-a2c7-0091dcf40c3a-task-10 <- laptop-b-worker-01 (10/16)
-[laptop-a-worker-04]  |-- [Zero-Copy] Hoan thanh % [228..244)/260 dong
-[Result] async-mod-9eb8f398-77df-40f0-a2c7-0091dcf40c3a-task-11 <- laptop-a-worker-02 (11/16)
-[Result] async-mod-9eb8f398-77df-40f0-a2c7-0091dcf40c3a-task-12 <- laptop-b-worker-02 (12/16)
-[laptop-b-worker-04]  |-- [Zero-Copy] Hoan thanh % [244..260)/260 dong
-[Result] async-mod-9eb8f398-77df-40f0-a2c7-0091dcf40c3a-task-13 <- laptop-a-worker-03 (13/16)
-[Result] async-mod-9eb8f398-77df-40f0-a2c7-0091dcf40c3a-task-14 <- laptop-b-worker-03 (14/16)
-[Result] async-mod-9eb8f398-77df-40f0-a2c7-0091dcf40c3a-task-15 <- laptop-a-worker-04 (15/16)
-[Result] async-mod-9eb8f398-77df-40f0-a2c7-0091dcf40c3a-task-16 <- laptop-b-worker-04 (16/16)
-[Master] Partition plan async-scalar-7f4b3496-cdae-461e-9ac2-cf32eb43cd51: 16 tasks (ADAPTIVE_BOUNDED_LINEAR | effCap=8, machines=2, onlineWorkers=8, zeroCopy=true)
-[laptop-a-worker-01]  |-- [Zero-Copy] Hoan thanh SCALAR [0..17)/260 dong
-[laptop-b-worker-01]  |-- [Zero-Copy] Hoan thanh SCALAR [17..34)/260 dong
-[laptop-a-worker-02]  |-- [Zero-Copy] Hoan thanh SCALAR [34..51)/260 dong
-[laptop-b-worker-02]  |-- [Zero-Copy] Hoan thanh SCALAR [51..68)/260 dong
-[laptop-a-worker-03]  |-- [Zero-Copy] Hoan thanh SCALAR [68..84)/260 dong
-[laptop-b-worker-03]  |-- [Zero-Copy] Hoan thanh SCALAR [84..100)/260 dong
-[laptop-a-worker-04]  |-- [Zero-Copy] Hoan thanh SCALAR [100..116)/260 dong
-[laptop-b-worker-04]  |-- [Zero-Copy] Hoan thanh SCALAR [116..132)/260 dong
-[Result] async-scalar-7f4b3496-cdae-461e-9ac2-cf32eb43cd51-task-01 <- laptop-a-worker-01 (1/16)
-[Result] async-scalar-7f4b3496-cdae-461e-9ac2-cf32eb43cd51-task-02 <- laptop-b-worker-01 (2/16)
-[laptop-a-worker-01]  |-- [Zero-Copy] Hoan thanh SCALAR [132..148)/260 dong
-[Result] async-scalar-7f4b3496-cdae-461e-9ac2-cf32eb43cd51-task-03 <- laptop-a-worker-02 (3/16)
-[laptop-b-worker-01]  |-- [Zero-Copy] Hoan thanh SCALAR [148..164)/260 dong
-[Result] async-scalar-7f4b3496-cdae-461e-9ac2-cf32eb43cd51-task-05 <- laptop-a-worker-03 (4/16)
-[laptop-a-worker-02]  |-- [Zero-Copy] Hoan thanh SCALAR [164..180)/260 dong
-[Result] async-scalar-7f4b3496-cdae-461e-9ac2-cf32eb43cd51-task-04 <- laptop-b-worker-02 (5/16)
-[Result] async-scalar-7f4b3496-cdae-461e-9ac2-cf32eb43cd51-task-06 <- laptop-b-worker-03 (6/16)
-[Result] async-scalar-7f4b3496-cdae-461e-9ac2-cf32eb43cd51-task-07 <- laptop-a-worker-04 (7/16)
-[laptop-a-worker-03]  |-- [Zero-Copy] Hoan thanh SCALAR [180..196)/260 dong
-[Result] async-scalar-7f4b3496-cdae-461e-9ac2-cf32eb43cd51-task-08 <- laptop-b-worker-04 (8/16)
-[laptop-b-worker-02]  |-- [Zero-Copy] Hoan thanh SCALAR [196..212)/260 dong
-[Result] async-scalar-7f4b3496-cdae-461e-9ac2-cf32eb43cd51-task-09 <- laptop-a-worker-01 (9/16)
-[laptop-a-worker-04]  |-- [Zero-Copy] Hoan thanh SCALAR [212..228)/260 dong
-[laptop-b-worker-03]  |-- [Zero-Copy] Hoan thanh SCALAR [228..244)/260 dong
-[laptop-a-worker-01]  |-- [Zero-Copy] Hoan thanh SCALAR [244..260)/260 dong
-[Result] async-scalar-7f4b3496-cdae-461e-9ac2-cf32eb43cd51-task-10 <- laptop-b-worker-01 (10/16)
-[Result] async-scalar-7f4b3496-cdae-461e-9ac2-cf32eb43cd51-task-11 <- laptop-a-worker-02 (11/16)
-[Result] async-scalar-7f4b3496-cdae-461e-9ac2-cf32eb43cd51-task-12 <- laptop-a-worker-03 (12/16)
-[Result] async-scalar-7f4b3496-cdae-461e-9ac2-cf32eb43cd51-task-13 <- laptop-b-worker-02 (13/16)
-[Result] async-scalar-7f4b3496-cdae-461e-9ac2-cf32eb43cd51-task-14 <- laptop-a-worker-04 (14/16)
-[Result] async-scalar-7f4b3496-cdae-461e-9ac2-cf32eb43cd51-task-15 <- laptop-b-worker-03 (15/16)
-[Result] async-scalar-7f4b3496-cdae-461e-9ac2-cf32eb43cd51-task-16 <- laptop-a-worker-01 (16/16)
-[Master] Partition plan async-t-6955b1ad-707a-497d-944f-0b6faca81369: 16 tasks (ADAPTIVE_BOUNDED_LINEAR | effCap=8, machines=2, onlineWorkers=8, zeroCopy=true)
-[laptop-b-worker-04]  |-- [Zero-Copy] Hoan thanh T [0..17)/260 dong
-[laptop-a-worker-02]  |-- [Zero-Copy] Hoan thanh T [17..34)/260 dong
-[laptop-b-worker-01]  |-- [Zero-Copy] Hoan thanh T [34..51)/260 dong
-[laptop-a-worker-03]  |-- [Zero-Copy] Hoan thanh T [51..68)/260 dong
-[laptop-b-worker-02]  |-- [Zero-Copy] Hoan thanh T [68..84)/260 dong
-[laptop-a-worker-04]  |-- [Zero-Copy] Hoan thanh T [84..100)/260 dong
-[laptop-b-worker-03]  |-- [Zero-Copy] Hoan thanh T [100..116)/260 dong
-[laptop-a-worker-01]  |-- [Zero-Copy] Hoan thanh T [116..132)/260 dong
-[Result] async-t-6955b1ad-707a-497d-944f-0b6faca81369-task-02 <- laptop-a-worker-02 (1/16)
-[Result] async-t-6955b1ad-707a-497d-944f-0b6faca81369-task-01 <- laptop-b-worker-04 (2/16)
-[laptop-a-worker-02]  |-- [Zero-Copy] Hoan thanh T [132..148)/260 dong
-[laptop-b-worker-04]  |-- [Zero-Copy] Hoan thanh T [148..164)/260 dong
-[Result] async-t-6955b1ad-707a-497d-944f-0b6faca81369-task-03 <- laptop-b-worker-01 (3/16)
-[Result] async-t-6955b1ad-707a-497d-944f-0b6faca81369-task-04 <- laptop-a-worker-03 (4/16)
-[Result] async-t-6955b1ad-707a-497d-944f-0b6faca81369-task-06 <- laptop-a-worker-04 (5/16)
-[Result] async-t-6955b1ad-707a-497d-944f-0b6faca81369-task-05 <- laptop-b-worker-02 (6/16)
-[laptop-b-worker-01]  |-- [Zero-Copy] Hoan thanh T [164..180)/260 dong
-[Result] async-t-6955b1ad-707a-497d-944f-0b6faca81369-task-07 <- laptop-b-worker-03 (7/16)
-[laptop-a-worker-03]  |-- [Zero-Copy] Hoan thanh T [180..196)/260 dong
-[Result] async-t-6955b1ad-707a-497d-944f-0b6faca81369-task-08 <- laptop-a-worker-01 (8/16)
-[Result] async-t-6955b1ad-707a-497d-944f-0b6faca81369-task-09 <- laptop-a-worker-02 (9/16)
-[laptop-b-worker-02]  |-- [Zero-Copy] Hoan thanh T [196..212)/260 dong
-[Result] async-t-6955b1ad-707a-497d-944f-0b6faca81369-task-10 <- laptop-b-worker-04 (10/16)
-[laptop-a-worker-04]  |-- [Zero-Copy] Hoan thanh T [212..228)/260 dong
-[laptop-a-worker-01]  |-- [Zero-Copy] Hoan thanh T [228..244)/260 dong
-[Result] async-t-6955b1ad-707a-497d-944f-0b6faca81369-task-11 <- laptop-b-worker-01 (11/16)
-[laptop-b-worker-03]  |-- [Zero-Copy] Hoan thanh T [244..260)/260 dong
-[Result] async-t-6955b1ad-707a-497d-944f-0b6faca81369-task-12 <- laptop-a-worker-03 (12/16)
-[Result] async-t-6955b1ad-707a-497d-944f-0b6faca81369-task-13 <- laptop-b-worker-02 (13/16)
-[Result] async-t-6955b1ad-707a-497d-944f-0b6faca81369-task-14 <- laptop-a-worker-04 (14/16)
-[Result] async-t-6955b1ad-707a-497d-944f-0b6faca81369-task-15 <- laptop-a-worker-01 (15/16)
-[Result] async-t-6955b1ad-707a-497d-944f-0b6faca81369-task-16 <- laptop-b-worker-03 (16/16)
-[Master] Partition plan async-rank-dd676837-58b4-4fd8-ad46-f1c307aa28d7: 8 tasks (ADAPTIVE_BOUNDED_RANK | effCap=8, machines=2, onlineWorkers=8, zeroCopy=true)
-[laptop-b-worker-03]  |-- [Zero-Copy] Hoan thanh RANK [228..260)/260 dong
-[laptop-a-worker-04]  |-- [Zero-Copy] Hoan thanh RANK [132..164)/260 dong
-[laptop-a-worker-02]  |-- [Zero-Copy] Hoan thanh RANK [0..33)/260 dong
-[laptop-b-worker-04]  |-- [Zero-Copy] Hoan thanh RANK [33..66)/260 dong
-[laptop-a-worker-03]  |-- [Zero-Copy] Hoan thanh RANK [66..99)/260 dong
-[laptop-a-worker-01]  |-- [Zero-Copy] Hoan thanh RANK [196..228)/260 dong
-[laptop-b-worker-02]  |-- [Zero-Copy] Hoan thanh RANK [164..196)/260 dong
-[laptop-b-worker-01]  |-- [Zero-Copy] Hoan thanh RANK [99..132)/260 dong
-[Result] async-rank-dd676837-58b4-4fd8-ad46-f1c307aa28d7-task-07 <- laptop-a-worker-01 (1/8)
-[Result] async-rank-dd676837-58b4-4fd8-ad46-f1c307aa28d7-task-06 <- laptop-b-worker-02 (2/8)
-[Result] async-rank-dd676837-58b4-4fd8-ad46-f1c307aa28d7-task-01 <- laptop-a-worker-02 (3/8)
-[Result] async-rank-dd676837-58b4-4fd8-ad46-f1c307aa28d7-task-08 <- laptop-b-worker-03 (4/8)
-[Result] async-rank-dd676837-58b4-4fd8-ad46-f1c307aa28d7-task-02 <- laptop-b-worker-04 (5/8)
-[Result] async-rank-dd676837-58b4-4fd8-ad46-f1c307aa28d7-task-05 <- laptop-a-worker-04 (6/8)
-[Result] async-rank-dd676837-58b4-4fd8-ad46-f1c307aa28d7-task-04 <- laptop-b-worker-01 (7/8)
-[Result] async-rank-dd676837-58b4-4fd8-ad46-f1c307aa28d7-task-03 <- laptop-a-worker-03 (8/8)
+[Result] async-sub-6170ceef-1410-4500-8b4f-2a9ca9fb1e6e-task-07 <- laptop-a-worker-03 (7/16)
+[laptop-b-worker-03]  |-- [Zero-Copy] Hoan thanh - [196..212)/260 dong
+[Result] async-sub-6170ceef-1410-4500-8b4f-2a9ca9fb1e6e-task-08 <- laptop-b-worker-01 (8/16)
+[laptop-b-worker-04]  |-- [Zero-Copy] Hoan thanh - [212..228)/260 dong
+[Result] async-sub-6170ceef-1410-4500-8b4f-2a9ca9fb1e6e-task-09 <- laptop-a-worker-04 (9/16)
+[laptop-a-worker-03]  |-- [Zero-Copy] Hoan thanh - [228..244)/260 dong
+[Result] async-sub-6170ceef-1410-4500-8b4f-2a9ca9fb1e6e-task-10 <- laptop-b-worker-02 (10/16)
+[Result] async-sub-6170ceef-1410-4500-8b4f-2a9ca9fb1e6e-task-11 <- laptop-a-worker-01 (11/16)
+[laptop-b-worker-01]  |-- [Zero-Copy] Hoan thanh - [244..260)/260 dong
+[Result] async-sub-6170ceef-1410-4500-8b4f-2a9ca9fb1e6e-task-12 <- laptop-a-worker-02 (12/16)
+[Result] async-sub-6170ceef-1410-4500-8b4f-2a9ca9fb1e6e-task-13 <- laptop-b-worker-03 (13/16)
+[Result] async-sub-6170ceef-1410-4500-8b4f-2a9ca9fb1e6e-task-14 <- laptop-b-worker-04 (14/16)
+[Result] async-sub-6170ceef-1410-4500-8b4f-2a9ca9fb1e6e-task-15 <- laptop-a-worker-03 (15/16)
+[Result] async-sub-6170ceef-1410-4500-8b4f-2a9ca9fb1e6e-task-16 <- laptop-b-worker-01 (16/16)
+[Master] Partition plan async-mod-bfd90eab-6c8e-478c-bb3c-508ccec022db: 16 tasks (ADAPTIVE_BOUNDED_LINEAR | effCap=8, machines=2, onlineWorkers=8, zeroCopy=true)
+[laptop-a-worker-04]  |-- [Zero-Copy] Hoan thanh % [0..17)/260 dong
+[laptop-b-worker-02]  |-- [Zero-Copy] Hoan thanh % [17..34)/260 dong
+[laptop-a-worker-01]  |-- [Zero-Copy] Hoan thanh % [34..51)/260 dong
+[laptop-b-worker-03]  |-- [Zero-Copy] Hoan thanh % [51..68)/260 dong
+[Result] async-mod-bfd90eab-6c8e-478c-bb3c-508ccec022db-task-01 <- laptop-a-worker-04 (1/16)
+[laptop-a-worker-02]  |-- [Zero-Copy] Hoan thanh % [68..84)/260 dong
+[laptop-b-worker-04]  |-- [Zero-Copy] Hoan thanh % [84..100)/260 dong
+[Result] async-mod-bfd90eab-6c8e-478c-bb3c-508ccec022db-task-02 <- laptop-b-worker-02 (2/16)
+[laptop-a-worker-03]  |-- [Zero-Copy] Hoan thanh % [100..116)/260 dong
+[Result] async-mod-bfd90eab-6c8e-478c-bb3c-508ccec022db-task-03 <- laptop-a-worker-01 (3/16)
+[laptop-b-worker-01]  |-- [Zero-Copy] Hoan thanh % [116..132)/260 dong
+[laptop-a-worker-04]  |-- [Zero-Copy] Hoan thanh % [132..148)/260 dong
+[Result] async-mod-bfd90eab-6c8e-478c-bb3c-508ccec022db-task-04 <- laptop-b-worker-03 (4/16)
+[Result] async-mod-bfd90eab-6c8e-478c-bb3c-508ccec022db-task-05 <- laptop-a-worker-02 (5/16)
+[Result] async-mod-bfd90eab-6c8e-478c-bb3c-508ccec022db-task-07 <- laptop-a-worker-03 (6/16)
+[laptop-a-worker-01]  |-- [Zero-Copy] Hoan thanh % [148..164)/260 dong
+[Result] async-mod-bfd90eab-6c8e-478c-bb3c-508ccec022db-task-06 <- laptop-b-worker-04 (7/16)
+[laptop-b-worker-02]  |-- [Zero-Copy] Hoan thanh % [164..180)/260 dong
+[Result] async-mod-bfd90eab-6c8e-478c-bb3c-508ccec022db-task-08 <- laptop-b-worker-01 (8/16)
+[Result] async-mod-bfd90eab-6c8e-478c-bb3c-508ccec022db-task-09 <- laptop-a-worker-04 (9/16)
+[laptop-a-worker-02]  |-- [Zero-Copy] Hoan thanh % [180..196)/260 dong
+[laptop-b-worker-03]  |-- [Zero-Copy] Hoan thanh % [196..212)/260 dong
+[Result] async-mod-bfd90eab-6c8e-478c-bb3c-508ccec022db-task-10 <- laptop-a-worker-01 (10/16)
+[laptop-a-worker-03]  |-- [Zero-Copy] Hoan thanh % [212..228)/260 dong
+[laptop-b-worker-04]  |-- [Zero-Copy] Hoan thanh % [228..244)/260 dong
+[Result] async-mod-bfd90eab-6c8e-478c-bb3c-508ccec022db-task-11 <- laptop-b-worker-02 (11/16)
+[laptop-a-worker-04]  |-- [Zero-Copy] Hoan thanh % [244..260)/260 dong
+[Result] async-mod-bfd90eab-6c8e-478c-bb3c-508ccec022db-task-12 <- laptop-a-worker-02 (12/16)
+[Result] async-mod-bfd90eab-6c8e-478c-bb3c-508ccec022db-task-13 <- laptop-b-worker-03 (13/16)
+[Result] async-mod-bfd90eab-6c8e-478c-bb3c-508ccec022db-task-14 <- laptop-a-worker-03 (14/16)
+[Result] async-mod-bfd90eab-6c8e-478c-bb3c-508ccec022db-task-15 <- laptop-b-worker-04 (15/16)
+[Result] async-mod-bfd90eab-6c8e-478c-bb3c-508ccec022db-task-16 <- laptop-a-worker-04 (16/16)
+[Master] Partition plan async-scalar-b8a582da-5f99-4de1-8ad4-ce2f93bc1996: 16 tasks (ADAPTIVE_BOUNDED_LINEAR | effCap=8, machines=2, onlineWorkers=8, zeroCopy=true)
+[laptop-b-worker-01]  |-- [Zero-Copy] Hoan thanh SCALAR [0..17)/260 dong
+[laptop-a-worker-01]  |-- [Zero-Copy] Hoan thanh SCALAR [17..34)/260 dong
+[laptop-b-worker-02]  |-- [Zero-Copy] Hoan thanh SCALAR [34..51)/260 dong
+[laptop-a-worker-02]  |-- [Zero-Copy] Hoan thanh SCALAR [51..68)/260 dong
+[laptop-b-worker-03]  |-- [Zero-Copy] Hoan thanh SCALAR [68..84)/260 dong
+[laptop-a-worker-03]  |-- [Zero-Copy] Hoan thanh SCALAR [84..100)/260 dong
+[Result] async-scalar-b8a582da-5f99-4de1-8ad4-ce2f93bc1996-task-01 <- laptop-b-worker-01 (1/16)
+[laptop-b-worker-04]  |-- [Zero-Copy] Hoan thanh SCALAR [100..116)/260 dong
+[Result] async-scalar-b8a582da-5f99-4de1-8ad4-ce2f93bc1996-task-02 <- laptop-a-worker-01 (2/16)
+[laptop-a-worker-04]  |-- [Zero-Copy] Hoan thanh SCALAR [116..132)/260 dong
+[Result] async-scalar-b8a582da-5f99-4de1-8ad4-ce2f93bc1996-task-03 <- laptop-b-worker-02 (3/16)
+[Result] async-scalar-b8a582da-5f99-4de1-8ad4-ce2f93bc1996-task-04 <- laptop-a-worker-02 (4/16)
+[laptop-b-worker-01]  |-- [Zero-Copy] Hoan thanh SCALAR [132..148)/260 dong
+[laptop-a-worker-01]  |-- [Zero-Copy] Hoan thanh SCALAR [148..164)/260 dong
+[Result] async-scalar-b8a582da-5f99-4de1-8ad4-ce2f93bc1996-task-05 <- laptop-b-worker-03 (5/16)
+[laptop-b-worker-02]  |-- [Zero-Copy] Hoan thanh SCALAR [164..180)/260 dong
+[Result] async-scalar-b8a582da-5f99-4de1-8ad4-ce2f93bc1996-task-06 <- laptop-a-worker-03 (6/16)
+[laptop-a-worker-02]  |-- [Zero-Copy] Hoan thanh SCALAR [180..196)/260 dong
+[Result] async-scalar-b8a582da-5f99-4de1-8ad4-ce2f93bc1996-task-07 <- laptop-b-worker-04 (7/16)
+[Result] async-scalar-b8a582da-5f99-4de1-8ad4-ce2f93bc1996-task-08 <- laptop-a-worker-04 (8/16)
+[laptop-b-worker-03]  |-- [Zero-Copy] Hoan thanh SCALAR [196..212)/260 dong
+[Result] async-scalar-b8a582da-5f99-4de1-8ad4-ce2f93bc1996-task-09 <- laptop-b-worker-01 (9/16)
+[Result] async-scalar-b8a582da-5f99-4de1-8ad4-ce2f93bc1996-task-10 <- laptop-a-worker-01 (10/16)
+[laptop-a-worker-03]  |-- [Zero-Copy] Hoan thanh SCALAR [212..228)/260 dong
+[Result] async-scalar-b8a582da-5f99-4de1-8ad4-ce2f93bc1996-task-11 <- laptop-b-worker-02 (11/16)
+[laptop-b-worker-04]  |-- [Zero-Copy] Hoan thanh SCALAR [228..244)/260 dong
+[Result] async-scalar-b8a582da-5f99-4de1-8ad4-ce2f93bc1996-task-12 <- laptop-a-worker-02 (12/16)
+[laptop-a-worker-04]  |-- [Zero-Copy] Hoan thanh SCALAR [244..260)/260 dong
+[Result] async-scalar-b8a582da-5f99-4de1-8ad4-ce2f93bc1996-task-13 <- laptop-b-worker-03 (13/16)
+[Result] async-scalar-b8a582da-5f99-4de1-8ad4-ce2f93bc1996-task-14 <- laptop-a-worker-03 (14/16)
+[Result] async-scalar-b8a582da-5f99-4de1-8ad4-ce2f93bc1996-task-15 <- laptop-b-worker-04 (15/16)
+[Result] async-scalar-b8a582da-5f99-4de1-8ad4-ce2f93bc1996-task-16 <- laptop-a-worker-04 (16/16)
+[Master] Partition plan async-t-4e1559b3-81e4-4265-a2b4-a03739892eed: 16 tasks (ADAPTIVE_BOUNDED_LINEAR | effCap=8, machines=2, onlineWorkers=8, zeroCopy=true)
+[laptop-b-worker-01]  |-- [Zero-Copy] Hoan thanh T [0..17)/260 dong
+[laptop-a-worker-01]  |-- [Zero-Copy] Hoan thanh T [17..34)/260 dong
+[laptop-b-worker-02]  |-- [Zero-Copy] Hoan thanh T [34..51)/260 dong
+[laptop-a-worker-02]  |-- [Zero-Copy] Hoan thanh T [51..68)/260 dong
+[laptop-b-worker-03]  |-- [Zero-Copy] Hoan thanh T [68..84)/260 dong
+[laptop-a-worker-03]  |-- [Zero-Copy] Hoan thanh T [84..100)/260 dong
+[Result] async-t-4e1559b3-81e4-4265-a2b4-a03739892eed-task-02 <- laptop-a-worker-01 (1/16)
+[Result] async-t-4e1559b3-81e4-4265-a2b4-a03739892eed-task-01 <- laptop-b-worker-01 (2/16)
+[Result] async-t-4e1559b3-81e4-4265-a2b4-a03739892eed-task-03 <- laptop-b-worker-02 (3/16)
+[laptop-b-worker-04]  |-- [Zero-Copy] Hoan thanh T [100..116)/260 dong
+[Result] async-t-4e1559b3-81e4-4265-a2b4-a03739892eed-task-04 <- laptop-a-worker-02 (4/16)
+[Result] async-t-4e1559b3-81e4-4265-a2b4-a03739892eed-task-05 <- laptop-b-worker-03 (5/16)
+[laptop-a-worker-04]  |-- [Zero-Copy] Hoan thanh T [116..132)/260 dong
+[Result] async-t-4e1559b3-81e4-4265-a2b4-a03739892eed-task-06 <- laptop-a-worker-03 (6/16)
+[laptop-b-worker-01]  |-- [Zero-Copy] Hoan thanh T [132..148)/260 dong
+[laptop-a-worker-01]  |-- [Zero-Copy] Hoan thanh T [148..164)/260 dong
+[Result] async-t-4e1559b3-81e4-4265-a2b4-a03739892eed-task-07 <- laptop-b-worker-04 (7/16)
+[laptop-a-worker-02]  |-- [Zero-Copy] Hoan thanh T [164..180)/260 dong
+[Result] async-t-4e1559b3-81e4-4265-a2b4-a03739892eed-task-08 <- laptop-a-worker-04 (8/16)
+[laptop-b-worker-02]  |-- [Zero-Copy] Hoan thanh T [180..196)/260 dong
+[Result] async-t-4e1559b3-81e4-4265-a2b4-a03739892eed-task-09 <- laptop-b-worker-01 (9/16)
+[Result] async-t-4e1559b3-81e4-4265-a2b4-a03739892eed-task-10 <- laptop-a-worker-01 (10/16)
+[laptop-b-worker-03]  |-- [Zero-Copy] Hoan thanh T [196..212)/260 dong
+[laptop-a-worker-03]  |-- [Zero-Copy] Hoan thanh T [212..228)/260 dong
+[Result] async-t-4e1559b3-81e4-4265-a2b4-a03739892eed-task-11 <- laptop-a-worker-02 (11/16)
+[laptop-b-worker-04]  |-- [Zero-Copy] Hoan thanh T [228..244)/260 dong
+[laptop-a-worker-04]  |-- [Zero-Copy] Hoan thanh T [244..260)/260 dong
+[Result] async-t-4e1559b3-81e4-4265-a2b4-a03739892eed-task-12 <- laptop-b-worker-02 (12/16)
+[Result] async-t-4e1559b3-81e4-4265-a2b4-a03739892eed-task-13 <- laptop-b-worker-03 (13/16)
+[Result] async-t-4e1559b3-81e4-4265-a2b4-a03739892eed-task-14 <- laptop-a-worker-03 (14/16)
+[Result] async-t-4e1559b3-81e4-4265-a2b4-a03739892eed-task-15 <- laptop-b-worker-04 (15/16)
+[Result] async-t-4e1559b3-81e4-4265-a2b4-a03739892eed-task-16 <- laptop-a-worker-04 (16/16)
+[Master] Partition plan async-rank-cabc1b16-471e-496e-8226-0d426ab15ccd: 8 tasks (ADAPTIVE_BOUNDED_RANK | effCap=8, machines=2, onlineWorkers=8, zeroCopy=true)
+[laptop-a-worker-04]  |-- [Zero-Copy] Hoan thanh RANK [228..260)/260 dong
+[laptop-b-worker-01]  |-- [Zero-Copy] Hoan thanh RANK [0..33)/260 dong
+[laptop-b-worker-04]  |-- [Zero-Copy] Hoan thanh RANK [196..228)/260 dong
+[laptop-a-worker-03]  |-- [Zero-Copy] Hoan thanh RANK [164..196)/260 dong
+[laptop-b-worker-03]  |-- [Zero-Copy] Hoan thanh RANK [132..164)/260 dong
+[laptop-b-worker-02]  |-- [Zero-Copy] Hoan thanh RANK [66..99)/260 dong
+[laptop-a-worker-02]  |-- [Zero-Copy] Hoan thanh RANK [99..132)/260 dong
+[laptop-a-worker-01]  |-- [Zero-Copy] Hoan thanh RANK [33..66)/260 dong
+[Result] async-rank-cabc1b16-471e-496e-8226-0d426ab15ccd-task-07 <- laptop-b-worker-04 (1/8)
+[Result] async-rank-cabc1b16-471e-496e-8226-0d426ab15ccd-task-04 <- laptop-a-worker-02 (2/8)
+[Result] async-rank-cabc1b16-471e-496e-8226-0d426ab15ccd-task-05 <- laptop-b-worker-03 (3/8)
+[Result] async-rank-cabc1b16-471e-496e-8226-0d426ab15ccd-task-08 <- laptop-a-worker-04 (4/8)
+[Result] async-rank-cabc1b16-471e-496e-8226-0d426ab15ccd-task-01 <- laptop-b-worker-01 (5/8)
+[Result] async-rank-cabc1b16-471e-496e-8226-0d426ab15ccd-task-06 <- laptop-a-worker-03 (6/8)
+[Result] async-rank-cabc1b16-471e-496e-8226-0d426ab15ccd-task-02 <- laptop-a-worker-01 (7/8)
+[Result] async-rank-cabc1b16-471e-496e-8226-0d426ab15ccd-task-03 <- laptop-b-worker-02 (8/8)
 [WorkerCluster] laptop=laptop-a | REGISTERED 4/4 | opened 4/4
 [WorkerCluster] laptop=laptop-b | REGISTERED 4/4 | opened 4/4
 [Master Server] Da dung hoat dong an toan.

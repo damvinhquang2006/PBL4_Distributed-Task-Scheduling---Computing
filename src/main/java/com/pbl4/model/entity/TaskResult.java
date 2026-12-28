@@ -1,5 +1,6 @@
 package com.pbl4.model.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.util.HashMap;
 import java.util.Map;
@@ -19,6 +20,8 @@ public class TaskResult {
     private Map<String, Object> resultData = new HashMap<>();
     private String errorMessage;
     private long executionTimeMs;
+    @JsonIgnore
+    private byte[] binarySlice;
 
     public TaskResult() {
     }
@@ -106,6 +109,16 @@ public class TaskResult {
 
     public void setExecutionTimeMs(long executionTimeMs) {
         this.executionTimeMs = executionTimeMs;
+    }
+
+    @JsonIgnore
+    public byte[] getBinarySlice() {
+        return binarySlice;
+    }
+
+    @JsonIgnore
+    public void setBinarySlice(byte[] binarySlice) {
+        this.binarySlice = binarySlice;
     }
 
     @Override

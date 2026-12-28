@@ -2,7 +2,9 @@ package com.pbl4.model.entity;
 
 import com.pbl4.model.enums.MessageType;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonSetter;
 import java.util.UUID;
 
 /**
@@ -12,6 +14,8 @@ import java.util.UUID;
 public class Message {
     public static final int CURRENT_VERSION = 4;
     public int protocolVersion = CURRENT_VERSION;
+    @JsonIgnore
+    private transient boolean protocolVersionSpecified;
     public String masterSession;
     public String workerSession;
     public ResourceMetrics metrics;
@@ -92,6 +96,22 @@ public class Message {
         }
         msg.setContent(com.pbl4.common.util.JsonUtils.toJson(payload));
         return msg;
+    }
+
+    @JsonSetter("protocolVersion")
+    void readProtocolVersion(Integer value) {
+        if (value == null) {
+            this.protocolVersion = 0;
+            this.protocolVersionSpecified = false;
+        } else {
+            this.protocolVersion = value;
+            this.protocolVersionSpecified = true;
+        }
+    }
+
+    @JsonIgnore
+    public boolean isProtocolVersionSpecified() {
+        return protocolVersionSpecified;
     }
 
     public String getId() {

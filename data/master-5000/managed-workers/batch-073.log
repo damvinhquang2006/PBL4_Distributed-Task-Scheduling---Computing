@@ -1,0 +1,12 @@
+[WorkerCluster] laptop=laptop-tqfbrvf1 (LAPTOP-TQFBRVF1) | opened=5/5 | ports=5201-5205 | compute limit=11 | Master=127.0.0.1:5000
+[WorkerCluster] Waiting for REGISTER_ACK; opened ports are not confirmed registrations.
+[WorkerCluster] laptop=laptop-tqfbrvf1 | REGISTERED 0/5 | opened 5/5
+[Worker] REGISTERED laptop-tqfbrvf1-worker-04 | laptop=laptop-tqfbrvf1 (LAPTOP-TQFBRVF1) | 127.0.0.1:5201 -> Master 127.0.0.1:5000
+[Worker] REGISTERED laptop-tqfbrvf1-worker-08 | laptop=laptop-tqfbrvf1 (LAPTOP-TQFBRVF1) | 127.0.0.1:5205 -> Master 127.0.0.1:5000
+[Worker] REGISTERED laptop-tqfbrvf1-worker-07 | laptop=laptop-tqfbrvf1 (LAPTOP-TQFBRVF1) | 127.0.0.1:5204 -> Master 127.0.0.1:5000
+[Worker] REGISTERED laptop-tqfbrvf1-worker-05 | laptop=laptop-tqfbrvf1 (LAPTOP-TQFBRVF1) | 127.0.0.1:5202 -> Master 127.0.0.1:5000
+[Worker] REGISTERED laptop-tqfbrvf1-worker-06 | laptop=laptop-tqfbrvf1 (LAPTOP-TQFBRVF1) | 127.0.0.1:5203 -> Master 127.0.0.1:5000
+[WorkerCluster] laptop=laptop-tqfbrvf1 | REGISTERED 5/5 | opened 5/5
+[laptop-tqfbrvf1-worker-06]  |-- [Zero-Copy] Hoan thanh X [2750..3000)/3000 dong
+[laptop-tqfbrvf1-worker-04]  |-- [Zero-Copy] Hoan thanh X [2250..2500)/3000 dong
+[laptop-tqfbrvf1-worker-05]  |-- [Zero-Copy] Hoan thanh X [2500..2750)/3000 dong

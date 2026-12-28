@@ -1,4 +1,5 @@
 com\pbl4\repository\DualStorageFailoverTest.class
+com\pbl4\common\MatrixBinaryCodecAndCacheTest.class
 com\pbl4\integration\DistributedComputingIntegrationTest.class
 com\pbl4\integration\LaptopSchedulingTest.class
 com\pbl4\master\AdaptivePartitioningAndPerformanceTest.class

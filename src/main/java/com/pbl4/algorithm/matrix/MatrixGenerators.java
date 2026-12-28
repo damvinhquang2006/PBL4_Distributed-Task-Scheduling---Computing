@@ -5,18 +5,24 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
-import java.util.stream.IntStream;
 
 /**
  * Deterministic, fast matrix generator matching MasterHttpServer.generateCellValue bit-for-bit,
- * with hoisted mode dispatch, parallel fill for large matrices, and bounded Worker-side caching.
+ * with hoisted mode dispatch, single-flight anti-stampede locking, and bounded Worker-side caching.
  */
 public final class MatrixGenerators {
-    private static final long PARALLEL_THRESHOLD_CELLS = 250_000L;
     private static final int MAX_CACHED_MATRICES = 2;
+    private static final int LOCK_STRIPES = 32;
+    private static final Object[] GENERATION_LOCKS = new Object[LOCK_STRIPES];
+
+    static {
+        for (int i = 0; i < LOCK_STRIPES; i++) {
+            GENERATION_LOCKS[i] = new Object();
+        }
+    }
 
     public enum Kind {
-        IDENTITY, CONSTANT, SPARSE, RANDOM
+        IDENTITY, CONSTANT, SPARSE, RANDOM, DIAG_DOMINANT
     }
 
     public record Spec(Kind kind, String rawType, long seed, double min, double max, double constVal, long rangeMod) {
@@ -64,6 +70,7 @@ public final class MatrixGenerators {
         if ("identity".equals(lower) || "identity-v1".equals(lower)) return Kind.IDENTITY;
         if ("constant".equals(lower) || "constant-v1".equals(lower)) return Kind.CONSTANT;
         if ("sparse".equals(lower) || "sparse-v1".equals(lower)) return Kind.SPARSE;
+        if ("diag-dominant".equals(lower) || "diag-dominant-v1".equals(lower)) return Kind.DIAG_DOMINANT;
         return Kind.RANDOM;
     }
 
@@ -80,25 +87,37 @@ public final class MatrixGenerators {
                 return cached;
             }
         }
-        double[][] generated = generateFull(rows, cols, spec);
-        synchronized (FULL_MATRIX_CACHE) {
-            FULL_MATRIX_CACHE.put(key, new SoftReference<>(generated));
-            while (FULL_MATRIX_CACHE.size() > MAX_CACHED_MATRICES) {
-                Iterator<String> it = FULL_MATRIX_CACHE.keySet().iterator();
-                if (it.hasNext()) {
-                    it.next();
-                    it.remove();
-                } else {
-                    break;
+        // Single-flight striped lock prevents multiple Worker threads from generating duplicate full matrices concurrently.
+        Object stripeLock = GENERATION_LOCKS[(key.hashCode() & 0x7fffffff) % LOCK_STRIPES];
+        synchronized (stripeLock) {
+            synchronized (FULL_MATRIX_CACHE) {
+                SoftReference<double[][]> ref = FULL_MATRIX_CACHE.get(key);
+                double[][] cached = ref != null ? ref.get() : null;
+                if (cached != null) {
+                    return cached;
                 }
             }
+            double[][] generated = generateFull(rows, cols, spec);
+            synchronized (FULL_MATRIX_CACHE) {
+                FULL_MATRIX_CACHE.put(key, new SoftReference<>(generated));
+                while (FULL_MATRIX_CACHE.size() > MAX_CACHED_MATRICES) {
+                    Iterator<String> it = FULL_MATRIX_CACHE.keySet().iterator();
+                    if (it.hasNext()) {
+                        it.next();
+                        it.remove();
+                    } else {
+                        break;
+                    }
+                }
+            }
+            return generated;
         }
-        return generated;
     }
 
     /**
      * Generates rows [startRow, endRow) of a matrix with {@code cols} columns, bit-for-bit identical
-     * to MasterHttpServer.generateCellValue.
+     * to MasterHttpServer.generateCellValue. Runs sequentially on the caller thread so concurrent
+     * Worker tasks do not thrash ForkJoinPool.commonPool().
      */
     public static double[][] generateSlice(int startRow, int endRow, int cols, Spec spec) {
         int sliceRows = Math.max(0, endRow - startRow);
@@ -106,13 +125,8 @@ public final class MatrixGenerators {
         if (sliceRows == 0 || cols == 0) {
             return out;
         }
-        long cells = (long) sliceRows * cols;
-        if (cells >= PARALLEL_THRESHOLD_CELLS && sliceRows >= 8) {
-            IntStream.range(0, sliceRows).parallel().forEach(i -> fillRow(out[i], startRow + i, cols, spec));
-        } else {
-            for (int i = 0; i < sliceRows; i++) {
-                fillRow(out[i], startRow + i, cols, spec);
-            }
+        for (int i = 0; i < sliceRows; i++) {
+            fillRow(out[i], startRow + i, cols, spec);
         }
         return out;
     }
@@ -147,7 +161,7 @@ public final class MatrixGenerators {
                     dest[col] = min + (h % rangeMod);
                 }
             }
-            case RANDOM -> {
+            case RANDOM, DIAG_DOMINANT -> {
                 long seed = spec.seed();
                 long rowHash = (long) row * 374761393L;
                 double min = spec.min();
@@ -158,6 +172,10 @@ public final class MatrixGenerators {
                     h = ((h ^ (h >>> 13)) * 3266489917L) & 0xFFFFFFFFL;
                     h = (h ^ (h >>> 16)) & 0xFFFFFFFFL;
                     dest[col] = min + (h % rangeMod);
+                }
+                if (spec.kind() == Kind.DIAG_DOMINANT && row >= 0 && row < cols) {
+                    // Strictly diagonally dominant so inv/det benchmarks are always invertible without sending full A.
+                    dest[row] += cols * 10.0;
                 }
             }
         }

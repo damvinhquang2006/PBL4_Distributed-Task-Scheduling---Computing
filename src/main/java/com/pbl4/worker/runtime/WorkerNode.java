@@ -81,43 +81,43 @@ public class WorkerNode {
     }
     private void handle(Socket socket) {
         try (socket;
-             var reader = new BufferedReader(new InputStreamReader(socket.getInputStream(), StandardCharsets.UTF_8));
-             var writer = new BufferedWriter(new OutputStreamWriter(socket.getOutputStream(), StandardCharsets.UTF_8))) {
-            Message request = SocketMessenger.receiveMessage(reader);
+             var in = new BufferedInputStream(socket.getInputStream(), 65536);
+             var out = new BufferedOutputStream(socket.getOutputStream(), 65536)) {
+            Message request = SocketMessenger.receiveMessage(in);
             if (request == null) return;
-            if (request.protocolVersion != Message.CURRENT_VERSION) { SocketMessenger.sendMessage(writer, reply(MessageType.TASK_REJECTED)); return; }
+            if (request.protocolVersion != Message.CURRENT_VERSION) { SocketMessenger.sendMessage(out, reply(MessageType.TASK_REJECTED)); return; }
             switch (request.getType()) {
-                case PING -> SocketMessenger.sendMessage(writer, reply(MessageType.PONG));
-                case ASSIGN_TASK -> accept(request, writer);
+                case PING -> SocketMessenger.sendMessage(out, reply(MessageType.PONG));
+                case ASSIGN_TASK -> accept(request, out);
                 case SET_WORKER_STATE -> {
                     if (Objects.equals(masterSession, request.masterSession)) enabled = "ON".equals(request.getContent());
-                    SocketMessenger.sendMessage(writer, reply(MessageType.HEARTBEAT_ACK));
+                    SocketMessenger.sendMessage(out, reply(MessageType.HEARTBEAT_ACK));
                 }
                 case CANCEL_TASK -> {
                     if (Objects.equals(masterSession, request.masterSession) && Objects.equals(session, request.workerSession)) {
                         boolean stopped = cancelAttempt(request.getContent());
                         Message ack = reply(MessageType.CANCEL_ACK); ack.setContent(stopped ? "STOPPED" : "RUNNING");
-                        SocketMessenger.sendMessage(writer, ack);
-                    } else SocketMessenger.sendMessage(writer, reply(MessageType.TASK_REJECTED));
+                        SocketMessenger.sendMessage(out, ack);
+                    } else SocketMessenger.sendMessage(out, reply(MessageType.TASK_REJECTED));
                 }
                 case RESTART_PROCESS_GROUP -> {
                     if (config.isSupervised() && Objects.equals(masterSession, request.masterSession)
                         && Objects.equals(session, request.workerSession)) {
-                        SocketMessenger.sendMessage(writer, reply(MessageType.RESTART_ACK));
+                        SocketMessenger.sendMessage(out, reply(MessageType.RESTART_ACK));
                         runtime.timer.schedule(() -> System.exit(75), 100, TimeUnit.MILLISECONDS);
                     } else {
                         Message rejected = reply(MessageType.TASK_REJECTED); rejected.setContent("Worker is not supervised");
-                        SocketMessenger.sendMessage(writer, rejected);
+                        SocketMessenger.sendMessage(out, rejected);
                     }
                 }
                 case SHUTDOWN -> { if (Objects.equals(masterSession, request.masterSession)) stop(); }
-                case RETARGET_MASTER -> handleRetarget(request, writer);
+                case RETARGET_MASTER -> handleRetarget(request, out);
                 default -> { }
             }
         } catch (Exception e) { if (running) System.err.println("[Worker connection] " + e.getMessage()); }
     }
     @SuppressWarnings("unchecked")
-    private void handleRetarget(Message request, BufferedWriter writer) throws IOException {
+    private void handleRetarget(Message request, OutputStream out) throws IOException {
         try {
             String raw = request.getContent();
             if (raw == null || raw.isBlank()) throw new IllegalArgumentException("Missing retarget payload");
@@ -135,11 +135,11 @@ public class WorkerNode {
             Map<String, Object> info = retargetMaster(masterHost, portNum.intValue(), requestedWorkerHost);
             Message ack = reply(MessageType.RETARGET_ACK);
             ack.setContent(JsonUtils.toJson(info));
-            SocketMessenger.sendMessage(writer, ack);
+            SocketMessenger.sendMessage(out, ack);
         } catch (Exception e) {
             Message rejected = reply(MessageType.TASK_REJECTED);
             rejected.setContent(e.getMessage() == null ? "Invalid RETARGET_MASTER request" : e.getMessage());
-            SocketMessenger.sendMessage(writer, rejected);
+            SocketMessenger.sendMessage(out, rejected);
         }
     }
     public synchronized Map<String, Object> retargetMaster(String newMasterHost, int newMasterPort, String requestedWorkerHost) throws IOException {
@@ -223,20 +223,20 @@ public class WorkerNode {
             }
         }
     }
-    private synchronized void accept(Message request, BufferedWriter writer) throws IOException {
+    private synchronized void accept(Message request, OutputStream out) throws IOException {
         Task task = request.getTask();
         if (task == null || task.attemptId == null || !session.equals(task.workerSession)
             || masterSession == null || !masterSession.equals(task.masterSession)) {
-            SocketMessenger.sendMessage(writer, reply(MessageType.TASK_REJECTED)); return;
+            SocketMessenger.sendMessage(out, reply(MessageType.TASK_REJECTED)); return;
         }
         String key = task.masterSession + "/" + task.attemptId;
-        if (executions.containsKey(key)) { SocketMessenger.sendMessage(writer, reply(MessageType.TASK_ACCEPTED)); return; }
+        if (executions.containsKey(key)) { SocketMessenger.sendMessage(out, reply(MessageType.TASK_ACCEPTED)); return; }
         if (!enabled || !running || active.get() >= config.getCapacity()) {
-            SocketMessenger.sendMessage(writer, reply(MessageType.TASK_REJECTED)); return;
+            SocketMessenger.sendMessage(out, reply(MessageType.TASK_REJECTED)); return;
         }
         if (!runtime.slots.tryAcquire()) {
             Message rejected = reply(MessageType.TASK_REJECTED); rejected.setContent("HOST_CAPACITY");
-            SocketMessenger.sendMessage(writer, rejected); return;
+            SocketMessenger.sendMessage(out, rejected); return;
         }
         Execution execution = new Execution(task.attemptId); executions.put(key, execution); active.incrementAndGet();
         Runnable calculate = () -> {
@@ -268,7 +268,7 @@ public class WorkerNode {
             sendResult(execution);
         };
         // Reserve first, ACK before computation. A lost ACK still executes the deduplicated attempt.
-        try { SocketMessenger.sendMessage(writer, reply(MessageType.TASK_ACCEPTED)); }
+        try { SocketMessenger.sendMessage(out, reply(MessageType.TASK_ACCEPTED)); }
         finally {
             try { runtime.compute.submit(calculate); }
             catch (RejectedExecutionException e) { releaseExecution(execution); executions.remove(key); }

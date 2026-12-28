@@ -10,6 +10,7 @@ import com.pbl4.model.enums.WorkerStatus;
 import com.pbl4.common.util.JsonUtils;
 import com.pbl4.master.service.cluster.LocalWorkerManager;
 import com.pbl4.master.controller.MasterServer;
+import com.pbl4.master.service.job.MatrixJobPlan;
 import com.pbl4.model.entity.SolveHistoryEntry;
 import com.pbl4.model.dto.WalEventRecord;
 import com.sun.net.httpserver.HttpExchange;
@@ -30,6 +31,16 @@ import java.util.concurrent.Executors;
  */
 public class MasterHttpServer {
     private static final int MAX_HTTP_BODY_BYTES = 32 * 1024 * 1024;
+    private static final long BENCH_SEQ_CACHE_TTL_MS = 5 * 60 * 1000L;
+    private static final int BENCH_SEQ_CACHE_MAX = 32;
+    private record CachedSeqBaseline(double timeMs, boolean estimated, int samples, String note, long storedAtMs) {}
+    private final Map<String, CachedSeqBaseline> benchmarkSeqCache = Collections.synchronizedMap(
+            new LinkedHashMap<>(16, 0.75f, true) {
+                @Override
+                protected boolean removeEldestEntry(Map.Entry<String, CachedSeqBaseline> eldest) {
+                    return size() > BENCH_SEQ_CACHE_MAX;
+                }
+            });
     private final MasterServer masterServer;
     private final int port;
     private HttpServer server;
@@ -42,7 +53,24 @@ public class MasterHttpServer {
 
     public void start() throws IOException {
         server = HttpServer.create(new InetSocketAddress(port), 0);
-        executor = Executors.newCachedThreadPool(); server.setExecutor(executor);
+        int cpus = Math.max(1, Runtime.getRuntime().availableProcessors());
+        int corePoolSize = Math.max(4, Math.min(8, cpus));
+        int maxPoolSize = Math.max(12, Math.min(24, cpus * 2));
+        java.util.concurrent.ThreadPoolExecutor httpPool = new java.util.concurrent.ThreadPoolExecutor(
+                corePoolSize,
+                maxPoolSize,
+                60L,
+                java.util.concurrent.TimeUnit.SECONDS,
+                new java.util.concurrent.ArrayBlockingQueue<>(128),
+                runnable -> {
+                    Thread t = new Thread(runnable, "master-http");
+                    t.setDaemon(true);
+                    return t;
+                },
+                new java.util.concurrent.ThreadPoolExecutor.CallerRunsPolicy());
+        httpPool.allowCoreThreadTimeOut(true);
+        executor = httpPool;
+        server.setExecutor(executor);
 
         // Dang ky cac endpoint API
         server.createContext("/api/status", this::handleStatus);
@@ -843,8 +871,18 @@ public class MasterHttpServer {
             }
 
             Double seqTimeMs = null;
+            boolean seqEstimated = false;
+            boolean seqCached = false;
+            int seqSamples = 0;
+            String seqNote = null;
             double distTimeMs;
             boolean computeOk = false;
+            String transportMode = "SLICE_PAYLOAD";
+            int taskCount = 0;
+            Map<String, Object> partitionPlan = null;
+            boolean reuseSequential = !Boolean.FALSE.equals(body.get("reuseSequential"))
+                    && !Boolean.TRUE.equals(body.get("forceRemeasureSeq"));
+            String seqCacheKey = problemType + "|" + size;
 
             if (problemType.equals("graph_dijkstra")) {
                 if (size > 800) {
@@ -863,9 +901,36 @@ public class MasterHttpServer {
                 }
 
                 if (compareSequential) {
-                    long seqStart = System.nanoTime();
-                    ShortestPathAlgorithms.allPairsDijkstraSequential(g);
-                    seqTimeMs = (System.nanoTime() - seqStart) / 1_000_000.0;
+                    CachedSeqBaseline cached = reuseSequential ? benchmarkSeqCache.get(seqCacheKey) : null;
+                    if (cached != null && System.currentTimeMillis() - cached.storedAtMs() <= BENCH_SEQ_CACHE_TTL_MS) {
+                        seqTimeMs = cached.timeMs();
+                        seqEstimated = cached.estimated();
+                        seqSamples = cached.samples();
+                        seqNote = cached.note();
+                        seqCached = true;
+                    } else {
+                        // Warmup pass (full if small, single-source if large) before timing median.
+                        double warmMs;
+                        if (size <= 200) {
+                            long w0 = System.nanoTime();
+                            ShortestPathAlgorithms.allPairsDijkstraSequential(g);
+                            warmMs = (System.nanoTime() - w0) / 1_000_000.0;
+                        } else {
+                            ShortestPathAlgorithms.dijkstra(g, 0);
+                            warmMs = 500.0;
+                        }
+                        int rounds = warmMs > 400.0 ? 1 : 3;
+                        double[] samples = new double[rounds];
+                        for (int i = 0; i < rounds; i++) {
+                            long seqStart = System.nanoTime();
+                            ShortestPathAlgorithms.allPairsDijkstraSequential(g);
+                            samples[i] = (System.nanoTime() - seqStart) / 1_000_000.0;
+                        }
+                        Arrays.sort(samples);
+                        seqTimeMs = samples[rounds / 2];
+                        seqSamples = rounds;
+                        benchmarkSeqCache.put(seqCacheKey, new CachedSeqBaseline(seqTimeMs, false, seqSamples, null, System.currentTimeMillis()));
+                    }
                 }
 
                 long distStart = System.nanoTime();
@@ -874,73 +939,58 @@ public class MasterHttpServer {
                 computeOk = (res != null);
 
             } else {
-                // Bai toan ma tran
+                // Bai toan ma tran (dung MatrixJobPlan de tu dong bat EXACT_GENERATOR_ZERO_COPY cho ma tran >= 256x256)
                 if (size > 5000 || (long) size * size > 25_000_000L) {
                     sendResponse(exchange, 400, Map.of("error", "Kích thước ma trận tối đa 5000 × 5000 (25.000.000 phần tử mỗi ma trận)."));
                     return;
                 }
 
-                Matrix A = new Matrix(size, size);
-                Matrix B = null;
-                boolean isBinary = problemType.equals("matrix_multiply") || problemType.equals("matrix_add");
-                if (isBinary) {
-                    B = new Matrix(size, size);
+                String op = switch (problemType) {
+                    case "matrix_multiply" -> "x";
+                    case "matrix_add" -> "+";
+                    case "matrix_inverse" -> "inv";
+                    case "matrix_transpose" -> "t";
+                    case "matrix_det" -> "det";
+                    case "matrix_rank" -> "rank";
+                    default -> null;
+                };
+                if (op == null) {
+                    sendResponse(exchange, 400, Map.of("error", "Loại bài toán không được hỗ trợ: " + problemType));
+                    return;
                 }
 
-                for (int r = 0; r < size; r++) {
-                    for (int c = 0; c < size; c++) {
-                        A.set(r, c, generateCellValue("random-v1", 42L, r, c, 1.0, 10.0, 0.0));
-                        if (isBinary) {
-                            B.set(r, c, generateCellValue("random-v1", 99L, r, c, 1.0, 10.0, 0.0));
+                String genTypeA = (op.equals("inv") || op.equals("det")) ? "diag-dominant-v1" : "random-v1";
+                Map<String, Object> genA = Map.of("generator", genTypeA, "seed", 42L, "min", 1.0, "max", 10.0, "val", 0.0);
+                Map<String, Object> genB = Map.of("generator", "random-v1", "seed", 99L, "min", 1.0, "max", 10.0, "val", 0.0);
+                MatrixJobPlan plan = new MatrixJobPlan(op, size, size, size, size, genA, genB, 2.0, null, null);
+
+                // Do tuan tu co warmup + median truoc khi giao viec cho Worker (khi Worker dang ranh)
+                if (compareSequential) {
+                    CachedSeqBaseline cached = reuseSequential ? benchmarkSeqCache.get(seqCacheKey) : null;
+                    if (cached != null && System.currentTimeMillis() - cached.storedAtMs() <= BENCH_SEQ_CACHE_TTL_MS) {
+                        seqTimeMs = cached.timeMs();
+                        seqEstimated = cached.estimated();
+                        seqSamples = cached.samples();
+                        seqNote = cached.note();
+                        seqCached = true;
+                    } else {
+                        Map<String, Object> seqMeta = new LinkedHashMap<>();
+                        seqTimeMs = masterServer.measureSequentialBenchmark(plan, seqMeta);
+                        seqEstimated = Boolean.TRUE.equals(seqMeta.get("sequentialEstimated"));
+                        seqSamples = seqMeta.get("sequentialSamples") instanceof Number n ? n.intValue() : (seqTimeMs != null ? 1 : 0);
+                        seqNote = seqMeta.get("sequentialNote") instanceof String s ? s : null;
+                        if (seqTimeMs != null) {
+                            benchmarkSeqCache.put(seqCacheKey, new CachedSeqBaseline(seqTimeMs, seqEstimated, seqSamples, seqNote, System.currentTimeMillis()));
                         }
                     }
                 }
 
-                // Neu la phep nghich dao ma tran hoac dinh thuc: tang duong cheo chinh de luon luon kha nghich (strictly diagonally dominant)
-                if (problemType.equals("matrix_inverse") || problemType.equals("matrix_det")) {
-                    for (int i = 0; i < size; i++) {
-                        A.set(i, i, A.get(i, i) + size * 10.0);
-                    }
-                }
-
-                // Đo thoi gian tuan tu neu can
-                if (compareSequential) {
-                    long seqStart = System.nanoTime();
-                    if (problemType.equals("matrix_multiply")) {
-                        MatrixOperations.multiply(A, B);
-                    } else if (problemType.equals("matrix_add")) {
-                        MatrixOperations.add(A, B);
-                    } else if (problemType.equals("matrix_inverse")) {
-                        MatrixOperations.inverse(A);
-                    } else if (problemType.equals("matrix_transpose")) {
-                        MatrixOperations.transpose(A);
-                    } else if (problemType.equals("matrix_det")) {
-                        MatrixOperations.determinant(A);
-                    } else if (problemType.equals("matrix_rank")) {
-                        MatrixOperations.rank(A);
-                    }
-                    seqTimeMs = (System.nanoTime() - seqStart) / 1_000_000.0;
-                }
-
-                // Đo thoi gian phan tan
-                long distStart = System.nanoTime();
-                if (problemType.equals("matrix_multiply")) {
-                    computeOk = (masterServer.runMatrixMultiplication(A, B) != null);
-                } else if (problemType.equals("matrix_add")) {
-                    computeOk = (masterServer.runMatrixAddOrSub(A, B, true) != null);
-                } else if (problemType.equals("matrix_inverse")) {
-                    computeOk = (masterServer.runMatrixInverse(A) != null);
-                } else if (problemType.equals("matrix_transpose")) {
-                    computeOk = (masterServer.runMatrixTranspose(A) != null);
-                } else if (problemType.equals("matrix_det")) {
-                    computeOk = (masterServer.runMatrixDeterminant(A) != null);
-                } else if (problemType.equals("matrix_rank")) {
-                    computeOk = (masterServer.runMatrixRank(A) != null);
-                } else {
-                    sendResponse(exchange, 400, Map.of("error", "Loại bài toán không được hỗ trợ: " + problemType));
-                    return;
-                }
-                distTimeMs = (System.nanoTime() - distStart) / 1_000_000.0;
+                MasterServer.BenchmarkMatrixOutcome outcome = masterServer.runMatrixPlanBenchmark(plan);
+                computeOk = outcome.success();
+                distTimeMs = outcome.distributedTimeMs();
+                transportMode = outcome.transportMode();
+                taskCount = outcome.taskCount();
+                partitionPlan = outcome.partitionPlan();
             }
 
             if (!computeOk) {
@@ -962,8 +1012,19 @@ public class MasterHttpServer {
             resp.put("workerCount", effectiveWorkers);
             resp.put("activeWorkerIds", activeWorkerIds);
             resp.put("activeWorkers", activeWorkers);
+            resp.put("transportMode", transportMode);
+            resp.put("taskCount", taskCount);
+            if (partitionPlan != null) {
+                resp.put("partitionPlan", partitionPlan);
+            }
             resp.put("distributedTimeMs", Math.round(distTimeMs * 100.0) / 100.0);
             resp.put("sequentialTimeMs", seqTimeMs != null ? Math.round(seqTimeMs * 100.0) / 100.0 : null);
+            resp.put("sequentialEstimated", seqEstimated);
+            resp.put("sequentialCached", seqCached);
+            resp.put("sequentialSamples", seqSamples);
+            if (seqNote != null) {
+                resp.put("sequentialNote", seqNote);
+            }
             resp.put("speedup", Math.round(speedup * 1000.0) / 1000.0);
             resp.put("efficiency", Math.round(efficiency * 10.0) / 10.0);
             resp.put("timestamp", System.currentTimeMillis());

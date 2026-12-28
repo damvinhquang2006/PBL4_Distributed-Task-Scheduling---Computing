@@ -1,7 +1,9 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Calculator, ClipboardPaste, Play, RefreshCw, UploadCloud } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowRight, Calculator, ClipboardPaste, Play, RefreshCw, Sparkles, UploadCloud } from 'lucide-react';
 import {
   MATRIX_OPERATIONS,
+  MATRIX_SAMPLE_EXAMPLES,
+  cloneMatrix,
   createFilledMatrix,
   downloadTextFile,
   isUnaryOperation,
@@ -30,6 +32,7 @@ function MatrixResultFrame({
   colIndices,
   distributedTimeMs,
   sequentialTimeMs,
+  totalJobTimeMs,
   speedup,
   sequentialEstimated,
   totalTasks,
@@ -107,13 +110,23 @@ function MatrixResultFrame({
           <div className="kpi-sub">{(rows * cols).toLocaleString('vi-VN')} phần tử</div>
         </div>
         <div className="kpi-card">
-          <div className="kpi-label">Thời gian đo đạc</div>
+          <div className="kpi-label">Thời gian phân tán</div>
           <div className="kpi-value">{formatDurationMs(distributedTimeMs)}</div>
+          <div className="kpi-sub">Phân rã + mạng + Worker + gom</div>
+        </div>
+        <div className="kpi-card">
+          <div className="kpi-label">Thời gian tuần tự</div>
+          <div className="kpi-value">{formatDurationMs(sequentialTimeMs)}</div>
           <div className="kpi-sub">
             {sequentialTimeMs != null
-              ? `Tuần tự: ${formatDurationMs(sequentialTimeMs)}${sequentialEstimated ? ' (ước lượng mẫu)' : ''}`
+              ? sequentialEstimated ? 'Ước lượng mẫu (1 luồng)' : '1 luồng CPU đối chiếu'
               : 'Chưa đo tuần tự'}
           </div>
+        </div>
+        <div className="kpi-card">
+          <div className="kpi-label">Tổng thời gian job</div>
+          <div className="kpi-value">{formatDurationMs(totalJobTimeMs ?? distributedTimeMs)}</div>
+          <div className="kpi-sub">Toàn bộ vòng đời job</div>
         </div>
         <div className="kpi-card">
           <div className="kpi-label">Speed up</div>
@@ -186,7 +199,9 @@ function MatrixResultFrame({
   );
 }
 
-export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
+export function ProblemSolverPage({ cluster, api, onOpenJob, onRefresh, onNotify }) {
+  const onRefreshRef = useRef(onRefresh);
+  onRefreshRef.current = onRefresh;
   // Matrix Mode State
   const [scaleMode, setScaleMode] = useState('sync'); // 'sync' | 'async'
   const [operation, setOperation] = useState('x');
@@ -232,6 +247,7 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
   const [idempotencyKey, setIdempotencyKey] = useState(() => generateUuid());
 
   // Matrix execution state
+  const [selectedExampleId, setSelectedExampleId] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(null);
   const [syncResult, setSyncResult] = useState(null);
@@ -239,6 +255,16 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
   const [asyncProgress, setAsyncProgress] = useState(null);
 
   const unary = isUnaryOperation(operation);
+
+  const activeExamples = useMemo(
+    () => MATRIX_SAMPLE_EXAMPLES.filter((ex) => ex.scaleMode === scaleMode),
+    [scaleMode]
+  );
+
+  const selectedExample = useMemo(
+    () => activeExamples.find((ex) => ex.id === selectedExampleId) || null,
+    [activeExamples, selectedExampleId]
+  );
 
   const readyWorkersList = useMemo(() => {
     const list = cluster?.workers || [];
@@ -265,6 +291,8 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
           setAsyncProgress(data);
           if (data?.status === 'RUNNING' || data?.status === 'RECOVERING' || data?.status === 'SUBMITTED') {
             timer = setTimeout(poll, 1000);
+          } else {
+            onRefreshRef.current?.();
           }
         }
       } catch {
@@ -281,6 +309,7 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
   }, [asyncJobId, api]);
 
   const updateSyncDims = (target, newR, newC) => {
+    setSelectedExampleId(null);
     const r = Math.min(30, Math.max(1, Number(newR) || 1));
     const c = Math.min(30, Math.max(1, Number(newC) || 1));
     if (target === 'A') {
@@ -295,18 +324,66 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
   };
 
   const applySyncPreset = (size) => {
+    setSelectedExampleId(null);
     updateSyncDims('A', size, size);
     updateSyncDims('B', size, size);
   };
 
   const applyAsyncPreset = (size) => {
+    setSelectedExampleId(null);
     setAsyncRowsA(size);
     setAsyncColsA(size);
     setAsyncRowsB(size);
     setAsyncColsB(size);
   };
 
+  const applySampleExample = (example) => {
+    setSubmitError(null);
+    setOperation(example.operation);
+    if (example.scalar !== undefined) {
+      setScalar(example.scalar);
+    }
+
+    if (example.scaleMode === 'sync') {
+      const nextA = cloneMatrix(example.matrixA);
+      setRowsA(nextA.length);
+      setColsA(nextA[0]?.length || 1);
+      setMatrixA(nextA);
+
+      if (example.matrixB) {
+        const nextB = cloneMatrix(example.matrixB);
+        setRowsB(nextB.length);
+        setColsB(nextB[0]?.length || 1);
+        setMatrixB(nextB);
+      }
+    } else {
+      setAsyncRowsA(example.rowsA);
+      setAsyncColsA(example.colsA);
+      if (example.rowsB !== undefined) setAsyncRowsB(example.rowsB);
+      if (example.colsB !== undefined) setAsyncColsB(example.colsB);
+      if (example.taskCount !== undefined) setTaskCount(example.taskCount);
+      if (example.genA) {
+        setGenTypeA(example.genA.generator);
+        setGenSeedA(example.genA.seed);
+        setGenMinA(example.genA.min);
+        setGenMaxA(example.genA.max);
+        setGenValA(example.genA.val);
+      }
+      if (example.genB) {
+        setGenTypeB(example.genB.generator);
+        setGenSeedB(example.genB.seed);
+        setGenMinB(example.genB.min);
+        setGenMaxB(example.genB.max);
+        setGenValB(example.genB.val);
+      }
+    }
+
+    setSelectedExampleId(example.id);
+    onNotify?.(`Ví dụ mẫu: ${example.label}`, 'info');
+  };
+
   const handleCellChange = (target, rIdx, cIdx, val) => {
+    setSelectedExampleId(null);
     const num = val === '' || val === '-' ? 0 : Number(val);
     const setter = target === 'A' ? setMatrixA : setMatrixB;
     setter((prev) =>
@@ -324,6 +401,7 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
       setPasteError('Chế độ nhập lưới hỗ trợ tối đa 30×30. Với ma trận lớn hơn, hãy chọn Tính toán trên ma trận cỡ lớn.');
       return;
     }
+    setSelectedExampleId(null);
     if (pasteTarget === 'A') {
       setRowsA(matrix.length);
       setColsA(matrix[0].length);
@@ -353,6 +431,7 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
           compareSequential,
         });
         setSyncResult(res);
+        onRefresh?.();
         onNotify?.('Đã tính toán ma trận đồng bộ thành công.', 'success');
       } else {
         const payload = {
@@ -391,6 +470,7 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
           partitionPlan: res.partitionPlan || null,
         });
         setIdempotencyKey(generateUuid());
+        onRefresh?.();
         onNotify?.(res.message || `Đã tiếp nhận job ${res.jobId}`, 'info');
       }
     } catch (err) {
@@ -406,7 +486,7 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
       <div className="card" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
         <div>
           <h2 className="card-title">
-            <Calculator size={16} />
+            <Calculator size={18} />
             <span>Tính Toán Ma Trận</span>
           </h2>
         </div>
@@ -435,7 +515,9 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
           <div className="card">
             <div className="card-header">
               <div>
-                <h2 className="card-title">1. Cấu hình & Dữ liệu đầu vào</h2>
+                <h2 className="card-title">
+                  <span>1. Cấu hình & Dữ liệu đầu vào</span>
+                </h2>
               </div>
             </div>
 
@@ -448,6 +530,7 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
                   className={`policy-option ${scaleMode === 'sync' ? 'active' : ''}`}
                   onClick={() => {
                     setScaleMode('sync');
+                    setSelectedExampleId(null);
                     setSubmitError(null);
                   }}
                 >
@@ -461,6 +544,7 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
                   className={`policy-option ${scaleMode === 'async' ? 'active' : ''}`}
                   onClick={() => {
                     setScaleMode('async');
+                    setSelectedExampleId(null);
                     setSubmitError(null);
                   }}
                 >
@@ -472,6 +556,43 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
               </div>
             </div>
 
+            {/* Built-in Sample Examples */}
+            <div className="form-group">
+              <span className="form-label">
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                  <Sparkles size={13} />
+                  <span>Ví dụ mẫu có sẵn</span>
+                </span>
+                <span className="muted" style={{ fontWeight: 400, fontSize: 11 }}>
+                  Chọn nhanh để tự động điền cấu hình &amp; dữ liệu
+                </span>
+              </span>
+              <div className="chip-row" role="group" aria-label="Ví dụ mẫu có sẵn">
+                {activeExamples.map((example) => (
+                  <button
+                    key={example.id}
+                    type="button"
+                    className={`chip ${selectedExampleId === example.id ? 'active' : ''}`}
+                    title={example.description}
+                    onClick={() => applySampleExample(example)}
+                  >
+                    {example.label}
+                  </button>
+                ))}
+              </div>
+              {selectedExample && (
+                <div className="hint-box" style={{ marginTop: 6 }}>
+                  <strong>{selectedExample.label}:</strong> {selectedExample.description}
+                  {selectedExample.expectedNote && (
+                    <>
+                      {' '}
+                      <span className="mono">({selectedExample.expectedNote})</span>
+                    </>
+                  )}
+                </div>
+              )}
+            </div>
+
             {/* Operation */}
             <div className="form-group">
               <label className="form-label" htmlFor="matrix-op-select">
@@ -481,7 +602,10 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
                 id="matrix-op-select"
                 className="select"
                 value={operation}
-                onChange={(e) => setOperation(e.target.value)}
+                onChange={(e) => {
+                  setSelectedExampleId(null);
+                  setOperation(e.target.value);
+                }}
               >
                 {MATRIX_OPERATIONS.map((op) => (
                   <option key={op.id} value={op.id}>
@@ -502,7 +626,10 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
                   step="any"
                   className="input"
                   value={scalar}
-                  onChange={(e) => setScalar(Number(e.target.value))}
+                  onChange={(e) => {
+                    setSelectedExampleId(null);
+                    setScalar(Number(e.target.value));
+                  }}
                 />
               </div>
             )}
@@ -534,14 +661,20 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
                       <button
                         type="button"
                         className="btn btn-sm"
-                        onClick={() => setMatrixA(createFilledMatrix(rowsA, colsA, 'random'))}
+                        onClick={() => {
+                          setSelectedExampleId(null);
+                          setMatrixA(createFilledMatrix(rowsA, colsA, 'random'));
+                        }}
                       >
                         Điền ngẫu nhiên
                       </button>
                       <button
                         type="button"
                         className="btn btn-sm"
-                        onClick={() => setMatrixA(createFilledMatrix(rowsA, colsA, 'identity'))}
+                        onClick={() => {
+                          setSelectedExampleId(null);
+                          setMatrixA(createFilledMatrix(rowsA, colsA, 'identity'));
+                        }}
                       >
                         Đơn vị
                       </button>
@@ -610,14 +743,20 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
                         <button
                           type="button"
                           className="btn btn-sm"
-                          onClick={() => setMatrixB(createFilledMatrix(rowsB, colsB, 'random'))}
+                          onClick={() => {
+                            setSelectedExampleId(null);
+                            setMatrixB(createFilledMatrix(rowsB, colsB, 'random'));
+                          }}
                         >
                           Điền ngẫu nhiên
                         </button>
                         <button
                           type="button"
                           className="btn btn-sm"
-                          onClick={() => setMatrixB(createFilledMatrix(rowsB, colsB, 'identity'))}
+                          onClick={() => {
+                            setSelectedExampleId(null);
+                            setMatrixB(createFilledMatrix(rowsB, colsB, 'identity'));
+                          }}
                         >
                           Đơn vị
                         </button>
@@ -710,7 +849,10 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
                       max={5000}
                       className="input"
                       value={asyncRowsA}
-                      onChange={(e) => setAsyncRowsA(Number(e.target.value))}
+                      onChange={(e) => {
+                        setSelectedExampleId(null);
+                        setAsyncRowsA(Number(e.target.value));
+                      }}
                     />
                   </div>
                   <div className="form-group" style={{ flex: 1, minWidth: 90, marginBottom: 0 }}>
@@ -722,7 +864,10 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
                       max={5000}
                       className="input"
                       value={asyncColsA}
-                      onChange={(e) => setAsyncColsA(Number(e.target.value))}
+                      onChange={(e) => {
+                        setSelectedExampleId(null);
+                        setAsyncColsA(Number(e.target.value));
+                      }}
                     />
                   </div>
                   {!unary && (
@@ -736,7 +881,10 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
                           max={5000}
                           className="input"
                           value={asyncRowsB}
-                          onChange={(e) => setAsyncRowsB(Number(e.target.value))}
+                          onChange={(e) => {
+                            setSelectedExampleId(null);
+                            setAsyncRowsB(Number(e.target.value));
+                          }}
                         />
                       </div>
                       <div className="form-group" style={{ flex: 1, minWidth: 90, marginBottom: 0 }}>
@@ -748,7 +896,10 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
                           max={5000}
                           className="input"
                           value={asyncColsB}
-                          onChange={(e) => setAsyncColsB(Number(e.target.value))}
+                          onChange={(e) => {
+                            setSelectedExampleId(null);
+                            setAsyncColsB(Number(e.target.value));
+                          }}
                         />
                       </div>
                     </>
@@ -761,7 +912,14 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
                   <div className="form-row">
                     <div className="form-group" style={{ flex: 2, minWidth: 130, marginBottom: 0 }}>
                       <label className="form-label">Loại sinh</label>
-                      <select className="select" value={genTypeA} onChange={(e) => setGenTypeA(e.target.value)}>
+                      <select
+                        className="select"
+                        value={genTypeA}
+                        onChange={(e) => {
+                          setSelectedExampleId(null);
+                          setGenTypeA(e.target.value);
+                        }}
+                      >
                         <option value="random-v1">Ngẫu nhiên (random-v1)</option>
                         <option value="identity-v1">Đơn vị (identity-v1)</option>
                         <option value="constant-v1">Hằng số (constant-v1)</option>
@@ -799,7 +957,14 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
                     <div className="form-row">
                       <div className="form-group" style={{ flex: 2, minWidth: 130, marginBottom: 0 }}>
                         <label className="form-label">Loại sinh</label>
-                        <select className="select" value={genTypeB} onChange={(e) => setGenTypeB(e.target.value)}>
+                        <select
+                          className="select"
+                          value={genTypeB}
+                          onChange={(e) => {
+                            setSelectedExampleId(null);
+                            setGenTypeB(e.target.value);
+                          }}
+                        >
                           <option value="random-v1">Ngẫu nhiên (random-v1)</option>
                           <option value="identity-v1">Đơn vị (identity-v1)</option>
                           <option value="constant-v1">Hằng số (constant-v1)</option>
@@ -841,7 +1006,10 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
                       max={128}
                       className="input"
                       value={taskCount}
-                      onChange={(e) => setTaskCount(Number(e.target.value))}
+                      onChange={(e) => {
+                        setSelectedExampleId(null);
+                        setTaskCount(Number(e.target.value));
+                      }}
                     />
                     <div className="muted" style={{ fontSize: 11, marginTop: 4 }}>
                       Mặc định 0: Master tự chia số tác vụ vừa phải (tối đa 12–24 tùy phép toán, không chia dàn trải theo mọi Worker) để tránh nghẽn tách &amp; gom kết quả.
@@ -915,7 +1083,9 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
           <div className="card">
             <div className="card-header">
               <div>
-                <h2 className="card-title">2. Kết quả & Tiến độ thực thi</h2>
+                <h2 className="card-title">
+                  <span>2. Kết quả & Tiến độ thực thi</span>
+                </h2>
                 <p className="card-subtitle">
                   {scaleMode === 'sync' ? 'Kết quả tính toán ma trận đồng bộ' : 'Theo dõi job bất đồng bộ theo thời gian thực'}
                 </p>
@@ -942,6 +1112,10 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
                     <div className="kpi-card">
                       <div className="kpi-label">Thời gian tuần tự</div>
                       <div className="kpi-value">{formatDurationMs(syncResult.sequentialTimeMs)}</div>
+                    </div>
+                    <div className="kpi-card">
+                      <div className="kpi-label">Tổng thời gian job</div>
+                      <div className="kpi-value">{formatDurationMs(syncResult.distributedTimeMs)}</div>
                     </div>
                     <div className="kpi-card">
                       <div className="kpi-label">Speedup</div>
@@ -1004,13 +1178,39 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
 
                 <div className="kpi-grid">
                   <div className="kpi-card">
-                    <div className="kpi-label">Đã chạy</div>
+                    <div className="kpi-label">Tổng thời gian job</div>
                     <div className="kpi-value">{formatDurationMs(asyncProgress.elapsedMs)}</div>
                   </div>
                   <div className="kpi-card">
-                    <div className="kpi-label">Ước tính còn lại (ETA)</div>
-                    <div className="kpi-value">{formatDurationMs(asyncProgress.etaMs)}</div>
+                    <div className="kpi-label">Thời gian phân tán</div>
+                    <div className="kpi-value">
+                      {formatDurationMs(asyncProgress.resultSummary?.distributedTimeMs ?? asyncProgress.durationMs)}
+                    </div>
                   </div>
+                  <div className="kpi-card">
+                    <div className="kpi-label">Thời gian tuần tự</div>
+                    <div className="kpi-value">
+                      {formatDurationMs(asyncProgress.resultSummary?.sequentialTimeMs)}
+                    </div>
+                    {asyncProgress.resultSummary?.sequentialEstimated && (
+                      <div className="kpi-sub">Ước lượng mẫu</div>
+                    )}
+                  </div>
+                  {asyncProgress.status === 'COMPLETED' ? (
+                    <div className="kpi-card">
+                      <div className="kpi-label">Speed up</div>
+                      <div className="kpi-value">
+                        {asyncProgress.resultSummary?.speedup != null && Number.isFinite(Number(asyncProgress.resultSummary.speedup))
+                          ? `${Number(asyncProgress.resultSummary.speedup).toFixed(2)}x`
+                          : '—'}
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="kpi-card">
+                      <div className="kpi-label">Ước tính còn lại (ETA)</div>
+                      <div className="kpi-value">{formatDurationMs(asyncProgress.etaMs)}</div>
+                    </div>
+                  )}
                 </div>
 
                 {(asyncProgress.partitionPlan || asyncProgress.resultSummary?.partitionPlan) && (() => {
@@ -1123,6 +1323,7 @@ export function ProblemSolverPage({ cluster, api, onOpenJob, onNotify }) {
                       colIndices={asyncProgress.resultSummary.colIndices}
                       distributedTimeMs={asyncProgress.resultSummary.distributedTimeMs ?? asyncProgress.durationMs ?? asyncProgress.elapsedMs}
                       sequentialTimeMs={asyncProgress.resultSummary.sequentialTimeMs}
+                      totalJobTimeMs={asyncProgress.elapsedMs ?? asyncProgress.durationMs}
                       speedup={asyncProgress.resultSummary.speedup}
                       sequentialEstimated={asyncProgress.resultSummary.sequentialEstimated}
                       totalTasks={asyncProgress.resultSummary.totalChunks ?? asyncProgress.totalTasks}

@@ -15,6 +15,9 @@ public class Task {
     public String masterSession;
     public String workerSession;
     public long workUnits = 1;
+    /** Problem dimension used locally by Master to bucket EWMA profiles (not sent on wire). */
+    @com.fasterxml.jackson.annotation.JsonIgnore
+    public int problemDim = 0;
     @com.fasterxml.jackson.annotation.JsonIgnore
     private java.util.function.Supplier<Map<String, Object>> payloadFactory;
     public void deferPayload(java.util.function.Supplier<Map<String, Object>> factory) { payloadFactory = factory; }

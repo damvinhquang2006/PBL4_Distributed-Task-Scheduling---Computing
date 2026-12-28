@@ -1,0 +1,195 @@
+[WorkerCluster] laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | opened=3/3 | ports=5211-5213 | compute limit=15 | Master=127.0.0.1:5000
+[WorkerCluster] Waiting for REGISTER_ACK; opened ports are not confirmed registrations.
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 0/3 | opened 3/3
+[Worker] REGISTERED desktop-qbgbflp-worker-197 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5212 -> Master 127.0.0.1:5000
+[Worker] REGISTERED desktop-qbgbflp-worker-198 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5213 -> Master 127.0.0.1:5000
+[Worker] REGISTERED desktop-qbgbflp-worker-196 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5211 -> Master 127.0.0.1:5000
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 3/3 | opened 3/3
+[desktop-qbgbflp-worker-196]  |-- [Zero-Copy] Hoan thanh X [250..500)/3000 dong
+[desktop-qbgbflp-worker-197]  |-- [Zero-Copy] Hoan thanh X [500..750)/3000 dong
+[desktop-qbgbflp-worker-198]  |-- [Zero-Copy] Hoan thanh X [750..1000)/3000 dong
+[desktop-qbgbflp-worker-196]  |-- [Zero-Copy] Hoan thanh X [2500..2750)/3000 dong
+[desktop-qbgbflp-worker-198]  |-- [Zero-Copy] Hoan thanh X [1668..2085)/5000 dong
+[desktop-qbgbflp-worker-197]  |-- [Zero-Copy] Hoan thanh X [1251..1668)/5000 dong
+[desktop-qbgbflp-worker-196]  |-- [Zero-Copy] Hoan thanh X [834..1251)/5000 dong
+[Result retry] desktop-qbgbflp-worker-198 -> Master 127.0.0.1:5000: Read timed out
+[Result retry] desktop-qbgbflp-worker-197 -> Master 127.0.0.1:5000: Read timed out
+[Result retry] desktop-qbgbflp-worker-196 -> Master 127.0.0.1:5000: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-196 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-197 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-198 / desktop-qbgbflp: Read timed out
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 0/3 | opened 3/3
+[Worker reconnect] desktop-qbgbflp-worker-197 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-198 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-196 / desktop-qbgbflp: Read timed out
+[Result retry] desktop-qbgbflp-worker-196 -> Master 127.0.0.1:5000: An established connection was aborted by the software in your host machine
+[Worker reconnect] desktop-qbgbflp-worker-197 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-198 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-196 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-197 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-198 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-196 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-197 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-198 / desktop-qbgbflp: Read timed out
+[Result retry] desktop-qbgbflp-worker-198 -> Master 127.0.0.1:5000: An established connection was aborted by the software in your host machine
+[Worker reconnect] desktop-qbgbflp-worker-196 / desktop-qbgbflp: Connection refused: getsockopt
+[Result retry] desktop-qbgbflp-worker-197 -> Master 127.0.0.1:5000: An established connection was aborted by the software in your host machine
+[Worker reconnect] desktop-qbgbflp-worker-197 / desktop-qbgbflp: Connection refused: getsockopt
+[Worker reconnect] desktop-qbgbflp-worker-198 / desktop-qbgbflp: Connection refused: getsockopt
+[Worker reconnect] desktop-qbgbflp-worker-196 / desktop-qbgbflp: Connection refused: getsockopt
+[Result retry] desktop-qbgbflp-worker-196 -> Master 127.0.0.1:5000: An established connection was aborted by the software in your host machine
+[Worker reconnect] desktop-qbgbflp-worker-198 / desktop-qbgbflp: Connection refused: getsockopt
+[Worker reconnect] desktop-qbgbflp-worker-197 / desktop-qbgbflp: Connection refused: getsockopt
+[Worker reconnect] desktop-qbgbflp-worker-196 / desktop-qbgbflp: Connection refused: getsockopt
+[Worker reconnect] desktop-qbgbflp-worker-197 / desktop-qbgbflp: Connection refused: getsockopt
+[Worker reconnect] desktop-qbgbflp-worker-198 / desktop-qbgbflp: Connection refused: getsockopt
+[Worker reconnect] desktop-qbgbflp-worker-196 / desktop-qbgbflp: Connection refused: getsockopt
+[Worker reconnect] desktop-qbgbflp-worker-197 / desktop-qbgbflp: Connection refused: getsockopt
+[Worker reconnect] desktop-qbgbflp-worker-198 / desktop-qbgbflp: Connection refused: getsockopt
+[Worker reconnect] desktop-qbgbflp-worker-196 / desktop-qbgbflp: Connection refused: getsockopt
+[Worker] REGISTERED desktop-qbgbflp-worker-197 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5212 -> Master 127.0.0.1:5000
+[Worker] REGISTERED desktop-qbgbflp-worker-198 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5213 -> Master 127.0.0.1:5000
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 2/3 | opened 3/3
+[Worker reconnect] desktop-qbgbflp-worker-197 / desktop-qbgbflp: Read timed out
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 1/3[Worker reconnect] desktop-qbgbflp-worker-198 / desktop-qbgbflp: Read timed out
+ | opened 3/3
+[Worker reconnect] desktop-qbgbflp-worker-196 / desktop-qbgbflp: Read timed out
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 0/3 | opened 3/3
+[Worker] REGISTERED desktop-qbgbflp-worker-198 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5213 -> Master 127.0.0.1:5000
+[Worker] REGISTERED desktop-qbgbflp-worker-197 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5212 -> Master 127.0.0.1:5000
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 2/3 | opened 3/3
+[Worker] REGISTERED desktop-qbgbflp-worker-196 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5211 -> Master 127.0.0.1:5000
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 3/3 | opened 3/3
+[Worker reconnect] desktop-qbgbflp-worker-197 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-196 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-198 / desktop-qbgbflp: Read timed out
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 0/3 | opened 3/3
+[Worker] REGISTERED desktop-qbgbflp-worker-196 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5211 -> Master 127.0.0.1:5000
+[Worker] REGISTERED desktop-qbgbflp-worker-198 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5213 -> Master 127.0.0.1:5000
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 2/3 | opened 3/3
+[Worker reconnect] desktop-qbgbflp-worker-197 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-196 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-198 / desktop-qbgbflp: Read timed out
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 0/3 | opened 3/3
+[Worker reconnect] desktop-qbgbflp-worker-197 / desktop-qbgbflp: Read timed out
+[Result retry] desktop-qbgbflp-worker-198 -> Master 127.0.0.1:5000: An established connection was aborted by the software in your host machine
+[Worker] REGISTERED desktop-qbgbflp-worker-198 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5213 -> Master 127.0.0.1:5000
+[Worker] REGISTERED desktop-qbgbflp-worker-196 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5211 -> Master 127.0.0.1:5000
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 2/3 | opened 3/3
+[Worker reconnect] desktop-qbgbflp-worker-198 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-196 / desktop-qbgbflp: Read timed out
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 0/3 | opened 3/3
+[Worker reconnect] desktop-qbgbflp-worker-197 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-196 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-198 / desktop-qbgbflp: Read timed out
+[Result retry] desktop-qbgbflp-worker-197 -> Master 127.0.0.1:5000: An established connection was aborted by the software in your host machine
+[Worker reconnect] desktop-qbgbflp-worker-198 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-196 / desktop-qbgbflp: Read timed out
+[Worker] REGISTERED desktop-qbgbflp-worker-197 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5212 -> Master 127.0.0.1:5000
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 1/3 | opened 3/3
+[Worker reconnect] desktop-qbgbflp-worker-196 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-198 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-197 / desktop-qbgbflp: Read timed out
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 0/3 | opened 3/3
+[Result retry] desktop-qbgbflp-worker-198 -> Master 127.0.0.1:5000: An established connection was aborted by the software in your host machine
+[Worker reconnect] desktop-qbgbflp-worker-197 / desktop-qbgbflp: Read timed out
+[Result retry] desktop-qbgbflp-worker-197 -> Master 127.0.0.1:5000: An established connection was aborted by the software in your host machine
+[Worker reconnect] desktop-qbgbflp-worker-196 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-198 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-197 / desktop-qbgbflp: Read timed out
+[Result retry] desktop-qbgbflp-worker-196 -> Master 127.0.0.1:5000: An established connection was aborted by the software in your host machine
+[Worker reconnect] desktop-qbgbflp-worker-197 / desktop-qbgbflp: Read timed out
+[Worker] REGISTERED desktop-qbgbflp-worker-198 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5213 -> Master 127.0.0.1:5000
+[Worker] REGISTERED desktop-qbgbflp-worker-196 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5211 -> Master 127.0.0.1:5000
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 2/3 | opened 3/3
+[Worker reconnect] desktop-qbgbflp-worker-198 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-196 / desktop-qbgbflp: Read timed out
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 0/3 | opened 3/3
+[Worker] REGISTERED desktop-qbgbflp-worker-196 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5211 -> Master 127.0.0.1:5000
+[Worker] REGISTERED desktop-qbgbflp-worker-197 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5212 -> Master 127.0.0.1:5000
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 2/3 | opened 3/3
+[Worker] REGISTERED desktop-qbgbflp-worker-198 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5213 -> Master 127.0.0.1:5000
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 3/3 | opened 3/3
+[Worker reconnect] desktop-qbgbflp-worker-197 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-196 / desktop-qbgbflp: Read timed out
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 1/3 | opened 3/3
+[Result retry] desktop-qbgbflp-worker-196 -> Master 127.0.0.1:5000: An established connection was aborted by the software in your host machine
+[Result retry] desktop-qbgbflp-worker-197 -> Master 127.0.0.1:5000: An established connection was aborted by the software in your host machine
+[Worker] REGISTERED desktop-qbgbflp-worker-196 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5211 -> Master 127.0.0.1:5000
+[Worker] REGISTERED desktop-qbgbflp-worker-197 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5212 -> Master 127.0.0.1:5000
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 3/3 | opened 3/3
+[Worker reconnect] desktop-qbgbflp-worker-197 / desktop-qbgbflp: Read timed out
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 2/3 | opened 3/3
+[Result retry] desktop-qbgbflp-worker-198 -> Master 127.0.0.1:5000: An established connection was aborted by the software in your host machine
+[Worker] REGISTERED desktop-qbgbflp-worker-197 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5212 -> Master 127.0.0.1:5000
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 3/3 | opened 3/3
+[Worker reconnect] desktop-qbgbflp-worker-197 / desktop-qbgbflp: Read timed out
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 2/3 | opened 3/3
+[Worker reconnect] desktop-qbgbflp-worker-196 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-198 / desktop-qbgbflp: Read timed out
+[Result retry] desktop-qbgbflp-worker-197 -> Master 127.0.0.1:5000: An established connection was aborted by the software in your host machine
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 0/3 | opened 3/3
+[Worker reconnect] desktop-qbgbflp-worker-197 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-196 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-198 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-197 / desktop-qbgbflp: Read timed out
+[Result retry] desktop-qbgbflp-worker-196 -> Master 127.0.0.1:5000: An established connection was aborted by the software in your host machine
+[Worker reconnect] desktop-qbgbflp-worker-196 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-198 / desktop-qbgbflp: Read timed out
+[Worker] REGISTERED desktop-qbgbflp-worker-196 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5211 -> Master 127.0.0.1:5000
+[Worker] REGISTERED desktop-qbgbflp-worker-198 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5213 -> Master 127.0.0.1:5000
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 2/3 | opened 3/3
+[Worker reconnect] desktop-qbgbflp-worker-197 / desktop-qbgbflp: Read timed out
+[Result retry] desktop-qbgbflp-worker-196 -> Master 127.0.0.1:5000: An established connection was aborted by the software in your host machine
+[Worker reconnect] desktop-qbgbflp-worker-198 / desktop-qbgbflp: Read timed out
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 1/3 | opened 3/3
+[Result retry] desktop-qbgbflp-worker-198 -> Master 127.0.0.1:5000: An established connection was aborted by the software in your host machine
+[Worker] REGISTERED desktop-qbgbflp-worker-198 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5213 -> Master 127.0.0.1:5000
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 2/3 | opened 3/3
+[Worker reconnect] desktop-qbgbflp-worker-196 / desktop-qbgbflp: Read timed out
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 1/3 | opened 3/3
+[Worker reconnect] desktop-qbgbflp-worker-197 / desktop-qbgbflp: Read timed out
+[Result retry] desktop-qbgbflp-worker-196 -> Master 127.0.0.1:5000: An established connection was aborted by the software in your host machine
+[Worker reconnect] desktop-qbgbflp-worker-198 / desktop-qbgbflp: Read timed out
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 0/3 | opened 3/3
+[Worker reconnect] desktop-qbgbflp-worker-196 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-198 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-196 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-197 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-198 / desktop-qbgbflp: Read timed out
+[Result retry] desktop-qbgbflp-worker-197 -> Master 127.0.0.1:5000: An established connection was aborted by the software in your host machine
+[Worker reconnect] desktop-qbgbflp-worker-196 / desktop-qbgbflp: Read timed out
+[Worker connection] Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-198 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-197 / desktop-qbgbflp: Read timed out
+[Result retry] desktop-qbgbflp-worker-196 -> Master 127.0.0.1:5000: An established connection was aborted by the software in your host machine
+[Worker reconnect] desktop-qbgbflp-worker-196 / desktop-qbgbflp: Read timed out
+[Result retry] desktop-qbgbflp-worker-198 -> Master 127.0.0.1:5000: An established connection was aborted by the software in your host machine
+[Worker] REGISTERED desktop-qbgbflp-worker-198 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5213 -> Master 127.0.0.1:5000
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 1/3 | opened 3/3
+[Worker] REGISTERED desktop-qbgbflp-worker-197 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5212 -> Master 127.0.0.1:5000
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 2/3 | opened 3/3
+[Worker] REGISTERED desktop-qbgbflp-worker-196 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5211 -> Master 127.0.0.1:5000
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 3/3 | opened 3/3
+[Worker reconnect] desktop-qbgbflp-worker-196 / desktop-qbgbflp: Read timed out
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 2/3 | opened 3/3
+[Worker reconnect] desktop-qbgbflp-worker-198 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-197 / desktop-qbgbflp: Read timed out
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 0/3 | opened 3/3
+[Worker reconnect] desktop-qbgbflp-worker-196 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-197 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-198 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-196 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-198 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-197 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-196 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-197 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-198 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-196 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-198 / desktop-qbgbflp: Read timed out
+[Worker reconnect] desktop-qbgbflp-worker-197 / desktop-qbgbflp: Read timed out
+[Worker] REGISTERED desktop-qbgbflp-worker-196 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5211 -> Master 127.0.0.1:5000
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 1/3 | opened 3/3
+[Worker] REGISTERED desktop-qbgbflp-worker-197 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5212 -> Master 127.0.0.1:5000
+[Worker] REGISTERED desktop-qbgbflp-worker-198 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5213 -> Master 127.0.0.1:5000
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 3/3 | opened 3/3

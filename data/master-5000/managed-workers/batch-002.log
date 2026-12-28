@@ -585,3 +585,12 @@
 [desktop-qbgbflp-worker-11]  |    |-- Tien do: [==========] 100% (Dong 12/12 hoan tat)
 [desktop-qbgbflp-worker-11]  |-- [Buoc 4/5] Hoan thanh phep nhan toan bo 12 dong!... OK
 [desktop-qbgbflp-worker-11]  |-- [Buoc 5/5] Dong goi lat cat C_slice [12 x 100] vao TaskResult... OK
+[WorkerCluster] laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | opened=5/5 | ports=5201-5205 | compute limit=15 | Master=127.0.0.1:5000
+[WorkerCluster] Waiting for REGISTER_ACK; opened ports are not confirmed registrations.
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 0/5 | opened 5/5
+[Worker] REGISTERED desktop-qbgbflp-worker-07 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5201 -> Master 127.0.0.1:5000
+[Worker] REGISTERED desktop-qbgbflp-worker-08 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5202 -> Master 127.0.0.1:5000
+[Worker] REGISTERED desktop-qbgbflp-worker-10 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5204 -> Master 127.0.0.1:5000
+[Worker] REGISTERED desktop-qbgbflp-worker-11 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5205 -> Master 127.0.0.1:5000
+[Worker] REGISTERED desktop-qbgbflp-worker-09 | laptop=desktop-qbgbflp (DESKTOP-QBGBFLP) | 127.0.0.1:5203 -> Master 127.0.0.1:5000
+[WorkerCluster] laptop=desktop-qbgbflp | REGISTERED 5/5 | opened 5/5
